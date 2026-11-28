@@ -127,4 +127,7 @@ if source_check.exists():
 provenance['elevationVerificationFile']='elevation-verification.json'
 (out/'provenance.json').write_text(json.dumps(provenance,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 (out/'elevation-verification.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
+# This script adjusts the generic route after its first audit. Always review
+# the final route, while keeping raw GPX and review notes in the work folder.
+subprocess.run([a.node,str(generic/'route-quality.mjs'),str(out),'--work',str(geo),'--out',str(work/'quality-review')],check=True)
 print(json.dumps(report),flush=True)

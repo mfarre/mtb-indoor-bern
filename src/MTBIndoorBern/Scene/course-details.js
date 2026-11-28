@@ -35,7 +35,7 @@ export function buildSurveyRoad(renderer){
  const jumps=renderer.gurtenFeatures?.jumps??[];
  // Dense ribbon samples follow the same continuous mound profile as the camera.
  // The geographical course/profile stays unchanged; constructed lips do not pulse the trainer.
- if(jumps.length){const distances=new Set(renderer.course.points.map(p=>p.d));for(const jump of jumps){for(let d=jump.distance;d<jump.distance+jump.length;d+=1)distances.add(T.MathUtils.clamp(d,0,renderer.course.length));for(const f of[0,jump.crestStart??.34,jump.crestEnd??.6,1])distances.add(T.MathUtils.clamp(jump.distance+jump.length*f,0,renderer.course.length));}renderer.roadPoints=[...distances].sort((a,b)=>a-b).map(d=>{const p=renderer.at(d);return{d,x:p.x,y:p.y,z:p.z};});}
+ if(jumps.length){const distances=new Set((renderer.roadPoints??renderer.course.points).map(p=>p.d));for(const jump of jumps){for(let d=jump.distance;d<jump.distance+jump.length;d+=1)distances.add(T.MathUtils.clamp(d,0,renderer.course.length));for(const f of[0,jump.crestStart??.34,jump.crestEnd??.6,1])distances.add(T.MathUtils.clamp(jump.distance+jump.length*f,0,renderer.course.length));}renderer.roadPoints=[...distances].sort((a,b)=>a-b).map(d=>{const p=renderer.at(d);return{d,x:p.x,y:p.y,z:p.z};});}
  const ps=renderer.roadPoints??renderer.course.points;
  // A single height field cannot fold over itself at a hairpin, unlike wide road ribbons.
  buildSurveyGround(renderer);
@@ -69,9 +69,11 @@ function buildSurveyGround(renderer){
  renderer.localGroundVertices=p.length/3;renderer.localGroundMesh=mesh;renderer.localGroundAerialMaterial=material;renderer.localGroundForestUv=g.getAttribute("uv");const photoUv=[];for(let i=0;i<p.length;i+=3)photoUv.push(...renderer.uv(p[i],p[i+2]));renderer.localGroundPhotoUv=new T.Float32BufferAttribute(photoUv,2);configureWoodlandGround(renderer,g,p,renderer.localGroundPhotoUv);if(renderer.elTonyPilot){const blend=[];for(let i=0;i<p.length;i+=3){const x=p[i],z=p[i+2],n=renderer.nearestRoad(x,z),edge=9+Math.sin(x*.37)*1.6+Math.cos(z*.29)*1.2;blend.push(pilotWeight(n.d)*(1-T.MathUtils.smoothstep(n.distance,edge,17)));}g.setAttribute("pilotPhotoUv",renderer.localGroundPhotoUv);g.setAttribute("pilotBlend",new T.Float32BufferAttribute(blend,1));}
 }
 export function addSurveyTrees(renderer){
- const r=rng(153),ps=renderer.course.points,cells=new Map(),size=16;
- for(let i=0;i<ps.length-1;i++){const p=ps[i],key=Math.floor(p.x/size)+','+Math.floor(p.z/size);if(!cells.has(key))cells.set(key,[]);cells.get(key).push(i);}
- function nearest(x,z){let best={distance:1e6,y:0,d:0},floor=Infinity;for(let ix=-2;ix<=2;ix++)for(let iz=-2;iz<=2;iz++)for(const i of cells.get((Math.floor(x/size)+ix)+','+(Math.floor(z/size)+iz))??[]){const a=ps[i],b=ps[i+1],dx=b.x-a.x,dz=b.z-a.z,t=T.MathUtils.clamp(((x-a.x)*dx+(z-a.z)*dz)/(dx*dx+dz*dz),0,1),distance=Math.hypot(x-a.x-t*dx,z-a.z-t*dz);if(distance<4)floor=Math.min(floor,T.MathUtils.lerp(a.y,b.y,t)+Math.max(0,distance-1)*.3);if(distance<best.distance)best={distance,y:T.MathUtils.lerp(a.y,b.y,t),d:T.MathUtils.lerp(a.d,b.d,t)};}return {...best,floor};}
+ const r=rng(153),ps=renderer.course.points,road=renderer.routeSampler?.points??ps,cells=new Map(),size=16;
+ // Ground and vegetation clearance use the actual curved road. Keep source
+ // density only for placing props, not for spatial queries across tight bends.
+ for(let i=0;i<road.length-1;i++){const p=road[i],key=Math.floor(p.x/size)+','+Math.floor(p.z/size);if(!cells.has(key))cells.set(key,[]);cells.get(key).push(i);}
+ function nearest(x,z){let best={distance:1e6,y:0,d:0},floor=Infinity;for(let ix=-2;ix<=2;ix++)for(let iz=-2;iz<=2;iz++)for(const i of cells.get((Math.floor(x/size)+ix)+','+(Math.floor(z/size)+iz))??[]){const a=road[i],b=road[i+1],dx=b.x-a.x,dz=b.z-a.z,t=T.MathUtils.clamp(((x-a.x)*dx+(z-a.z)*dz)/(dx*dx+dz*dz||1),0,1),distance=Math.hypot(x-a.x-t*dx,z-a.z-t*dz);if(distance<4)floor=Math.min(floor,T.MathUtils.lerp(a.y,b.y,t)+Math.max(0,distance-1)*.3);if(distance<best.distance)best={distance,y:T.MathUtils.lerp(a.y,b.y,t),d:T.MathUtils.lerp(a.d,b.d,t)};}return {...best,floor};}
  function clearance(x,z){const n=nearest(x,z),width=renderer.featureWidth?.(n.d,surfaceAt(renderer,n.d).width)??surfaceAt(renderer,n.d).width;return n.distance-width/2-(renderer.featureHeight?.(n.d)??0)*.6;}
  renderer.roadClearance=clearance;renderer.nearestRoad=nearest;
  renderer.localGround=(x,z)=>{const n=nearest(x,z),raw=renderer.height(x,z);const base=n.distance>=22?raw:T.MathUtils.lerp(n.y,raw,T.MathUtils.smoothstep(n.distance,surfaceAt(renderer,n.d).width/2+1,22));return Math.min(base,n.floor-.15);};

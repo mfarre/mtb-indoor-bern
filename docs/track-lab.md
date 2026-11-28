@@ -22,7 +22,7 @@ Video rotation happens in the viewer without changing the originals; extracted J
 
 GPS proximity does not validate clock synchronisation. For the 14 November 2026 session, the long stop supported an estimated offset of **−226 seconds, with approximately 10 seconds of uncertainty**. The central section follows a different variant from the earlier course. Widths and surfaces are visual estimates, not a topographic survey.
 
-Videos must contain a `creation_time` date and time. This version's importer is designed for FIT files and DJI LRF/MP4 recordings. It does not import GPX files or automatically generate a 3D course. The [separate GPX tools](../tools/course-import/README.md) prepare map-based courses.
+Videos must contain a `creation_time` date and time. This version's importer is designed for FIT files and DJI LRF/MP4 recordings. It does not import GPX files or automatically generate a 3D course. The [separate GPX tools](../tools/course-import/README.md) prepare map-based courses. Follow the [shared import and visual acceptance workflow](course-import-workflow.md) to carry the evidence and lessons from each recording into the next course.
 
 ## Build
 

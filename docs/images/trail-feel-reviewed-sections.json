@@ -1,0 +1,53 @@
+{
+  "method": "Actual renderer PNG sequences, 12 fps output; no hardware, audio or frame-rate benchmark. Captions identify chainage versus physical progression. Source paths and private course data are excluded.",
+  "sections": [
+    {
+      "course": "al-dente",
+      "startChainageM": 4320,
+      "speedMps": 8,
+      "seconds": 8,
+      "travelMode": "chainage"
+    },
+    {
+      "course": "al-dente",
+      "startChainageM": 5300,
+      "speedMps": 8,
+      "seconds": 8,
+      "travelMode": "physical"
+    },
+    {
+      "course": "gurten",
+      "startChainageM": 4160,
+      "speedMps": 6.2,
+      "seconds": 10,
+      "travelMode": "physical"
+    },
+    {
+      "course": "gurten",
+      "startChainageM": 5070,
+      "speedMps": 8,
+      "seconds": 12,
+      "travelMode": "physical"
+    }
+  ],
+  "frames": 456,
+  "seconds": 38.0,
+  "files": [
+    {
+      "name": "trail-feel-reviewed-sections.mp4",
+      "bytes": 27197000,
+      "sha256": "47332e31df4636c504b34ab2048ffac1a906ba9367c93d5d5accb67aa0198078"
+    },
+    {
+      "name": "gurten-jumps-trail-feel.gif",
+      "bytes": 7105773,
+      "sha256": "791728ba3cdb557a4a669ece9bedb3b5c09b64441c161306053e1230a85f6550"
+    }
+  ],
+  "gif": {
+    "startSeconds": 26,
+    "seconds": 6,
+    "fps": 8,
+    "width": 640
+  }
+}

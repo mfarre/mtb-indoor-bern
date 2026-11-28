@@ -78,5 +78,4 @@ body.immersive.riding .grade-row b{font-size:22px}
 body.immersive.riding .bottom-row{justify-content:flex-end}
 body.immersive.riding .ride-actions{max-width:none}
 body.immersive.riding .status-row{margin-bottom:10px}
-body.immersive.riding #corner-card{top:112px;background:#12251ed9}
 @media(max-width:1150px){body .top-right,body.riding .top-right{max-width:295px}body .top-right button{font-size:10px;padding:7px 8px}body.immersive.riding #equipment{width:218px}body.immersive.riding .telemetry{left:49%}body.immersive.riding .telemetry>div{min-width:80px;padding:0 10px}}

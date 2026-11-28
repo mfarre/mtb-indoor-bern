@@ -10,7 +10,7 @@
 | `benchmark` | `benchmark-report.json` and one final `benchmark.png` | Measure a real-time renderer loop after warm-up. No screenshot work runs inside the measured loop. |
 | `audio` | `ride-audio.wav` and `audio-report.json` | Render the application's sound graph offline on the matching coasting trajectory. This requires a Scene version containing `ride-audio.js`. |
 
-Each frame comes from its corresponding renderer, rather than animating a still image. Keep route data, camera timing, resolution and speed identical when comparing versions.
+Each frame comes from its corresponding renderer, rather than animating a still image. Keep route data, camera timing, resolution and speed input identical when comparing versions. Captures compare matching source chainages; when a revision reconstructs the curve, its world-space path length can differ slightly. The explicit physical-speed input drives the lens and cockpit cues. Benchmark and audio trajectories use physical arc-length advancement when the Scene includes the continuous sampler. The capture host detects that module on disk and passes `geometry=continuous`; it does not silently fall back when an existing module fails to load.
 
 ## Build and configuration
 
@@ -45,7 +45,7 @@ Start-Process -Wait artifacts/render-capture/RenderCapture.exe -ArgumentList 'C:
 Start-Process -Wait artifacts/render-capture/RenderCapture.exe -ArgumentList 'C:/MTB/el-tony-after.json'
 ```
 
-Without an argument, the executable reads `capture.json` beside itself. A failed run writes `error.txt`; inspect it rather than using an incomplete sequence.
+Without an argument, the executable reads `capture.json` beside itself. A JSON array of 1–20 configurations runs sequentially, stopping at the first failure. Each configuration needs its own fresh output directory. A failed run writes `error.txt`; inspect it rather than using an incomplete sequence.
 
 | Field | Meaning and limits |
 | --- | --- |
@@ -53,6 +53,7 @@ Without an argument, the executable reads `capture.json` beside itself. A failed
 | `CourseId` | Course identifier from the selected Scene's `courses.json` |
 | `StartMeters` | Non-negative route position |
 | `SpeedMps` | Positive travel speed, up to 50 m/s |
+| `TravelMode` | `chainage` (default) compares matching route positions; `physical` advances by runtime three-dimensional arc length for motion review. This setting affects capture mode; benchmark and audio always use physical advancement. |
 | `Seconds` | 1–60 seconds of output or measurement |
 | `Fps` | 1–60; capture sampling rate or benchmark pacing target |
 | `Width`, `Height` | Render window size; 320–2560 by 180–1440; defaults 960×540 |
@@ -76,7 +77,7 @@ This soundtrack is original procedural synthesis. It is not a microphone recordi
 
 ## Compose the comparison
 
-Use 960×540 source frames with the current compositor. It validates matching trajectory, frame counts and dimensions, then combines the versions side by side with configurable before/after labels. Pass the matching `ride-audio.wav` for the MP4 soundtrack:
+Use 960×540 source frames with the current compositor. It validates matching chainage trajectories, frame counts and dimensions, rejects physical-mode pairs and capture error reports, then combines the versions side by side with configurable before/after labels. Physical-mode captures are for separate moving review, not matching-position captions. Use `--gif-width 640` for a smaller repository preview (the default is 800). Pass the matching `ride-audio.wav` for the MP4 soundtrack:
 
 ```powershell
 python tools/render-comparison/compose.py C:/MTB/captures/el-tony-before C:/MTB/captures/el-tony-after docs/images/el-tony-pilot-comparison.mp4 --ffmpeg C:/Tools/ffmpeg/bin/ffmpeg.exe --audio C:/MTB/captures/el-tony-audio/ride-audio.wav --gif-start 14 --gif-seconds 8 --before-label "PREVIOUS VERSION" --after-label "EL TONY PILOT"

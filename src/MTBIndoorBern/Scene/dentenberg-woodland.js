@@ -43,11 +43,13 @@ function groundShader(material,aerial,{trail=false}={}){
   shader.vertexShader=shader.vertexShader.replace('#include <uv_vertex>','#include <uv_vertex>\nvWoodlandWorld=position.xz;'+(trail?'vWoodlandTrail=woodlandTrail;':'vWoodlandPhotoUv=woodlandPhotoUv;vWoodlandFade=woodlandFade;'));
   shader.fragmentShader='uniform sampler2D woodlandAerial;varying vec2 vWoodlandWorld;'+(trail?'varying vec2 vWoodlandTrail;':'varying vec2 vWoodlandPhotoUv;varying float vWoodlandFade;')+'\n'+shader.fragmentShader;
   const variation='float woodlandNoise=sin(vWoodlandWorld.x*.73+sin(vWoodlandWorld.y*.51))*sin(vWoodlandWorld.y*.87);\n#ifdef USE_MAP\nvec2 secondUv=mat2(.8,-.6,.6,.8)*(vWoodlandWorld/2.1)+vec2(.31,.73);diffuseColor.rgb=mix(diffuseColor.rgb,texture2D(map,secondUv).rgb*diffuse,.34);\n#endif\ndiffuseColor.rgb*=.94+.06*woodlandNoise;';
-  const worn='float line=abs(vWoodlandTrail.x+.08*sin(vWoodlandTrail.y*.29)+.025*sin(vWoodlandTrail.y*1.4));float wear=(1.0-smoothstep(.08,.58,line))*(.72+.10*woodlandNoise);vec3 dampEarth=vec3(.025,.022,.017)*(1.0+woodlandNoise*.24);diffuseColor.rgb=mix(diffuseColor.rgb,dampEarth,wear);';
+  // A broader compressed-leaf tread makes the ridden width readable without
+  // replacing photographed detail or drawing a hard border through the woods.
+  const worn='float tread=1.0-smoothstep(.28,.96,abs(vWoodlandTrail.x));vec3 compressedLeaves=diffuseColor.rgb*vec3(.76,.78,.80);diffuseColor.rgb=mix(diffuseColor.rgb,compressedLeaves,tread*(.8+.1*woodlandNoise));float line=abs(vWoodlandTrail.x+.08*sin(vWoodlandTrail.y*.29)+.025*sin(vWoodlandTrail.y*1.4));float wear=(1.0-smoothstep(.08,.58,line))*(.72+.10*woodlandNoise);vec3 dampEarth=vec3(.025,.022,.017)*(1.0+woodlandNoise*.24);diffuseColor.rgb=mix(diffuseColor.rgb,dampEarth,wear);';
   const feather='diffuseColor.rgb=mix(texture2D(woodlandAerial,vWoodlandPhotoUv).rgb,diffuseColor.rgb,clamp(vWoodlandFade,0.0,1.0));';
   shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\n'+variation+(trail?worn:feather));
  };
- material.customProgramCacheKey=()=>trail?'dentenberg-worn-leaf-trail-v1':'dentenberg-soft-floor-v1';
+ material.customProgramCacheKey=()=>trail?'dentenberg-worn-leaf-trail-v2':'dentenberg-soft-floor-v1';
 }
 export async function prepareDentenbergWoodland(engine){
  if(engine.info.id!=='al-dente'||engine.dentenbergWoodlandEnabled===false||!engine.survey)return;

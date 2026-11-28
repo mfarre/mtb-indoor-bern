@@ -59,6 +59,9 @@ for (let i = 0; i < jumps.length; i++) {
     near(section.halfWidth * 2, width, 1e-9, `${jump.id}: road and earth deck agree`);
     near(section.lift, height, 1e-9, `${jump.id}: road/camera and earth height agree`);
     assert.ok(section.edge >= section.halfWidth && section.shoulder >= 0, `${jump.id}: shoulder remains outside riding line`);
+    const envelope=height/jump.height;
+    near(section.shoulder,(1.1+jump.height*.6)*envelope,1e-9,`${jump.id}: soil footprint follows mound height instead of flaring early`);
+    near(width,Math.max(baseWidth,baseWidth+(jump.width-baseWidth)*envelope),1e-9,`${jump.id}: deck widening follows the same continuous mound`);
     if (k) {
       const step = jump.length / count, slope = Math.abs(height - previousHeight) / step;
       assert.ok(slope < .8, `${jump.id}: continuous, rollable modeled ramp`);
@@ -71,6 +74,7 @@ for (let i = 0; i < jumps.length; i++) {
   if (jump.kind !== 'roller') {
     const crestMiddle = start + jump.length * ((jump.crestStart ?? .34) + (jump.crestEnd ?? .60)) / 2;
     near(gurtenLiftAt(crestMiddle, features), jump.height, 1e-9, `${jump.id}: table has a full-height deck`);
+    near(gurtenWidthAt(crestMiddle,features,baseWidthAt(crestMiddle)),Math.max(baseWidthAt(crestMiddle),jump.width),1e-9,`${jump.id}: documented crest width is retained`);
   }
 }
 

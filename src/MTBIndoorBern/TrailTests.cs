@@ -22,7 +22,7 @@ internal static class TrailTests
         var straight = new Course { Length = 300, Points = [new() { D = 0 }, new() { D = 300, X = 300 }] };
         Check(new TrailPlan(straight).Corners.Length == 0, "Straight trail must have no corner risk");
         var course = Course.Load(routeFile); var plan = new TrailPlan(course, routeFile);
-        Check(plan.Corners.All(c => double.IsFinite(c.Limit) && c.Limit >= 12 / 3.6 && c.Limit <= 45 / 3.6), "Finite corner speeds");
+        Check(plan.Corners.All(c => double.IsFinite(c.Limit) && c.Limit > 0 && c.Limit < 38 / 3.6 && c.End>=c.Start+4), "Finite coherent corner intervals");
         object? descentComparison = null;
         if (plan.Stage is { } stage)
         {
@@ -71,7 +71,7 @@ internal static class TrailTests
             var p = course.At(d); var next = plan.Next(d);
             bool brake = controlled && next is not null && v > next.Limit * .96 && next.Start - d < Math.Max(3, (v * v - next.Limit * next.Limit) / 6 + v * .75);
             v = h.Step(v, p.Grade > -1.3 ? 160 : 0, p.Grade, 75, brake, plan.At(d), d, dt,new BikeProfile(),plan.SurfaceAt(d));
-            d += v * dt; time += dt;
+            d = course.Advance(d,v*dt); time += dt;
         }
         Check(d >= plan.Stage.End, "Descent must reach finish");
         return new(time, h.OffTracks);

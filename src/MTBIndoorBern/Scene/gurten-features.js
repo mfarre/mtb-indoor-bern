@@ -32,7 +32,9 @@ export function gurtenWidthAt(distance,descriptors,baseWidth=2.8){
  for(const jump of descriptors?.jumps??[]){
   const start=finite(jump.distance,0),length=finite(jump.length,0);
   if(length<=0||distance<start||distance>start+length)continue;
-  const fade=Math.min(smooth((distance-start)/2),smooth((start+length-distance)/2));
+  // A low approach should stay narrow: expanding the whole deck in the first
+  // two metres makes a flat, pointed wing before the mound has gained height.
+  const height=Math.max(0,finite(jump.height,0)),fade=height>0?clamp(gurtenLiftAt(distance,{jumps:[jump]})/height,0,1):0;
   width=Math.max(width,baseWidth+(finite(jump.width,baseWidth)-baseWidth)*fade);
  }
  return width;
@@ -42,9 +44,9 @@ export function gurtenWidthAt(distance,descriptors,baseWidth=2.8){
 // zero-height shoulder would otherwise leave a rectangular patch on the slope.
 export function gurtenCrossSectionAt(distance,jump,baseWidth=2.8){
  const start=finite(jump.distance,0),length=finite(jump.length,0),height=Math.max(0,finite(jump.height,0));
- const envelope=length>0?Math.min(smooth((distance-start)/3),smooth((start+length-distance)/3)):0;
+ const lift=gurtenLiftAt(distance,{jumps:[jump]}),envelope=length>0&&height>0?clamp(lift/height,0,1):0;
  const halfWidth=gurtenWidthAt(distance,{jumps:[jump]},baseWidth)/2,shoulder=(1.1+height*.6)*envelope;
- return {lift:gurtenLiftAt(distance,{jumps:[jump]}),halfWidth,shoulder,edge:halfWidth+shoulder};
+ return {lift,halfWidth,shoulder,edge:halfWidth+shoulder};
 }
 
 function canvasTexture(width,height,paint){
@@ -161,8 +163,10 @@ export function buildGurtenEarth(engine,data,group){
  for(const jump of data.jumps){
   const steps=Math.max(12,Math.ceil(jump.length/.45)),rows=[];
   for(let i=0;i<=steps;i++){
-   const d=jump.distance+jump.length*i/steps,{halfWidth:half,edge}=gurtenCrossSectionAt(d,jump,baseWidthAt(engine,d));
-   const lateral=[-edge,-(half+edge)/2,-half,-half*.5,0,half*.5,half,(half+edge)/2,edge];
+   const d=jump.distance+jump.length*i/steps,{halfWidth:half,shoulder}=gurtenCrossSectionAt(d,jump,baseWidthAt(engine,d));
+   // Five strips per shoulder resolve the smooth soil bank instead of forming
+   // two broad flat panels. The riding deck and crest heights are unchanged.
+   const lateral=[...[-1,-.8,-.6,-.4,-.2].map(t=>-half+shoulder*t),-half,-half*.5,0,half*.5,half,...[.2,.4,.6,.8,1].map(t=>half+shoulder*t)];
    rows.push(lateral.map(off=>pileSurface(engine,jump,d,off)));
   }
   const start=indices.length;meshFromRows(rows,positions,uvs,indices);

@@ -1,0 +1,637 @@
+{
+  "date": "2026-11-28",
+  "verifiedUtc": "2026-11-28T21:57:36.771941+00:00",
+  "baselineCommit": "e21216983f49f2b1ec7bfb8b710dc20e3005bc68",
+  "previousInstalledRendererCommit": "97edf7880ab2453b4cead90233069769684ac354",
+  "builds": {
+    "public": "PASS",
+    "personal": "PASS",
+    "isolatedQa": "PASS"
+  },
+  "nativeSelfTests": {
+    "public": {
+      "result": "PASS",
+      "reportSha256": "f2cb6625f8904c32e8870409ad3e7876f58ead329b72a68cd5c12025d2d36a1d"
+    },
+    "personal": {
+      "result": "PASS",
+      "reportSha256": "ba404a1c4a8462fc3c4a13a54ae0f221b13b80cefa1390864dabe3e9b9556f74"
+    }
+  },
+  "javascriptChecks": [
+    {
+      "test": "src/MTBIndoorBern/Scene/route-sampling.test.mjs",
+      "sha256": "1054f53b39033a9ac06076a49e22fffdcafb9f4070464b25a7181bd36ea2246f",
+      "exitCode": 0
+    },
+    {
+      "test": "tools/ride-presentation/camera-test.mjs",
+      "sha256": "415b4a8657572928a0859bae1bad2fd9c08b7c09914195503a21a73d1b61c753",
+      "exitCode": 0
+    },
+    {
+      "test": "tools/ride-presentation/contact-test.mjs",
+      "sha256": "0d58b842e72289d8f678a0db4ad42a7c8739d590b9b5bdf3c6fd2d06a69bc032",
+      "exitCode": 0
+    },
+    {
+      "test": "tools/ride-presentation/brake-test.mjs",
+      "sha256": "565e9af191047d9a7357b802550c5080b9e98f1eedc88219a3e9cb9e9b44a68d",
+      "exitCode": 0
+    },
+    {
+      "test": "tools/ride-presentation/test.mjs",
+      "sha256": "c89b3f6a560a7d41ea6361dbf35f217975d0eba2b6d6b42e040446d917cf7dbf",
+      "exitCode": 0
+    },
+    {
+      "test": "tools/ride-presentation/controls-test.mjs",
+      "sha256": "fcf55c250efd15b845b595fcfc32afcb230b6f627d56d84a8965f54d79a5f10a",
+      "exitCode": 0
+    },
+    {
+      "test": "tools/gurten/verify-pilot.mjs",
+      "sha256": "43193b3ac39b7c60a1999402b55668ee9cec7702a08b5e8eaa5073ada27a6e0c",
+      "exitCode": 0
+    },
+    {
+      "test": "tools/gurten/verify-features.mjs",
+      "sha256": "83dc9ae765531bf4876901e140cc005576b755c223300fba6b3247f522a6d402",
+      "exitCode": 0
+    },
+    {
+      "test": "tools/gurten/verify-terrain.mjs",
+      "sha256": "ccf72f21bb891b7f880b9cc157fec90207891c608f7a5763953bbe6fa0f5c0cd",
+      "exitCode": 0
+    },
+    {
+      "test": "tools/dentenberg/verify-woodland.mjs",
+      "sha256": "8b7681f454e1186df837d0654f6006defdf26d13e75c4bc551bd39474095ec2a",
+      "exitCode": 0
+    },
+    {
+      "test": "tools/render-comparison/pacing.test.mjs",
+      "sha256": "f33fadd9b7ba5233f220cc0ceff46b6dafd94b38b28f4122624f266c84d07545",
+      "exitCode": 0
+    },
+    {
+      "test": "tools/course-import/route-quality.test.mjs",
+      "sha256": "380a83738292a3afca52d943395b05fd1b6f06f467f9c2c15d085d5d045295d9",
+      "exitCode": 0
+    },
+    {
+      "test": "src/MTBIndoorBern/Scene/ride-toolbar.test.mjs",
+      "sha256": "63cf7b5fdc22cca93b0892674a45785af828e5a97468a0356d64f8279642f477",
+      "exitCode": 0
+    },
+    {
+      "test": "tools/ride-input/test.mjs",
+      "sha256": "4a8cf524c895cfac7669df999c327b4bfaa619bd001ba0457ed69917ab71ba01",
+      "exitCode": 0
+    },
+    {
+      "test": "tools/ride-input/brake-test.mjs",
+      "sha256": "c4f07be6976d008b93cffd6d994066cb1b5f4d6c0460dd9324a58df39cc7d572",
+      "exitCode": 0
+    },
+    {
+      "test": "tools/ride-audio/test.mjs",
+      "sha256": "9cdab1eaefe7cd76512e5fb8643ab3800f9ff9b32e103f9352e288cc6e1a7d29",
+      "exitCode": 0
+    },
+    {
+      "test": "tools/activities/test.mjs",
+      "sha256": "8c002205f974922c6c8476fc52d1360eca380c05d09425d46cfd4e25ff31348d",
+      "exitCode": 0
+    }
+  ],
+  "sceneSha256": {
+    "activities-ui.js": "2b3f9407786c00cb5537b515700a4d32cd7206860eca2cd6c77bcb6f19a00050",
+    "activities.css": "2d09215bf9da31efa4dbfc27397e20e3e3b6d71dc20491c2e04d340bd3efb362",
+    "bike-settings.css": "aa34b71e7104296d8c75b42ff5d1cfb0ee8703950a0b2cbf35f865522e222e18",
+    "bike-settings.js": "ee9de2da8d1712e33d7e285dc8ba2fb16a0f214b38e152dbdbb05be87ab63845",
+    "brake-presentation.js": "9934f6e7bdeb71668b2eb5a1a6a10d7bc129117a7a777d6029083bf19aadd04e",
+    "course-details.js": "6035e5f1b1f2b3ae0399786c7aa0b940ed1bc60075417824b8d67905b0dfd2ff",
+    "course-sectors.js": "aa47d03520463bb95e19cbdadcf57ac3680f3d7c8f7fc6f2f85a218468b58cbd",
+    "courses.json": "d635c16de5fd40792ea2fe8eb0e8afb3eece579c04b75441789c613fd9824d17",
+    "dentenberg-profile.js": "eb49cef6f855a77ed9fe4c6d6741c9da5289ab14c9c26b1a5ebdc2dd9da5fda7",
+    "dentenberg-woodland.js": "ab4e26c228d1f9247c2283acc060cc928568804ada247fcbccf4bd8cb9923398",
+    "eiger-race.js": "f28d8d77f58332adc2a8355fe0b987de1140fec7196991371ec61e73620ba828",
+    "el-tony-pilot.js": "b09bca87c480ec1f2c7e82448c9e6a35ee9ffaab3c6482b143721798ce8fb5ab",
+    "el-tony-profile.js": "f0832fee92e04e9170db2d8777a4cfbca700c479b843908eafa7419e2ccfc74e",
+    "forest.js": "dff39f8020b3ea4ee62c4cc2beffa1730d7377035e130836133791559a5c7957",
+    "gurten-features.js": "2a8942585c887a52a3c4699efdd4a19f15fd6d46dba855f2828dfb34137db7b1",
+    "index.html": "aab158137fb0cc3ab543d23349965ab5e441e7a3982081fbdc6b8ebc9a253eee",
+    "mtb.css": "fe1b3a8668a87ea54e5c3528bbe9e4b3da083802aa6766832ea61c17997e06b1",
+    "presentation-controls.js": "b3363800a05465f834cedf0c8907f4ac7b803789fee0ff279a866a68f7d4875b",
+    "profile-seek.js": "c898ad9039f5b7e38f0c645247550dadf80cbd425f2a513f170e01da99e85385",
+    "ride-audio-state.js": "62b63c93359ba2f50513dc0fa052da6431abf75d42381578563f851220b9ab0a",
+    "ride-audio-synthesis.js": "e029fac399f7f3fc9c11a4b5a745081509e9c9d0580a31c4985e48c5b4a89da2",
+    "ride-audio.js": "b7c1a3471ab3256d98ff84870e63c9e94ace17a9ef841148c118ba8251d7999c",
+    "ride-hud.css": "e28cf2b8a451ad50a08f0ca751660bdeececbd9d3f554da9b2b43a31324644f0",
+    "ride-input.js": "3568410fbed5f0c6a36bec697a970bb546023c8ec51ad888a28b5fd08f5d69f7",
+    "ride-presentation.js": "b228cea7d919f831ed1af3f594219e8e3cc7bcf6024e94266b9386350c851279",
+    "ride-toolbar.js": "bb8b4e865637a4dfe385ff1a1b116b126987e56d28f74a67e3674295764a7b8b",
+    "ride-toolbar.test.mjs": "63cf7b5fdc22cca93b0892674a45785af828e5a97468a0356d64f8279642f477",
+    "rider-camera.js": "da002ba5b6a986c246f2d9ad4bbd2fc4512569000380530cac0389dd8ff9562d",
+    "route-parity-fixture.json": "22248737dcbef80e603c1e98958a586bd3beffa9bddd1ac3f2a2e95ba2a984f0",
+    "route-sampling.js": "8f9377eace41dd84ace0850a7a7cfd9b0722a95f21aa9258a8eb2eb54feb57c2",
+    "route-sampling.test.mjs": "1054f53b39033a9ac06076a49e22fffdcafb9f4070464b25a7181bd36ea2246f",
+    "scene.js": "a223625b7304f8a53c231742d624088753dbe06ad44a1fa3ec2472fbc4959421",
+    "style.css": "65ef6ae4b94f135d6cdccc13cdfd13ea38a1fa6de1adb90356392b364b66953a",
+    "trail-flow.js": "c0446a215b31a884b9425b47e6c2bafd3cfa1c63f14d6f4089e470219d2371ab",
+    "trail-markers.js": "537422380a8bc560f16e7280239aee06524a10a33b91269d50b26a5e3e507946",
+    "trail-ui.js": "2ec843dd2cea83511fdcd89ee1552a22eb802544bab6b515149939088509991a",
+    "trail.css": "f597d4bccef575f99ddfc68ba08e6c23d8da1a17bd955af33364d70f8fb59262",
+    "vendor/LICENSE": "5d5dad8147523d59bc15cca838ae0bdaae7075230ec49132c551a1d18e7b3412",
+    "vendor/three.core.js": "613e370f76638fdef83926642bf256dc9615684922de1ce1f63a8583e5d78578",
+    "vendor/three.module.js": "104f56145899722094556490d787aae0617cc2fc3382f31df02d724ea1aee341",
+    "assets/dentenberg/forest_floor_diff_1k.jpg": "f12e5adea1741f9eb7a528bfc621f8267885b9530b74c3a8afdb823899bdbf0b",
+    "assets/dentenberg/forest_floor_nor_gl_1k.jpg": "681f3de8c756c4d19bcda33039f953295498f38b1425ce9d56b37d6f97f6e518",
+    "assets/dentenberg/forest_floor_rough_1k.jpg": "ece0b331f08c03f3edcd8ab6815b74a5ae20768beef64cd4f96a5b2fa26e116e",
+    "assets/dentenberg/LICENSE.md": "03dc222c1501f107727dd9099d160ba7de39f33ad9ed24218367c1b8ec1bad67",
+    "assets/dentenberg/sources.json": "4cf18ae158b92480e6e4b875eb58c0bb862ecf96f1ff621097dfe3f7294a41b3",
+    "assets/el-tony/aerial_ground_rock_diff_1k.jpg": "c14761998b32630dd193b0fbfd31c8c6f5a144a701b84f87f9d7c33596cc554f",
+    "assets/el-tony/aerial_ground_rock_nor_gl_1k.jpg": "f2eb54b43510bb96391c690e40a7fb78f5c5d9dbbb0f00fd26e4cd9aff2aa4d9",
+    "assets/el-tony/aerial_ground_rock_rough_1k.jpg": "411d1fda581c4d824c8510c6a31eaad7c35dd3b6ea94f0227fe2c03dc0cc39cb",
+    "assets/el-tony/brown_mud_leaves_01_diff_1k.jpg": "c598c555f13cd5328409fd5e2a45496a26e319e52299e3959042f1449c2f1b06",
+    "assets/el-tony/brown_mud_leaves_01_nor_gl_1k.jpg": "8dd5166ddcc293cefd331d491ce6b9162bc9202ddd999ac1e4141697560d38e0",
+    "assets/el-tony/brown_mud_leaves_01_rough_1k.jpg": "9f84b7e7b5fdd2ff9798645fdec243b994fced05e543692761994b793211b5d0",
+    "assets/el-tony/sources.json": "7a475b6eb21d39d7096ff0b082f18df492e94ec61ba228037f83dc43158b51ee",
+    "courses/al-dente/appearance.json": "80f027480a0bb5558b6e512c5be39b65f552dc593097bbff4137c7458b248222",
+    "courses/al-dente/handling.json": "aaa399dc1235e44d3bf96572eb295878cc31999ef8959dc64f5d8317f1137d57",
+    "courses/eiger-20/aerial.jpg": "8cb64fb00f5fb738108b36892a12f5021fd32b92235e930b930d0c7d8b324bae",
+    "courses/eiger-20/appearance.json": "6960520854bfb601829ad16fd694d16819e32c6bf20a1f7978da25561992d2e7",
+    "courses/eiger-20/elevation-verification.json": "e345b30becf888df0a79f0be1e5baa065888bf1a3b343af16fe4ae0779e0aa08",
+    "courses/eiger-20/handling.json": "56006e5c2074a743c308ddad9b9a21e8e23cf87a8b3469a307d4e6a4b3b178b5",
+    "courses/eiger-20/provenance.json": "0d2f401c779dc4e8196366db32b663c3a6d741e284364252851d85e135f530b3",
+    "courses/eiger-20/route.json": "c03ec6fe8bebc88828e91aa195752f5540573140db5c942689a36bc600f50c02",
+    "courses/eiger-20/sectors.json": "3f883fc2a12f4ece9d7308da6d9fe6c1bf0fbb95f5ccdfc67451a90d7cf699e2",
+    "courses/eiger-20/world.json": "46c5dc4e78d1e4360035fa813fe56019eeff781d4f947d2216e88b24801706e8",
+    "courses/gurten/aerial.jpg": "6a5bc5e38949fc072278b5504faad992b411ba8ba2670558ffe027609be07c82",
+    "courses/gurten/appearance.json": "cfae43e46b6f1c31ba6a82a63edd9898fd5bcf988077dc75353f4cf44586f35e",
+    "courses/gurten/features.json": "ccbf6ac43bdeec65037c7b9089850e0418561f6531508c0ea73013d5f3e02561",
+    "courses/gurten/handling.json": "43bb2af5b75fb82d1cdae84f96e5cdd6e1ae25147a2ec1bc44b0373e39511b89",
+    "courses/gurten/provenance.json": "aa76f26837990d6a407f06f2a40acfd825d52155bf2a813fc31767cbac06babb",
+    "courses/gurten/route.json": "90c1533257dbf1b05d7a6c35f1424f6ec0b4740f581842d9a77dde637d0dee18",
+    "courses/gurten/world.json": "d6ff6b47a573382a9a3ecf4b012d59b506fd7916e7d022588593ae1b2fc5cc19",
+    "courses/uetliberg/aerial.jpg": "9577f024562c471f586636164cb8887b557fdd753342392d19a06b38a44fe2a7",
+    "courses/uetliberg/appearance.json": "c21ae3c673f38187179d6dc3492385c57b0bd14ce331c71483badb85e5b0c6db",
+    "courses/uetliberg/handling.json": "79220b4e1661ae2eb2338cdebc295e463b6403c84735637a0eae889414c7fc4c",
+    "courses/uetliberg/provenance.json": "57a4e4b836b1e0facc018b011684cb90e0cf9a85cc9fb2e6a192df2864b98d06",
+    "courses/uetliberg/route.json": "12ed4fb65f40ad53c8b27b1209b2a6aa83a94548e697c63cc388f92aa9884222",
+    "courses/uetliberg/world.json": "d9ffd9caa74214e8083c52b81786dbf97965ce53be506dc12495119985b9e976",
+    "courses/al-dente/textures/beech-branch.png": "8b2eefb09f67bb8dbe618f35427c09b01028667114581047f3c4e2f38092bde7",
+    "courses/gurten/textures/el-tony-logo.png": "0c884380cdc6efb3f916f3599d1dafdab55b27d1daa8bcb6b5092d0fd80e7b8a"
+  },
+  "importAudit": {
+    "tests": [
+      {
+        "command": "node tools/course-import/route-quality.test.mjs",
+        "result": "PASS",
+        "coverage": "Production geometry/camera; real builder hook; compound-turn hint/source preservation; actual displacement; source identity/staleness; malformed inputs; genuine S-bends/hairpins; preserved human notes"
+      },
+      {
+        "command": "python tools/course-import/test_preserve_source.py",
+        "result": "PASS",
+        "tests": 2
+      }
+    ],
+    "courses": [
+      {
+        "id": "uetliberg",
+        "status": "review-required",
+        "criticalIssues": 0,
+        "reviewFlags": [
+          "original-not-verified",
+          "possible-source-noise",
+          "source-gaps",
+          "inferred-turnarounds",
+          "tight-turn-at-audit-speed"
+        ],
+        "visualReview": "pending",
+        "auditIdentity": "066818a013e1783f8b8a154171f936d7fdb43e5e41efb4233561a528c330886f",
+        "geometryVersion": 3,
+        "maximumRuntimeDisplacementM": 0.82999
+      },
+      {
+        "id": "gurten",
+        "status": "review-required",
+        "criticalIssues": 0,
+        "reviewFlags": [
+          "original-not-verified",
+          "possible-source-noise",
+          "source-gaps",
+          "explicit-geometry-correction",
+          "model-displacement",
+          "tight-turn-at-audit-speed"
+        ],
+        "visualReview": "pending",
+        "auditIdentity": "ca80b075d53ff37665aa860294a9eea41fd997e67c3b674038760a156a9115dc",
+        "geometryVersion": 3,
+        "maximumRuntimeDisplacementM": 1.581921
+      },
+      {
+        "id": "eiger-20",
+        "status": "review-required",
+        "criticalIssues": 0,
+        "reviewFlags": [
+          "original-not-verified",
+          "possible-source-noise",
+          "inferred-turnarounds",
+          "tight-turn-at-audit-speed"
+        ],
+        "visualReview": "pending",
+        "auditIdentity": "b03d37be55815161aad421ff6ab61979b1a4ef2862ee1ec7b35620f04b801dcf",
+        "geometryVersion": 3,
+        "maximumRuntimeDisplacementM": 0.898117
+      }
+    ]
+  },
+  "visualReview": {
+    "method": "Actual engine sequences inspected at successive approach/apex/exit and takeoff/crest/landing frames, together with numerical motion/projection/contact checks. Multiple rejected candidates were corrected before publication. Selected footage is not a complete survey of every course.",
+    "clips": [
+      {
+        "name": "after-turn-reviewed",
+        "course": "al-dente",
+        "startChainageM": 4320,
+        "speedMps": 8,
+        "seconds": 12,
+        "frames": 144,
+        "fps": 12,
+        "travelMode": "chainage",
+        "captureReportSha256": "6cc58eaf8bcf8a0164b9bfc6c60914f42b2d8bb9b13175e5d5a397eb95cb93c5"
+      },
+      {
+        "name": "dentenberg-forest-reviewed",
+        "course": "al-dente",
+        "startChainageM": 5300,
+        "speedMps": 8,
+        "seconds": 8,
+        "frames": 96,
+        "fps": 12,
+        "travelMode": "physical",
+        "captureReportSha256": "9a8204430820bc594f40bd9f1ed3de540d25182307ba33fedd8b513020d163bf"
+      },
+      {
+        "name": "dentenberg-surface-reviewed",
+        "course": "al-dente",
+        "startChainageM": 6430,
+        "speedMps": 8,
+        "seconds": 12,
+        "frames": 144,
+        "fps": 12,
+        "travelMode": "physical",
+        "captureReportSha256": "a8833939e4eb9cbdda1d9ab9543ac2ae21dafb24e4f0b9f774434132c6bf9620"
+      },
+      {
+        "name": "gurten-first-table-reviewed",
+        "course": "gurten",
+        "startChainageM": 4160,
+        "speedMps": 6.2,
+        "seconds": 10,
+        "frames": 120,
+        "fps": 12,
+        "travelMode": "physical",
+        "captureReportSha256": "c503e57ec5a283b8ab385ddc7819bfbdedbdc3518500c73102d5905d85b82439"
+      },
+      {
+        "name": "gurten-jumps-reviewed",
+        "course": "gurten",
+        "startChainageM": 5070,
+        "speedMps": 8,
+        "seconds": 12,
+        "frames": 144,
+        "fps": 12,
+        "travelMode": "physical",
+        "captureReportSha256": "8f111ae5c87f900bfb4432e0e2daa20774961c8ba47ec7ed987d773c36d7c6b3"
+      },
+      {
+        "name": "gurten-jumps-stress-reviewed",
+        "course": "gurten",
+        "startChainageM": 5070,
+        "speedMps": 12,
+        "seconds": 8,
+        "frames": 96,
+        "fps": 12,
+        "travelMode": "physical",
+        "captureReportSha256": "29c77cfb0442f651d7ab250c570553d85500038c0ebd8bc5b1e37f563973c534"
+      },
+      {
+        "name": "gurten-tight-slow-corrected",
+        "course": "gurten",
+        "startChainageM": 4105,
+        "speedMps": 4,
+        "seconds": 14,
+        "frames": 168,
+        "fps": 12,
+        "travelMode": "physical",
+        "captureReportSha256": "ba31b4ac30b1b2a322805ecc4cc545a579eaebc49a7c43af963c7fcdc4bcae9e"
+      },
+      {
+        "name": "gurten-tight-fast-corrected",
+        "course": "gurten",
+        "startChainageM": 4105,
+        "speedMps": 8,
+        "seconds": 8,
+        "frames": 96,
+        "fps": 12,
+        "travelMode": "physical",
+        "captureReportSha256": "f122ff3b1fdf992727a87db06ff57afb9814ff2906376e4fdc33412f9ade57e2"
+      },
+      {
+        "name": "gurten-forest-hairpin-reviewed",
+        "course": "gurten",
+        "startChainageM": 5250,
+        "speedMps": 3,
+        "seconds": 14,
+        "frames": 168,
+        "fps": 12,
+        "travelMode": "physical",
+        "captureReportSha256": "c81c8072ba2a0d10381cfa36f12716af3b74915c97173a3e8b7c99ea43c2264c"
+      },
+      {
+        "name": "dentenberg-hairpin-corrected",
+        "course": "al-dente",
+        "startChainageM": 4710,
+        "speedMps": 2,
+        "seconds": 18,
+        "frames": 216,
+        "fps": 12,
+        "travelMode": "physical",
+        "captureReportSha256": "c638aca920675ffec730da9d315cd46082e86cbfb940c95d312d5ae56e5732cb"
+      }
+    ],
+    "privateFootage": "Upright qualitative Dentenberg review; front wheel visible, not a calibrated handlebar/head measurement. Not redistributed.",
+    "motocross": "Limited MX Bikes and official Nacon MXGP26 excerpts; no inferred engine internals. Further browser observation was unavailable."
+  },
+  "localGurtenCorrection": [
+    {
+      "name": "Gurten",
+      "comparedSamples": 25942,
+      "ranges": [
+        [
+          0,
+          4115
+        ],
+        [
+          4150,
+          6520
+        ]
+      ],
+      "maxPositionDifferenceM": 0,
+      "maxTangentDifference": 0,
+      "maxGradeDifferencePercent": 0,
+      "maxCurvatureDifference": 0,
+      "maxAdvanceDifferenceM": 0,
+      "sourcePointsUnchanged": true,
+      "diagnostics": {
+        "version": 3,
+        "filletCount": 928,
+        "modeledTurnarounds": 0,
+        "turnaroundDistances": [],
+        "compoundTurns": [
+          {
+            "from": 4125,
+            "to": 4145,
+            "radius": 3,
+            "maxDeviation": 1.9,
+            "reason": "Reconstruct the compound bend from three map-derived vertices as one tangent riding arc. The 3.8 m approach road provides room for the bounded correction; this is a visual reconstruction, not a surveyed corner radius.",
+            "measuredMaximumDeviation": 1.610716983224369,
+            "entryDistance": 4126.540845308975,
+            "exitDistance": 4139.1259737984
+          }
+        ],
+        "filletCorridorMetres": 0.9,
+        "jitterCorrectionMetres": 0.25,
+        "turnaroundRadiusMetres": 0.8
+      },
+      "local": {
+        "maxCurvature": 0.33333333333333504,
+        "minimumRadius": 2.999999999999985,
+        "minHorizontalScale": 0.6684131558230308,
+        "maxHeightAnchorError": 0
+      }
+    },
+    {
+      "name": "El Tony review range",
+      "comparedSamples": 1361,
+      "ranges": [
+        [
+          4970,
+          5310
+        ]
+      ],
+      "maxPositionDifferenceM": 0,
+      "maxTangentDifference": 0,
+      "maxGradeDifferencePercent": 0,
+      "maxCurvatureDifference": 0,
+      "maxAdvanceDifferenceM": 0,
+      "sourcePointsUnchanged": true,
+      "diagnostics": {
+        "version": 3,
+        "filletCount": 928,
+        "modeledTurnarounds": 0,
+        "turnaroundDistances": [],
+        "compoundTurns": [
+          {
+            "from": 4125,
+            "to": 4145,
+            "radius": 3,
+            "maxDeviation": 1.9,
+            "reason": "Reconstruct the compound bend from three map-derived vertices as one tangent riding arc. The 3.8 m approach road provides room for the bounded correction; this is a visual reconstruction, not a surveyed corner radius.",
+            "measuredMaximumDeviation": 1.610716983224369,
+            "entryDistance": 4126.540845308975,
+            "exitDistance": 4139.1259737984
+          }
+        ],
+        "filletCorridorMetres": 0.9,
+        "jitterCorrectionMetres": 0.25,
+        "turnaroundRadiusMetres": 0.8
+      }
+    },
+    {
+      "name": "Dentenberg",
+      "comparedSamples": 48950,
+      "ranges": [
+        [
+          0,
+          1000000
+        ]
+      ],
+      "maxPositionDifferenceM": 0,
+      "maxTangentDifference": 0,
+      "maxGradeDifferencePercent": 0,
+      "maxCurvatureDifference": 0,
+      "maxAdvanceDifferenceM": 0,
+      "sourcePointsUnchanged": true,
+      "diagnostics": {
+        "version": 3,
+        "filletCount": 2274,
+        "modeledTurnarounds": 1,
+        "turnaroundDistances": [
+          4725
+        ],
+        "compoundTurns": [],
+        "filletCorridorMetres": 0.9,
+        "jitterCorrectionMetres": 0.25,
+        "turnaroundRadiusMetres": 0.8
+      }
+    }
+  ],
+  "turnaroundBankRegression": {
+    "method": "Offline actual private Dentenberg route and its X-mirrored counterpart, physical 2 m/s at 60 Hz; checked sustained positive/negative apex curvature d4724.5\u20134725.6. Source route is not redistributed.",
+    "results": [
+      {
+        "mirrored": false,
+        "checked": 38,
+        "minBankIntoTurnRad": 0.1422399747308965
+      },
+      {
+        "mirrored": true,
+        "checked": 38,
+        "minBankIntoTurnRad": 0.1422399747308965
+      }
+    ]
+  },
+  "nativeUi": {
+    "isolatedWithoutBluetooth": true,
+    "practiceCornerFall": {
+      "practice": true,
+      "distance": 4717.41943076916,
+      "speed": 0,
+      "recovery": 2.2317037,
+      "crashKind": "corner",
+      "crashSequence": 1,
+      "frontBrake": 0,
+      "rearBrake": 0
+    },
+    "injectedCrashState": false,
+    "recoveryResumed": true,
+    "pauseSeekResume": "PASS"
+  },
+  "rendererBenchmarks": {
+    "scope": "Renderer-only, pixel ratio1; no screenshot work in timing, no Bluetooth/trainer/HUD/audio. CPU submission is not GPU time. Corrected deadline pacer used for both versions.",
+    "results": [
+      {
+        "version": "before-paced",
+        "course": "al-dente",
+        "startChainageM": 4320,
+        "speedMps": 8,
+        "width": 960,
+        "height": 540,
+        "warmupSeconds": 5,
+        "durationSeconds": 20,
+        "targetFps": 30,
+        "fps": 29.999550006749896,
+        "frameIntervalMs": {
+          "p50": 33.30000000000109,
+          "p95": 33.400000000001455,
+          "p99": 33.5,
+          "max": 33.70000000000073
+        },
+        "cpuSubmissionMs": {
+          "p50": 2.300000011920929,
+          "p95": 3.399999976158142,
+          "p99": 5.599999964237213,
+          "max": 11.299999952316284
+        },
+        "stallsOver66ms": 0,
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 660 (0x000011C0) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      },
+      {
+        "version": "after-wrap-final",
+        "course": "al-dente",
+        "startChainageM": 4320,
+        "speedMps": 8,
+        "width": 960,
+        "height": 540,
+        "warmupSeconds": 5,
+        "durationSeconds": 20,
+        "targetFps": 30,
+        "fps": 29.9995500067499,
+        "frameIntervalMs": {
+          "p50": 33.30000000000291,
+          "p95": 33.400000000001455,
+          "p99": 33.5,
+          "max": 50
+        },
+        "cpuSubmissionMs": {
+          "p50": 2.199999988079071,
+          "p95": 6,
+          "p99": 7,
+          "max": 11.699999988079071
+        },
+        "stallsOver66ms": 0,
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 660 (0x000011C0) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      }
+    ]
+  },
+  "installation": {
+    "protectedFilesUnchanged": 15,
+    "activitiesPreserved": true,
+    "appExeSha256": "9c4feef114b8f6841e18ed28517fb7bd626409c4d1d33acb34cb997ab7e7187d",
+    "installedGurtenSceneLoaded": true,
+    "trainerLoadInactiveAtVerification": true,
+    "closedNormallyAfterVerification": true
+  },
+  "media": [
+    {
+      "file": "images/dentenberg-trail-feel-comparison.mp4",
+      "bytes": 10887557,
+      "sha256": "b9ae7bf3b37c89ec4b8e89fb1da5e278de990ebb0bcc25ef0dfeae66a45e5508"
+    },
+    {
+      "file": "images/dentenberg-trail-feel-comparison.gif",
+      "bytes": 7667429,
+      "sha256": "eaddfa19a9f15f6e870dca73af2be53e25b0a1771748dc02324fb69d2d2ab99f"
+    },
+    {
+      "file": "images/dentenberg-trail-feel-comparison.png",
+      "bytes": 682612,
+      "sha256": "a53e6ca0c766935436934466f88852a0baa893e231365fb0192cd44b8a37888e"
+    },
+    {
+      "file": "images/gurten-jumps-trail-feel.gif",
+      "bytes": 7105773,
+      "sha256": "791728ba3cdb557a4a669ece9bedb3b5c09b64441c161306053e1230a85f6550"
+    },
+    {
+      "file": "images/trail-feel-reviewed-sections.mp4",
+      "bytes": 27197000,
+      "sha256": "47332e31df4636c504b34ab2048ffac1a906ba9367c93d5d5accb67aa0198078"
+    },
+    {
+      "file": "images/gurten-jump-shoulders-2026-11-28.jpg",
+      "bytes": 150630,
+      "sha256": "71da6364de244449c866874b35a1128bc8da8378ae807dc90c96602616177db3"
+    },
+    {
+      "file": "images/dentenberg-corner-fall-2026-11-28.jpg",
+      "bytes": 315347,
+      "sha256": "94db5dcd38b6ab06bebb02f1bd5331bc32b3a3feed75a8c619ddfe8036443e64"
+    },
+    {
+      "file": "images/gurten-compound-turn-comparison.mp4",
+      "bytes": 1106854,
+      "sha256": "8fefdd38d916cc6c2971b8edbb84e9ad50f96655691dde5ae245df67f8e1f66b"
+    },
+    {
+      "file": "images/gurten-compound-turn-comparison.gif",
+      "bytes": 2065650,
+      "sha256": "26e4b6c8f0c9760ce8249f9b1ab53d9a394fe76594d7d3a6bc3702ba66d577bb"
+    },
+    {
+      "file": "images/gurten-compound-turn-comparison.png",
+      "bytes": 185878,
+      "sha256": "7643e99155924dc4176167cc4474b2b8824e83be74eebd4b03211b5d2af190bc"
+    }
+  ],
+  "limits": [
+    "Real monitor/lever/on-bike feel remains unverified.",
+    "Routes are automatically followed; no freely steered tyre or full rider dynamics.",
+    "Jump contact is visual support, not airborne ride physics or physical trainer braking.",
+    "Inferred source geometry remains documented and reviewable; public-course audits retain pending review flags.",
+    "No private recordings, source GPX/FIT, device identifiers, settings or activities published."
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "course": "al-dente",
+  "courseLabel": "DENTENBERG",
+  "beforeLabel": "PREVIOUS RELEASE",
+  "afterLabel": "CONTINUOUS TURNS",
+  "mp4Bytes": 10887557,
+  "gifBytes": 7667429,
+  "gifFrames": 80,
+  "seconds": 12,
+  "fps": 12,
+  "gifStartSeconds": 2.0,
+  "gifSeconds": 8.0,
+  "startMeters": 4320,
+  "endMeters": 4415.333333333333,
+  "width": 640,
+  "height": 224,
+  "method": "Deterministic engine capture at matching source chainages; physical-speed input drives camera cues, but reconstructed curve length can differ. Not a real-time performance measurement",
+  "audio": null
+}

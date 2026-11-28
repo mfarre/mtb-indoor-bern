@@ -2,40 +2,6 @@ using System.Text.Json;
 
 namespace MTBIndoorBern;
 
-internal sealed class RoutePoint
-{
-    public double D { get; set; }
-    public double X { get; set; }
-    public double Y { get; set; }
-    public double Z { get; set; }
-    public double Alt { get; set; }
-    public double Grade { get; set; }
-}
-
-internal sealed class Course
-{
-    public double Length { get; set; }
-    public double Ascent { get; set; }
-    public RoutePoint[] Points { get; set; } = [];
-    public static Course Load(string file)
-    {
-        var route = JsonSerializer.Deserialize<Course>(File.ReadAllText(file), new JsonSerializerOptions { PropertyNameCaseInsensitive = true })!;
-        if (route.Points.Length < 2 || route.Length < 100 || route.Points.Any(p => !double.IsFinite(p.Grade)) ||
-            route.Points.Zip(route.Points.Skip(1)).Any(p => p.First.D >= p.Second.D))
-            throw new InvalidDataException("The course route is invalid.");
-        return route;
-    }
-    public RoutePoint At(double distance)
-    {
-        distance = Math.Clamp(distance, 0, Length);
-        int left = 0, right = Points.Length - 1;
-        while (right - left > 1) { int mid = (left + right) / 2; if (Points[mid].D <= distance) left = mid; else right = mid; }
-        var a = Points[left]; var b = Points[right]; double t = (distance - a.D) / (b.D - a.D);
-        return new RoutePoint { D = distance, X = a.X + (b.X - a.X) * t, Y = a.Y + (b.Y - a.Y) * t,
-            Z = a.Z + (b.Z - a.Z) * t, Alt = a.Alt + (b.Alt - a.Alt) * t, Grade = a.Grade };
-    }
-}
-
 internal static class RidePhysics
 {
     // Compatibility entry points for diagnostics; active rides use their saved BikeProfile.
@@ -289,7 +255,7 @@ internal sealed class RideSession
         dt = Math.Clamp(dt, 0, .25);
         if (Live && (!Fresh || activeControl != trainer.Control || activeControl?.IsControlling != true))
         { _ = PauseAsync("Ride paused: KICKR signal or control was lost"); return; }
-        // Small fixed upper step keeps braking and corner penalties stable at 10 Hz or after a delayed frame.
+        // Small fixed upper step keeps braking and grip stable at 10 Hz or after a delayed frame.
         for (double remaining = dt; remaining > .000001;)
         {
             double step = Math.Min(.025, remaining); remaining -= step;
@@ -304,7 +270,7 @@ internal sealed class RideSession
                     Velocity = demoPhysicalVelocity * DemoSpeed;
                 }
                 else Velocity = Handling.Step(Velocity, watts, before.Grade, RiderKg, FallbackBrakePressed, Trail.At(Distance), Distance, step, Bike, Trail.SurfaceAt(Distance), FrontLeverPressure, RearLeverPressure);
-                Distance = Math.Min(course.Length, Distance + Velocity * step);
+                Distance = course.Advance(Distance, Velocity * step);
                 Elapsed += step;
                 Climbed += Math.Max(0, course.At(Distance).Alt - before.Alt);
             }
@@ -403,7 +369,7 @@ internal sealed class RideSession
         Check(ride.Handling.Brake == 0, "Resume requires released levers before accepting held hardware input");
         ride.SetLeverBrakes(0, 0); ride.Tick(.1); ride.SetLeverBrakes(1, 0);
         for (int i = 0; i < 10 && ride.Handling.Recovery == 0; i++) ride.Tick(.1);
-        Check(ride.Handling.CrashKind == "front-lock" && ride.Handling.CrashSequence == 1 && ride.Running, "A front lock is a virtual recovery, not a session pause");
+        Check(ride.Handling.CrashKind == "brake-grab" && ride.Handling.CrashSequence == 1 && ride.Running, "An abrupt front squeeze is a virtual fall and recovery, not a session pause");
         double stoppedAt = ride.Distance, elapsedAt = ride.Elapsed;
         for (int i = 0; i < 20; i++) ride.Tick(.1);
         Check(ride.Distance == stoppedAt && Math.Abs(ride.Elapsed - elapsedAt - 2) < 1e-8 && ride.Running, "Recovery costs elapsed time without moving the avatar or stopping the session");
@@ -468,14 +434,14 @@ internal sealed class RideSession
         if (demoView.GetProperty("presentationEpoch").GetString() == initialView.GetProperty("presentationEpoch").GetString() ||
             !demoView.GetProperty("audio").GetProperty("synthetic").GetBoolean()) throw new Exception("Demo must start a new presentation epoch with explicit synthetic audio semantics");
         for(int i=0;i<100;i++) ride.Tick(.1);
-        if (Math.Abs(ride.Distance - 62) > .01 || trainer.Control is not null) throw new Exception("Demo must advance without controlling trainer");
+        if (Math.Abs(course.MetresBetween(0,ride.Distance) - 62) > .01 || trainer.Control is not null) throw new Exception("Demo must advance at physical speed without controlling trainer");
         if (ride.CurrentActivity is not null || ride.EstimatedCalories is not null || ride.WorkKj is not null || ride.EnergyMeasuredSeconds != 0)
             throw new Exception("Synthetic demo watts must not create calories or a Strava activity");
         foreach(int multiplier in new[]{2,4,8,1})
         {
             double previous=ride.Distance, elapsed=ride.Elapsed;
             ride.CycleDemoSpeed(); for(int i=0;i<10;i++)ride.Tick(.1);
-            if(ride.DemoSpeed!=multiplier || Math.Abs(ride.Distance-previous-6.2*multiplier)>.001 || Math.Abs(ride.Elapsed-elapsed-1)>.001 || trainer.Control is not null)
+            if(ride.DemoSpeed!=multiplier || Math.Abs(course.MetresBetween(previous,ride.Distance)-6.2*multiplier)>.001 || Math.Abs(ride.Elapsed-elapsed-1)>.001 || trainer.Control is not null)
                 throw new Exception("Demo acceleration must change travel only and wrap to 1x");
         }
         ride.PauseAsync().GetAwaiter().GetResult(); double pausedDistance = ride.Distance;
@@ -492,14 +458,14 @@ internal sealed class RideSession
         if (JsonSerializer.SerializeToElement(ride.Snapshot()).GetProperty("presentationEpoch").GetString() != epochAfterSeek) throw new Exception("Ignored seek must not reset presentation");
         if(ride.Distance!=pausedDistance)throw new Exception("Non-finite seek");
         ride.ResumeAsync().GetAwaiter().GetResult(); ride.Tick(.1);
-        if(ride.DemoSpeed!=2 || Math.Abs(ride.Distance-pausedDistance-1.24)>.001)throw new Exception("Resume demo speed");
+        if(ride.DemoSpeed!=2 || Math.Abs(course.MetresBetween(pausedDistance,ride.Distance)-1.24)>.001)throw new Exception("Resume demo speed");
         ride.SeekDemo(1000);ride.Tick(.1);
-        if(ride.Mode!="demo"||Math.Abs(ride.Distance-1001.24)>.001||trainer.Control is not null)throw new Exception("Running seek without trainer control");
+        if(ride.Mode!="demo"||Math.Abs(course.MetresBetween(1000,ride.Distance)-1.24)>.001||trainer.Control is not null)throw new Exception("Running seek without trainer control");
         ride.SeekDemo(-50);if(ride.Distance!=0)throw new Exception("Seek lower bound");
         ride.SeekDemo(course.Length+100);if(ride.Mode!="finished"||ride.Distance!=course.Length)throw new Exception("Seek upper bound");
         ride.SeekDemo(1000);if(ride.Mode!="paused"||ride.Distance!=1000)throw new Exception("Seek from finish");
         ride.ResumeAsync().GetAwaiter().GetResult();
-        ride.JumpDemo(course.Length-10);ride.CycleDemoSpeed();ride.CycleDemoSpeed();ride.Tick(.25);
+        ride.SeekDemo(course.Advance(course.Length,-10));ride.CycleDemoSpeed();ride.CycleDemoSpeed();ride.Tick(.25);
         if(ride.Mode!="finished" || ride.Distance!=course.Length || ride.Velocity!=0)throw new Exception("Fast demo must stop at finish");
         for(int i=0;i<30;i++) ride.Shift(1); if(ride.Gear != 12) throw new Exception("Gear upper bound");
         for(int i=0;i<30;i++) ride.Shift(-1); if(ride.Gear != 1) throw new Exception("Gear lower bound");

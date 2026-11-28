@@ -4,12 +4,24 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 from PIL import Image
 
+def preserve_source(gpx,work,out):
+    """Preserve the bytes in a private work folder, without changing inputs."""
+    source_bytes=gpx.read_bytes();source_hash=hashlib.sha256(source_bytes).hexdigest()
+    previous=work/'manifest.json'
+    if previous.exists() and json.loads(previous.read_text(encoding='utf-8'))['inputSha256']!=source_hash:raise ValueError('Use a new work folder for a different GPX to avoid stale map data.')
+    if work==out or out in work.parents:raise ValueError('The import work folder must be outside the course output folder.')
+    original=work/'original.gpx'
+    if original.exists() and original.read_bytes()!=source_bytes:raise ValueError('Preserved original differs; use a new import work folder.')
+    if not original.exists():original.write_bytes(source_bytes)
+    return source_bytes,source_hash
+
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('gpx',type=Path);ap.add_argument('--work',type=Path,required=True);ap.add_argument('--output',type=Path,required=True);ap.add_argument('--name',required=True);args=ap.parse_args()
     work=args.work.resolve();out=args.output.resolve();work.mkdir(parents=True,exist_ok=True);out.mkdir(parents=True,exist_ok=True)
-    previous=work/'manifest.json'
-    if previous.exists() and json.loads(previous.read_text(encoding='utf-8'))['inputSha256']!=hashlib.sha256(args.gpx.read_bytes()).hexdigest():raise ValueError('Use a new work folder for a different GPX to avoid stale map data.')
-    root=ET.parse(args.gpx).getroot();ns={'g':'http://www.topografix.com/GPX/1/1'}
+    # Keep the exact input only in the private import workspace, never in the
+    # playable/public course output. Do not overwrite a different original.
+    source_bytes,source_hash=preserve_source(args.gpx,work,out)
+    root=ET.fromstring(source_bytes);ns={'g':'http://www.topografix.com/GPX/1/1'}
     if len(root.findall('.//g:trkseg',ns))!=1:raise ValueError('Supply one continuous GPX track segment.')
     points=[]
     for p in root.findall('.//g:trkpt',ns):
@@ -34,7 +46,7 @@ def main():
     step=180/2**14
     terrainBounds={'x0':math.floor((west+180)/step),'x1':math.floor((east+180)/step),'y0':math.floor((bottom+90)/step),'y1':math.floor((top+90)/step)}
     waypoints=[{'name':p.findtext('g:name',default='',namespaces=ns),'lat':float(p.attrib['lat']),'lon':float(p.attrib['lon'])} for p in root.findall('g:wpt',ns)]
-    manifest={'name':args.name,'origin':origin,'inputSha256':hashlib.sha256(args.gpx.read_bytes()).hexdigest(),'inputName':args.gpx.name,'output':str(out),'imagery':imagery,'terrainBounds':terrainBounds,'bounds':{'west':west,'east':east,'south':bottom,'north':top},'waypoints':waypoints,'summary':{'distanceM':length,'ascentM':ascent,'loopGapM':distance(points[0],points[-1])}}
+    manifest={'name':args.name,'origin':origin,'inputSha256':source_hash,'inputName':args.gpx.name,'preservedOriginal':'original.gpx','output':str(out),'imagery':imagery,'terrainBounds':terrainBounds,'bounds':{'west':west,'east':east,'south':bottom,'north':top},'waypoints':waypoints,'summary':{'distanceM':length,'ascentM':ascent,'loopGapM':distance(points[0],points[-1])}}
     (work/'manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2),encoding='utf-8');(work/'input-route.json').write_text(json.dumps({'summary':manifest['summary'],'points':points,'source':args.gpx.name},ensure_ascii=False),encoding='utf-8')
     (work/'terrain').mkdir(exist_ok=True);(work/'imagery').mkdir(exist_ok=True)
     def download(url,path,data=None):

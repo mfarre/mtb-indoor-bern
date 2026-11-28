@@ -41,6 +41,8 @@ flowchart LR
 
 For routes without a recording, the [Swiss GPX import tools](../tools/course-import/README.md) combine a planned GPX with SWISSIMAGE, terrain and OpenStreetMap data. The [Gurten documentation](GURTEN.md) shows a map-based reconstruction supported by photographs. These sources complement field observations; they do not provide measured positions for every obstacle.
 
+Use the [GPX import and acceptance workflow](course-import-workflow.md) for every new route. Keep the original GPX and its checksum, retain the generated geometry-quality report, and record visual checks of the flagged bends and elevation transitions. The Dentenberg camera findings, GPS-noise checks and braking checks are reusable criteria. A successful numerical audit alone does not establish that riding the course looks or feels natural.
+
 ## Implemented and planned
 
 | Capability | Current status |

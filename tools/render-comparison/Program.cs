@@ -4,7 +4,8 @@ using Microsoft.Web.WebView2.WinForms;
 
 internal sealed record CaptureSpec(string SceneFolder, string OutputFolder, double StartMeters = 4000,
     double SpeedMps = 6.2, int Seconds = 10, int Fps = 12, string CourseId = "al-dente",
-    string Mode = "capture", int Width = 960, int Height = 540, int WarmupSeconds = 5);
+    string Mode = "capture", int Width = 960, int Height = 540, int WarmupSeconds = 5,
+    string TravelMode = "chainage");
 
 internal static class Program
 {
@@ -15,11 +16,21 @@ internal static class Program
         var path=args.Length>0?args[0]:Path.Combine(AppContext.BaseDirectory,"capture.json");
         try
         {
-            var spec=JsonSerializer.Deserialize<CaptureSpec>(File.ReadAllText(path),new JsonSerializerOptions{PropertyNameCaseInsensitive=true})!;
+            var json=File.ReadAllText(path);
+            var options=new JsonSerializerOptions{PropertyNameCaseInsensitive=true};
+            var specs=json.TrimStart().StartsWith('[')
+                ? JsonSerializer.Deserialize<CaptureSpec[]>(json,options)!
+                : [JsonSerializer.Deserialize<CaptureSpec>(json,options)!];
+            if(specs.Length is <1 or >20)throw new InvalidDataException("Expected 1–20 capture configurations");
+            foreach(var spec in specs)
+            {
+            if(spec.TravelMode is not ("chainage" or "physical"))throw new InvalidDataException("Invalid travel mode");
             if(!Directory.Exists(spec.SceneFolder)||spec.Seconds is <1 or >60||spec.Fps is <1 or >60||!double.IsFinite(spec.StartMeters)||spec.StartMeters<0||!double.IsFinite(spec.SpeedMps)||spec.SpeedMps is <=0 or >50||spec.Mode is not ("capture" or "benchmark" or "audio")||spec.Width is <320 or >2560||spec.Height is <180 or >1440||spec.WarmupSeconds is <0 or >10)
                 throw new InvalidDataException("Invalid capture settings");
             Directory.CreateDirectory(spec.OutputFolder);
             Application.Run(new CaptureForm(spec));
+            if(Environment.ExitCode!=0)break;
+            }
         }
         catch(Exception ex){MessageBox.Show(ex.Message,"Render capture");Environment.ExitCode=1;}
     }
@@ -118,12 +129,13 @@ internal sealed class CaptureForm:Form
         core.ProcessFailed+=(_,e)=>Fail(new Exception(e.ProcessFailedKind.ToString()));
         // Every run may map this virtual origin to a different renderer version.
         await core.Profile.ClearBrowsingDataAsync(CoreWebView2BrowsingDataKinds.DiskCache);
-        core.Navigate("https://render.local/capture.html?course="+Uri.EscapeDataString(spec.CourseId));watchdog.Start();
+        core.Navigate("https://render.local/capture.html?course="+Uri.EscapeDataString(spec.CourseId)+(File.Exists(Path.Combine(source,"route-sampling.js"))?"&geometry=continuous":""));watchdog.Start();
     }
     private async Task NextAsync()
     {
         watchdog.Start();
-        var args=JsonSerializer.Serialize(new{distance=spec.StartMeters+frame*spec.SpeedMps/spec.Fps,dt=1.0/spec.Fps});
+        var args=JsonSerializer.Serialize(new{distance=spec.StartMeters+frame*spec.SpeedMps/spec.Fps,physicalSpeedMps=spec.SpeedMps,dt=1.0/spec.Fps,
+            start=spec.StartMeters,elapsed=frame/(double)spec.Fps,travelMode=spec.TravelMode});
         await web.CoreWebView2.ExecuteScriptAsync($"window.renderCaptureFrame({args})");
         Text=$"MTB Indoor · Capture {frame+1}/{spec.Seconds*spec.Fps}";
     }

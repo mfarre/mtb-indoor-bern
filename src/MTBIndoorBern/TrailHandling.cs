@@ -6,8 +6,8 @@ namespace MTBIndoorBern;
 
 internal sealed record TrailCorner(double Distance, double Limit, int Direction, string Surface, double Width)
 {
-    public double Start => Distance - 14;
-    public double End => Distance + 14;
+    public double Start { get; init; } = Distance;
+    public double End { get; init; } = Distance;
 }
 internal sealed record DescentStage(string Id, string Name, double Start, double End)
 {
@@ -20,9 +20,20 @@ internal sealed class TrailPlan
     public DescentStage? Stage { get; }
     public string RecordKey { get; }
     private readonly List<(double From,double To,string Surface,double Width)> surfaces = [];
+    private readonly double[] curvature;
+    private readonly double length;
+    private const double SampleSpacing = 2;
     public string SurfaceAt(double distance)=>surfaces.FirstOrDefault(s=>distance>=s.From&&distance<s.To).Surface??"gravel";
+    private (string Kind,double Width) Surface(double distance)
+    {
+        var sample=surfaces.FirstOrDefault(s=>distance>=s.From&&distance<s.To);
+        return (sample.Surface??"gravel",sample.Width>0?sample.Width:2);
+    }
+    private static double Grip(string surface,double width)
+        => (surface switch { "asphalt" => .46, "leaves" => .25, _ => .33 }) * Math.Clamp(width/2,.8,1.1);
     public TrailPlan(Course course, string? routeFile = null)
     {
+        length=course.Length;
         string appearance = routeFile is null ? "" : Path.Combine(Path.GetDirectoryName(routeFile)!, "appearance.json");
         if (File.Exists(appearance))
         {
@@ -30,30 +41,64 @@ internal sealed class TrailPlan
             foreach (var s in doc.RootElement.GetProperty("segments").EnumerateArray())
                 surfaces.Add((s.GetProperty("from").GetDouble(), s.GetProperty("to").GetDouble(), s.GetProperty("surface").GetString()!, s.GetProperty("width").GetDouble()));
         }
-        var samples = new List<TrailCorner>();
-        for (double d = 20; d < course.Length - 20; d += 5)
+        // Physics follows the same continuous centreline as the renderer. Average
+        // signed curvature, not absolute polygon turns: alternating GPS jitter
+        // cancels while a coherent bend/hairpin retains its direction and demand.
+        // Unwrap through the renderer's fine heading steps. Comparing only two
+        // endpoint tangents folds a turn beyond 180 degrees onto the other side.
+        var road = course.RenderPoints; var roadDistances = road.Select(p => p.D).ToArray();
+        var frames = road.Select(p => course.FrameAt(p.D)).ToArray(); var headings = new double[road.Length];
+        static double Turn(RouteFrame a, RouteFrame b) => Math.Atan2(a.TangentZ * b.TangentX - a.TangentX * b.TangentZ,
+            a.TangentX * b.TangentX + a.TangentZ * b.TangentZ);
+        for (int i = 1; i < road.Length; i++) headings[i] = headings[i - 1] + Turn(frames[i - 1], frames[i]);
+        double Heading(double d, RouteFrame frame)
         {
-            var a = course.At(d - 14); var b = course.At(d); var c = course.At(d + 14);
-            double ux = b.X - a.X, uz = b.Z - a.Z, vx = c.X - b.X, vz = c.Z - b.Z;
-            double cross = ux * vz - uz * vx;
-            double denominator = Math.Sqrt((ux * ux + uz * uz) * (vx * vx + vz * vz) * (Math.Pow(c.X - a.X, 2) + Math.Pow(c.Z - a.Z, 2)));
-            double curvature = denominator > .01 ? Math.Abs(2 * cross / denominator) : 0;
-            var surface = surfaces.FirstOrDefault(s => d >= s.From && d < s.To);
-            string kind = surface.Surface ?? "gravel"; double width = surface.Width > 0 ? surface.Width : 2;
-            // Gameplay calibration, not surveyed grip or real-world speed advice.
-            double grip = kind switch { "asphalt" => .46, "leaves" => .25, _ => .33 };
-            double limit = Math.Clamp(Math.Sqrt(grip * 9.81 * Math.Clamp(width / 2, .8, 1.1) / Math.Max(curvature, .0001)), 12 / 3.6, 45 / 3.6);
-            samples.Add(new(d, limit, Math.Sign(cross), kind, width));
+            int i = RouteGeometry.Segment(roadDistances, d);
+            return headings[i] + Turn(frames[i], frame);
         }
+        double LocalCurvature(double distance)
+        {
+            // Integrate heading over a short piece of the continuous curve.
+            // Sampling a spline's one-sided second derivative exactly at every
+            // source knot can alias small alternating errors into a false turn.
+            double from=Math.Max(0,distance-3),to=Math.Min(length,distance+3);
+            var a=course.FrameAt(from);var b=course.FrameAt(to);
+            double angle=Heading(to,b)-Heading(from,a);
+            double slope=(a.TangentY+b.TangentY)/2;
+            double horizontal=course.MetresBetween(from,to)/Math.Sqrt(1+slope*slope);
+            return horizontal>.001?angle/horizontal:0;
+        }
+        var raw=Enumerable.Range(0,(int)Math.Ceiling(length/SampleSpacing)+1)
+            .Select(i=>LocalCurvature(Math.Min(length,i*SampleSpacing))).ToArray();
+        curvature=new double[raw.Length];
+        for(int i=0;i<raw.Length;i++)
+        {
+            double sum=0,weight=0;
+            for(int offset=-3;offset<=3;offset++)
+            {
+                int at=Math.Clamp(i+offset,0,raw.Length-1);double w=4-Math.Abs(offset);
+                sum+=(double.IsFinite(raw[at])?raw[at]:0)*w;weight+=w;
+            }
+            double k=sum/weight;curvature[i]=Math.Abs(k)<.0015?0:k;
+        }
+        // These intervals support anticipation/route metadata only. There is no
+        // peak-speed zone: At(distance) always samples actual local curvature.
         var corners = new List<TrailCorner>();
-        for (int i = 1; i < samples.Count - 1; i++)
+        TrailCorner? candidate=null;
+        for (int i = 0; i < curvature.Length; i++)
         {
-            var p = samples[i];
-            if (p.Limit >= 38 / 3.6 || p.Limit > samples[i - 1].Limit || p.Limit >= samples[i + 1].Limit) continue;
-            if (corners.Count > 0 && p.Distance - corners[^1].Distance < 42)
-            { if (p.Limit < corners[^1].Limit) corners[^1] = p; }
-            else corners.Add(p);
+            double distance=Math.Min(length,i*SampleSpacing);var contact=At(distance);
+            if(contact is null||contact.Limit>=38/3.6||candidate is not null&&contact.Direction!=candidate.Direction)
+            {
+                if(candidate is not null&&candidate.End-candidate.Start>=4)corners.Add(candidate);
+                candidate=null;
+            }
+            if(contact is null||contact.Limit>=38/3.6)continue;
+            if(candidate is null)candidate=contact;
+            else if(contact.Limit<candidate.Limit)candidate=contact with { Start=candidate.Start,End=distance };
+            else candidate=candidate with { End=distance };
         }
+        if(candidate is not null&&candidate.End-candidate.Start>=4)corners.Add(candidate);
         Corners = corners.ToArray();
         string handlingFile = routeFile is null ? "" : Path.Combine(Path.GetDirectoryName(routeFile)!, "handling.json");
         if (File.Exists(handlingFile))
@@ -64,10 +109,20 @@ internal sealed class TrailPlan
             if (stage.Start < 0 || stage.End > course.Length || stage.End <= stage.Start + 100) throw new InvalidDataException("Invalid downhill section");
             Stage = stage;
         }
-        string identity = JsonSerializer.Serialize(new { version = 2, course.Points, Corners, Stage });
+        string identity = JsonSerializer.Serialize(new { version = 3, course.Points, curvature, Corners, Stage });
         RecordKey = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(identity)))[..20];
     }
-    public TrailCorner? At(double distance) => Corners.FirstOrDefault(c => distance >= c.Start && distance <= c.End);
+    public TrailCorner? At(double distance)
+    {
+        if(!double.IsFinite(distance))return null;
+        double position=Math.Clamp(distance,0,length)/SampleSpacing;int index=Math.Min(curvature.Length-1,(int)position);
+        double k=curvature[index]+(curvature[Math.Min(index+1,curvature.Length-1)]-curvature[index])*(position-index);
+        if(Math.Abs(k)<.0015)return null;
+        var surface=Surface(distance);
+        // Unbounded speed here is deliberate: a nearly straight trail must not
+        // inherit a synthetic 45 km/h corner threshold.
+        return new(distance,Math.Sqrt(Grip(surface.Kind,surface.Width)*9.81/Math.Abs(k)),Math.Sign(k),surface.Kind,surface.Width);
+    }
     public TrailCorner? Next(double distance, double range = 140) => Corners.FirstOrDefault(c => c.End >= distance && c.Start <= distance + range);
     public object Snapshot() => new { type = "trail", corners = Corners.Select(c => new { distance = c.Distance, limit = c.Limit * 3.6, direction = c.Direction, surface = c.Surface, width = c.Width }),
         // Keep the stored stage name in RecordKey so an English UI preserves existing records.
@@ -87,27 +142,38 @@ internal sealed class TrailHandling
     public string? CrashKind { get; private set; }
     public int OffTracks { get; private set; }
     public int Side { get; private set; } = 1;
-    private double ignoreUntil = -1;
     private double frontLockSeconds;
     private bool frontCrashLatched;
+    private bool frontLowObserved;
+    private double frontLowPressure,lastFrontInput,secondsSinceLow=double.PositiveInfinity;
     // Gameplay thresholds, not measured tyre grip or real-world braking advice.
-    internal const double FrontLockThreshold = .92, FrontLockMinimumSpeed = 4, FrontLockDuration = .25, RecoverySeconds = 3;
+    internal const double FrontLockThreshold = .90, FrontLockMinimumSpeed = 4, FrontLockDuration = .25, RecoverySeconds = 3;
+    internal const double FrontGrabHigh = .85, FrontGrabRise = .65, FrontGrabWindow = .18;
     internal static double Pressure(double value) => double.IsFinite(value) ? Math.Clamp(value, 0, 1) : 0;
     private static double Approach(double value, double target, double dt, double rise = 5, double fall = 9)
         => target > value ? Math.Min(target, value + rise * dt) : Math.Max(target, value - fall * dt);
-    public void Reset() { Release(); OffTracks = 0; ignoreUntil = -1; Side = 1; }
+    public void Reset() { Release(); OffTracks = 0; Side = 1; }
     public void Release()
     {
         Brake = FrontBrake = RearBrake = FrontSlip = RearSlip = Slip = Recovery = frontLockSeconds = 0;
         frontCrashLatched = false; CrashKind = null;
+        frontLowObserved=false;frontLowPressure=lastFrontInput=0;secondsSinceLow=double.PositiveInfinity;
         // Keep the event sequence monotonic; presentation epochs suppress replay.
     }
-    private void UpdatePressure(bool pressed, double front, double rear, double dt)
+    private bool UpdatePressure(bool pressed, double front, double rear, double dt)
     {
+        if(dt<=0)return false;
         FrontBrake = Approach(FrontBrake, Math.Max(pressed ? 1 : 0, front), dt);
         RearBrake = Approach(RearBrake, Math.Max(pressed ? 1 : 0, rear), dt);
         Brake = Math.Max(FrontBrake, RearBrake);
         if (front <= .1) frontCrashLatched = false;
+        secondsSinceLow+=dt;
+        if(front<=.2){frontLowObserved=true;frontLowPressure=front;secondsSinceLow=0;}
+        // This compares actual lever inputs, not the software pressure ramp.
+        // A held high input on initialisation is not an invented sudden squeeze.
+        bool grabbed=frontLowObserved&&lastFrontInput<FrontGrabHigh&&front>=FrontGrabHigh&&
+            front-frontLowPressure>=FrontGrabRise&&secondsSinceLow<=FrontGrabWindow;
+        lastFrontInput=front;return grabbed;
     }
     private bool Recover(double dt)
     {
@@ -122,13 +188,17 @@ internal sealed class TrailHandling
         Recovery = RecoverySeconds; OffTracks++; CrashSequence++; CrashKind = kind;
         frontLockSeconds = 0;
     }
-    private double ApplyBrakes(double speed, double front, double rear, double dt)
+    private double ApplyBrakes(double speed, double front, double rear, double dt,bool grabbed)
     {
         // Only proportional lever input can lock a wheel. Click/Space is the
         // assisted balanced fallback and retains the previous 5.5 m/s² stop.
         double rearTarget = speed >= 2 ? Math.Clamp((rear - .70) / .30, 0, 1) * Math.Clamp((speed - 1) / 3, 0, 1) : 0;
         RearSlip = Approach(RearSlip, rearTarget, dt, 4, 6);
-        bool frontLocked = !frontCrashLatched && front >= FrontLockThreshold && FrontBrake >= .9 && speed >= FrontLockMinimumSpeed;
+        if(grabbed&&!frontCrashLatched&&speed>=FrontLockMinimumSpeed)
+        {
+            frontCrashLatched=true;FrontSlip=1;Crash("brake-grab");return 0;
+        }
+        bool frontLocked = !frontCrashLatched && front >= FrontLockThreshold && FrontBrake >= FrontLockThreshold-1e-9 && speed >= FrontLockMinimumSpeed;
         frontLockSeconds = frontLocked ? frontLockSeconds + dt : 0;
         FrontSlip = frontLocked ? Math.Clamp(frontLockSeconds / FrontLockDuration, 0, 1) : Approach(FrontSlip, 0, dt, 5, 8);
         if (frontLockSeconds + 1e-9 >= FrontLockDuration)
@@ -141,18 +211,25 @@ internal sealed class TrailHandling
     {
         dt = double.IsFinite(dt) ? Math.Clamp(dt, 0, .25) : 0;
         frontBrake = Pressure(frontBrake); rearBrake = Pressure(rearBrake);
-        UpdatePressure(pressed, frontBrake, rearBrake, dt);
+        if(dt<=0)return double.IsFinite(speed)?Math.Max(0,speed):0;
+        bool grabbed=UpdatePressure(pressed, frontBrake, rearBrake, dt);
         if (Recover(dt)) return 0;
-        speed = ApplyBrakes(BikeDynamics.Speed(speed, watts, grade, weight, dt,bike??new(),surface), frontBrake, rearBrake, dt);
+        speed = ApplyBrakes(BikeDynamics.Speed(speed, watts, grade, weight, dt,bike??new(),surface), frontBrake, rearBrake, dt,grabbed);
         if (Recovery > 0) return 0;
-        double excess = corner is not null && distance > ignoreUntil ? Math.Max(0, Math.Pow(speed / corner.Limit, 2) - 1.08) : 0;
-        if (corner is not null && distance > ignoreUntil) excess += RearSlip * .35;
-        Slip = Math.Clamp(Slip + (excess > 0 ? excess * 1.6 : -1.8) * dt, 0, 1);
+        // Lateral demand is v²|curvature| / (mu*g). The local contact's Limit
+        // encodes sqrt(mu*g/|curvature|), with no arbitrary speed cap or zone.
+        // Longitudinal braking shares grip; a locked rear tyre loses lateral
+        // support only where the path is actually turning.
+        double longitudinal=.35*FrontBrake+.15*RearBrake;
+        double available=Math.Sqrt(Math.Max(.1,1-longitudinal*longitudinal))*(1-.45*RearSlip);
+        double demand=corner is { Limit: > 0 }&&double.IsFinite(corner.Limit)?Math.Pow(speed/corner.Limit,2)/available:0;
+        double excess=Math.Max(0,demand-1.06);
+        Slip = Math.Clamp(Slip + (excess > 0 ? Math.Min(4,excess)/.55 : -1.8) * dt, 0, 1);
         if (excess > 0)
         {
             Side = corner!.Direction == 0 ? 1 : -corner.Direction;
             speed = Math.Max(0, speed - Math.Min(2, excess * .7) * dt);
-            if (Slip >= 1) { Crash("corner"); ignoreUntil = corner.End + 3; return 0; }
+            if (Slip >= 1) { Crash("corner"); return 0; }
         }
         return speed;
     }
@@ -160,13 +237,14 @@ internal sealed class TrailHandling
     {
         dt = double.IsFinite(dt) ? Math.Clamp(dt, 0, .25) : 0;
         frontBrake = Pressure(frontBrake); rearBrake = Pressure(rearBrake);
-        UpdatePressure(pressed, frontBrake, rearBrake, dt);
+        if(dt<=0)return double.IsFinite(speed)?Math.Max(0,speed):0;
+        bool grabbed=UpdatePressure(pressed, frontBrake, rearBrake, dt);
         if (Recover(dt)) return 0;
         Slip = 0;
         // Exploration acceleration changes distance only. Wheel-lock thresholds
         // and audio always use this capped physical speed, never demo ×8 speed.
         speed = Brake == 0 ? 6.2 : double.IsFinite(speed) ? Math.Clamp(speed, 0, 6.2) : 0;
-        return ApplyBrakes(speed, frontBrake, rearBrake, dt);
+        return ApplyBrakes(speed, frontBrake, rearBrake, dt,grabbed);
     }
 }
 

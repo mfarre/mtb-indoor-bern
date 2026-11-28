@@ -24,7 +24,7 @@ Generic CC0 ground materials from Poly Haven provide colour, normal and roughnes
 
 The El Tony sign and flags remain interpretations of the photographed trail signage. Their placement and dimensions are approximate. The logo retains its existing attribution and trademark status; its appearance here does not imply app sponsorship. See the [Gurten feature documentation](GURTEN.md#jumps-berms-and-el-tony).
 
-The pilot does not change route coordinates, elevations, bike dynamics, gearing, trainer load, Bluetooth control or jump physics. The camera follows the same course and visual feature heights as before. There is still no airborne simulation. Rendering detail, surface shading and camera presentation cannot introduce extra KICKR resistance.
+The original woodland pilot did not change route coordinates, elevations, bike dynamics, gearing, trainer load, Bluetooth control or jump physics. At that milestone, the camera followed the course and visual feature heights without airborne presentation. The later [trail-feel revision](trail-feel.md) adds a shared continuous route curve and presentation-only jump contact: the camera and cockpit can briefly leave a constructed feature's surface while riding physics remains ground-following. Rendering detail, surface shading and this contact presentation do not introduce extra KICKR resistance.
 
 ## View and sound
 

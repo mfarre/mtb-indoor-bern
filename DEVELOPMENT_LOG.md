@@ -4,6 +4,40 @@
 
 This log records completed project milestones, their evidence and their limitations. It replaces the development history previously embedded in the README. Entries are newest first; interface screenshots have been refreshed on 22 November 2026 to show the English application. Dated verification reports remain unchanged. Planning work is identified explicitly when it has not been implemented or tested.
 
+## 28 November 2026 · Continuous turns, trail cues and braking consequences
+
+**The riding line now stays continuous through sparse GPX corners.** Windows physics, road construction and camera sampling share the same reconstructed curve. Tangent fillets replace polygonal heading jumps; rare near-reversals are explicit, reviewable turnaround interpretations. Original elevation anchors and landmark chainages remain, and physical travel uses the reconstructed path length. Terrain clearance follows that same line.
+
+![Dentenberg: previous installed release and revised continuous turns](docs/images/dentenberg-trail-feel-comparison.gif)
+
+*Actual renderer frames at matching source route positions, not a performance benchmark. The left side is the previous installed release; the right side is the final revision. [Full comparison](docs/images/dentenberg-trail-feel-comparison.mp4).*
+
+**The head and handlebars now move independently.** A stable view anticipates the bend, the cockpit reflects steering and lean, and nearby grounded detail conveys speed. A softly compressed leaf band makes Dentenberg's trail easier to follow. The owner's upright riding footage, limited motocross gameplay excerpts and published gaze/optic-flow studies informed these choices; they do not establish a calibrated bicycle dynamics model.
+
+**Rendered review led to two further corrections.** An early candidate still countersteered sharply at sparse vertices and was rejected. A second pass improved the approach gaze and trail readability. Gurten's jump decks and earth shoulders now widen with actual mound height, removing the pointed wings seen in the first capture. Heights, feature locations, all 40 descriptors and El Tony branding remain. Conservative camera contact over constructed features avoids attaching every head movement rigidly to the ramp; it does not add a complete airborne-bike physics model.
+
+A final slow/fast review found a different issue at Gurten's entrance: three map vertices squeezed one compound bend to about 1.23 m radius. An explicit, bounded course hint reconstructs it as one 3 m arc. Raw points and elevation anchors remain intact, maximum measured correction is 1.611 m, and the reason is retained with the course. Other single forest hairpins remain tight and were checked at lower speeds.
+
+[![Gurten entry before and after the local compound-turn correction](docs/images/gurten-compound-turn-comparison.gif)](docs/images/gurten-compound-turn-comparison.mp4)
+
+*The left side is a rejected intermediate candidate, not the previous installed release. Both move at 14.4 km/h for the same elapsed time. A separate slow Dentenberg hairpin check caught and corrected an angle-wrap error that briefly banked the handlebars the wrong way through a turn exceeding 180° across the camera's sampling window.*
+
+![Final Gurten jump-shape and camera review](docs/images/gurten-jumps-trail-feel.gif)
+
+*[38-second moving review](docs/images/trail-feel-reviewed-sections.mp4): Dentenberg turns and forest, Gurten's first table and El Tony. Offline rendering at stated speeds with stable camera; no Bluetooth devices or trainer commands.*
+
+**Failure to slow for a corner now produces a fall.** Grip uses continuous curvature and the braking/turning demand together. The old corner-warning boards, central next-corner card, artificial corner speed cap and penalty banner are gone. A sustained 90% front pull or a rapid roughly 10% → 90% grab can also cause a fall at speed. Rear-only locking retains skid feedback and can reduce corner grip without fabricating a front flip on a straight. All falls cost three seconds of recovery while timers continue. Ordinary demo remains an unscored tour; real rides and practice evaluate corner grip.
+
+![Actual corner fall during an isolated Dentenberg practice run](docs/images/dentenberg-corner-fall-2026-11-28.jpg)
+
+*This fall was produced by the actual practice physics after an unbraked corner, with no injected crash state or Bluetooth hardware. Recovery resumed the ride; pause, profile seeking and resume were also checked.*
+
+**Every future GPX import keeps the lessons.** The importer preserves the original bytes and SHA256 in a private work folder, writes a production-geometry/camera audit and maintains a review template with hotspot chainages. Human correction notes survive reruns; a source or implementation change makes earlier visual approval stale. Tight real hairpins are flagged for moving review rather than flattened just to pass a metric.
+
+**Verification:** public and personal Windows builds and complete self-tests passed, including the private Dentenberg course. Geometry parity, camera projection/contact, braking, terrain clearance, feature meshes, source preservation and import-audit checks passed. Multiple Dentenberg/Gurten sequences were rendered and inspected, including slow/fast tight turns and jump stress cases. [Verification record](docs/verification-trail-feel-2026-11-28.json) · [Design, sources and limitations](docs/trail-feel.md) · [Reusable GPX workflow](docs/course-import-workflow.md).
+
+The local installation was updated with all 15 protected settings, records and private-course files unchanged, and activities preserved. The installed Gurten scene loaded with trainer load inactive and the app then closed normally. The app still follows a route automatically. This release does not change Bluetooth transport or add physical trainer braking; feel with the actual monitor and levers remains for the next on-bike session. Private GPX/FIT files, recordings, device identities, settings and activities are not part of this publication.
+
 ## 28 November 2026 · Maneta v02 cable-tie mount
 
 The revision printed by the project owner is now the main hardware design in the brake guide. Each lever uses a V-saddle, a thin anti-slip pad and two reusable nylon cable ties. The print pack includes left/right STL files, a shared saddle mesh, editable OpenSCAD and an A4 template for checking reach and mounting position before printing.

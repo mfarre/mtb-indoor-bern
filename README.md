@@ -14,7 +14,7 @@ A Windows MTB simulator with real elevation data, aerial imagery, direct Bluetoo
 
 | [01 · Simulator](docs/simulator.md) | [02 · Data acquisition](docs/data-acquisition.md) | [03 · Bluetooth brakes](docs/bluetooth-brakes.md) |
 | --- | --- | --- |
-| **The main application.** Ride local trails with a KICKR, MTB gears, heart rate and downhill braking. Explore without sensors in demo mode. | **Track Lab and import tools.** Align action-camera footage with FIT data, annotate trail surfaces and extract reference frames. | **Printable levers and a Bluetooth bench.** Assemble AS5600 controls, wire a TCA9548A and T-Beam Supreme, then inspect both sensors in a browser. The simulator supports independent proportional front/rear braking, skid sound and front-lock falls. |
+| **The main application.** Ride local trails with a KICKR, MTB gears, heart rate and downhill braking. Explore without sensors in demo mode. | **Track Lab and import tools.** Align footage with FIT data, annotate surfaces and preserve each GPX with a geometry audit and moving-review notes. | **Printable levers and a Bluetooth bench.** Assemble AS5600 controls, wire a TCA9548A and T-Beam Supreme, then inspect both sensors in a browser. The simulator supports proportional front/rear braking, skid sound, corner falls and front-lock/brake-grab falls. |
 | [Setup and controls →](docs/simulator.md#build-and-run) | [Workflow and hardware →](docs/data-acquisition.md) | [Current support and hardware →](docs/bluetooth-brakes.md) |
 
 ## Ride now
@@ -28,9 +28,9 @@ A Windows MTB simulator with real elevation data, aerial imagery, direct Bluetoo
 | [Eiger Bike Challenge 20 km](docs/EIGER.md) | 19.48 km | Alpine summer around Grindelwald, race scenery and three selectable starting sectors |
 | [Dentenberg / Al Dente](docs/dentenberg-visuals.md) | 12.24 km | Autumn woodland, leaf-covered singletrack and quieter ride sound |
 
-[![Dentenberg autumn woodland: previous and current renderer](docs/images/dentenberg-woodland-comparison.gif)](docs/dentenberg-visuals.md)
+[![Dentenberg: previous release and continuous turns with clearer trail cues](docs/images/dentenberg-trail-feel-comparison.gif)](docs/trail-feel.md)
 
-*Dentenberg: a more open autumn canopy, young conifers and a worn leaf-covered trail. Continuous chain/freehub noise remains removed; the current app restores short confirmed gear-change clicks. [Comparison, sources and measured performance](docs/dentenberg-visuals.md).*
+*Dentenberg: continuous turns, independent head/handlebar movement and a clearer worn trail. Comparison at matching route positions. [38-second review of Dentenberg and Gurten](docs/images/trail-feel-reviewed-sections.mp4) · [Camera, braking and jump notes](docs/trail-feel.md) · [Earlier woodland comparison](docs/dentenberg-visuals.md).*
 
 On Windows with the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) and [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/) installed:
 

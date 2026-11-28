@@ -34,14 +34,14 @@ internal static class SectorStartTests
             if(ride.SelectStart("")||ride.Distance!=sector.Start)throw new Exception("Paused live sessions cannot teleport between sectors");
             ride.ResetAsync().GetAwaiter().GetResult();
             ride.StartAsync(true).GetAwaiter().GetResult();ride.Tick(.1);
-            if(Math.Abs(ride.Distance-sector.Start-.62)>.00001||Math.Abs(ride.Elapsed-.1)>.00001||ride.Climbed>1||trainer.Control is not null)
+            if(Math.Abs(course.MetresBetween(sector.Start,ride.Distance)-.62)>.00001||Math.Abs(ride.Elapsed-.1)>.00001||ride.Climbed>1||trainer.Control is not null)
                 throw new Exception("Demo must start moving at the selected sector with fresh counters");
             double previous=ride.Distance;
             if(ride.SelectStart("")||ride.Distance!=previous)throw new Exception("Running sessions cannot change their starting sector");
             ride.PauseAsync().GetAwaiter().GetResult();
             if(ride.SelectStart("")||ride.Distance!=previous)throw new Exception("Paused demos retain progress until Stop/restart");
             ride.ResumeAsync().GetAwaiter().GetResult();ride.Tick(.1);
-            if(Math.Abs(ride.Distance-previous-.62)>.00001)throw new Exception("Resume must continue from the paused point");
+            if(Math.Abs(course.MetresBetween(previous,ride.Distance)-.62)>.00001)throw new Exception("Resume must continue at the same physical speed from the paused point");
             ride.SeekDemo(0);if(ride.Distance!=0)throw new Exception("Sector demo must still support seeking across the full profile");
             ride.SeekDemo(course.Length);if(ride.Mode!="finished"||!ride.CanSelectStart)throw new Exception("Finished demo must allow a new start selection");
             ride.StartAsync(true).GetAwaiter().GetResult();

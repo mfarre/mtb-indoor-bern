@@ -9,6 +9,7 @@ import {setupMouseShifting} from './ride-input.js';
 import {PresentationTimeline,FrameMetrics} from './ride-presentation.js';
 import {setupPresentationControls} from './presentation-controls.js';
 import {setupRideToolbar} from './ride-toolbar.js';
+import {prepareRoute} from './route-sampling.js';
 import {createRideAudio} from './ride-audio.js';
 import {setupActivities,calorieDisplay} from './activities-ui.js';
 import {BrakePresentation,brakeHud,BRAKE_VISUAL_STALE_MS} from './brake-presentation.js';
@@ -98,11 +99,8 @@ function refreshBrakeHud(){
  $('lever-brakes').hidden=!running||(!brakes.device&&brakes.front===0&&brakes.rear===0)||brakes.device?.state==='unpaired';
  for(const side of['front','rear']){const pressure=brakes[side];$('lever-'+side).textContent=brakes.available?`${Math.round(pressure*100)}%`:'—';$('lever-'+side+'-fill').style.width=`${pressure*100}%`;}
  $('lever-brake-signal').textContent=brakes.notice;$('lever-brakes').dataset.kind=brakes.kind;
- const frontLock=running&&fresh&&state.crashKind==='front-lock'&&(state.recovery??0)>0;
- $('runout-title').textContent=frontLock?'FRONT WHEEL LOCK':'OFF LINE';$('runout-help').textContent=frontLock?'Ease the front brake · recovering balance':'Brake before entering the corner';
- if(frontLock){$('runout').hidden=false;$('runout-time').textContent=`${Number(state.recovery).toFixed(1)} s`;}
- else if(!fresh)$('runout').hidden=true;
- document.body.classList.toggle('front-lock',frontLock);document.body.classList.toggle('wheel-skid',fresh&&Math.max(brakes.frontSlip,brakes.rearSlip)>.2);
+ const falling=running&&fresh&&['front-lock','brake-grab','corner'].includes(state.crashKind)&&(state.recovery??0)>0;
+ document.body.classList.toggle('front-lock',falling);document.body.classList.toggle('wheel-skid',fresh&&Math.max(brakes.frontSlip,brakes.rearSlip)>.2);
 }
 function pointAt(d){
  const ps=course.points;d=THREE.MathUtils.clamp(d,0,course.length);let l=0,r=ps.length-1;while(r-l>1){const m=(l+r)>>1;if(ps[m].d<=d)l=m;else r=m;}const a=ps[l],b=ps[r],t=(d-a.d)/(b.d-a.d);return new THREE.Vector3(THREE.MathUtils.lerp(a.x,b.x,t),THREE.MathUtils.lerp(a.y,b.y,t),THREE.MathUtils.lerp(a.z,b.z,t));
@@ -130,7 +128,7 @@ function animate(now){
  if(!nextFrameAt)nextFrameAt=now;
  nextFrameAt+=interval;if(nextFrameAt<now-.4)nextFrameAt=now+interval;
  const dt=lastFrame?Math.min(.12,(now-lastFrame)/1000):1/targetFps;lastFrame=now;
- const visual=timeline.sample(now)??{...state,presentationInterpolated:true};visual.presentation=presentation.value;visual.frontLockCamera=brakePresentation.sample(now);lastVisualDistance=visual.distance;
+ const visual=timeline.sample(now)??{...state,presentationInterpolated:true};visual.presentation=presentation.value;visual.presentationFresh=now-lastHostStateAt<=BRAKE_VISUAL_STALE_MS;visual.frontLockCamera=brakePresentation.sample(now);lastVisualDistance=visual.distance;
  if(now-lastBrakeHudAt>=100)refreshBrakeHud();
  const started=performance.now();
  engine.render(visual.distance,dt,visual.mode==='ready'&&visual.startSector?'paused':visual.mode,overview,visual);
@@ -152,5 +150,6 @@ try{
  $('world').setAttribute('aria-label','3D course: '+info.name);document.querySelectorAll('.profile-axis span').forEach((el,i)=>el.textContent=i===0?'0':format(course.length/1000*i/4,i===4?2:1)+' km');$('course-name').textContent=info.name;$('course-description').textContent=info.description;$('map-title').textContent=info.name.toUpperCase()+' / RIDE 01';$('course-km').textContent=format(course.length/1000,2);$('total-km').textContent='/ '+format(course.length/1000,2)+' km';$('course-ascent').textContent=format(course.ascent);
  const xs=course.points.map(p=>p.x),zs=course.points.map(p=>p.z),alts=course.points.map(p=>p.alt);mapBounds={minX:Math.min(...xs),maxX:Math.max(...xs),minZ:Math.min(...zs),maxZ:Math.max(...zs)};profileBounds={min:Math.min(...alts)-10,max:Math.max(...alts)+10};
  for(let i=0;i<course.points.length-1;i++){const a=course.points[i],b=course.points[i+1];gradeError=Math.max(gradeError,Math.abs(a.grade-(b.y-a.y)/Math.hypot(b.x-a.x,b.z-a.z)*100));}if(gradeError>.002)throw Error('The gradient does not match the course geometry.');
+ course=prepareRoute(course);
  engine=new ForestRenderer($('world'),course,world,info);engine.setElTonyPilotEnabled(new URLSearchParams(location.search).get('pilot')!=='off');await engine.initialize();$('course-highlight').hidden=!engine.gurtenFeatures?.branding;$('loading').style.display='none';refreshHud();lastStats=performance.now();send('ready');requestAnimationFrame(animate);
 }catch(e){fail(e);}

@@ -70,7 +70,10 @@ const cameraFixture={...after,camera:new T.PerspectiveCamera(),bike:new T.Group(
 cameraFixture.scene.fog=new T.Fog('#c3d4dc',500,1550);
 const visual={presentationEpoch:3,presentationInterpolated:true,presentation:{stableCamera:true},recovery:0,slip:0,brakePressure:1};
 ForestRenderer.prototype.render.call(cameraFixture,5086,1/30,'demo',false,visual);
-assert.equal(cameraFixture.distance,5086,'interpolated frame position is not smoothed twice');assert.equal(cameraFixture.trailOffset,0,'seek clears prior skid offset');
+assert.equal(cameraFixture.distance,5086,'interpolated frame position is not smoothed twice');
+assert.equal(cameraFixture.cameraPose.reset,true,'a new presentation epoch resets the camera response');
+const centre=cameraFixture.routeSampler.sample(5086);
+assert.ok(Math.abs(cameraFixture.camera.position.x-centre.x)<1e-8&&Math.abs(cameraFixture.camera.position.z-centre.z)<1e-8,'seek stays on the continuous centreline despite any obsolete skid-offset state');
 const stable=cameraFixture.camera.quaternion.clone();visual.brakePressure=0;ForestRenderer.prototype.render.call(cameraFixture,5086,1/30,'demo',false,visual);assert.ok(stable.angleTo(cameraFixture.camera.quaternion)<1e-7,'stable camera removes brake bob');
 const quality={quality:1,renderer:{setPixelRatio(value){this.ratio=value;}}};
 for(let i=0;i<2;i++)ForestRenderer.prototype.adjustQuality.call(quality,30,{targetFps:30,frameMsP95:60,renderMsP95:4});

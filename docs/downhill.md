@@ -8,9 +8,9 @@ The brake reduces virtual bicycle speed. **It does not apply a physical brake or
 
 ## Why braking helps
 
-The central sign shows the direction of the next corner, distance to its entry and the game's target speed. The calculation uses route curvature, surface type and estimated width. Signs also appear within the scene. These values tune gameplay; they are not measurements of real grip or outdoor riding recommendations.
+Read the trail itself: the road and camera follow one continuous centreline, with nearby ground detail providing speed cues. There are no next-corner signs or central warning cards. Grip is evaluated at the bicycle's actual position from speed, continuous route curvature and surface conditions. Small alternating GPS deviations are filtered before they can become false corners. [Geometry, camera and evidence](trail-feel.md).
 
-Entering slightly too fast causes a skid, visible lateral movement and loss of speed. Sustained excessive speed takes you off the riding line: the virtual bicycle stops for **3 seconds**, the timer continues and control then returns. Runouts are not random. Braking early lets you retain exit speed and avoid this penalty.
+Exceeding the available grip produces slip; sustained loss of grip causes a camera fall and a **three-second** recovery while the timer continues. The old automatic corner speed cap, lateral teleport and penalty banner are removed. Brake before a tight turn, then ease the brakes to leave grip available for cornering. Braking and turning share the same grip budget; a locked rear wheel is especially unstable in a bend.
 
 Climbs emphasise **gradient percentage**; descents show **speed**, gradient and whether you are braking or coasting. The grip indicator warns of a skid before control is lost.
 
@@ -18,19 +18,19 @@ Climbs emphasise **gradient percentage**; descents show **speed**, gradient and 
 
 Pair and calibrate the board in **Brake setup**, after disconnecting the browser tester. Native and browser endpoint calibration are separate. The default mapping is left/front and right/rear, and can be swapped. The encoders measure lever travel, not finger force. Apply either lever gently for proportional slowing. Strong braking while moving produces wheel slip and a tyre-on-dirt skid sound. The rear brake gives less stopping power and can slide; a sustained near-full front pull at speed can cause a front-lock fall. [Pairing and calibration steps](bluetooth-brakes.md#simulator-setup).
 
-The current rear-skid rule begins above **70% rear travel at 7.2 km/h or more**. Once braking has ramped in, at least **92% front travel for 0.25 seconds while moving at 14.4 km/h or more** can trigger a front-lock fall. These are game thresholds, not sensor force readings or measured tyre limits.
+The current rear-skid rule begins above **70% rear travel at 7.2 km/h or more**. A sustained **90% front pull** can cause a front-lock fall at speed. A rapid pull from roughly **10% to 90%** can trigger a separate brake-grab fall without first waiting for full travel. The complete thresholds and exclusions are documented in the [handling notes](trail-feel.md#braking-and-falls). These are game thresholds, not sensor force readings or measured tyre limits.
 
-During a front-lock fall the camera tips and drops towards the ground, virtual progress stops for **three seconds**, and the ride/descent timers continue. Release the front lever before it can trigger another fall. Pausing, seeking or restarting clears the presentation effect. These thresholds are gameplay tuning, not a model of real bicycle stability or outdoor braking advice.
+During a corner, front-lock or brake-grab fall the camera tips and drops towards the ground, virtual progress stops for **three seconds**, and the ride/descent timers continue. Release the front lever before it can trigger another fall. Pausing, seeking or restarting clears the presentation effect. These thresholds are gameplay tuning, not a model of real bicycle stability or outdoor braking advice.
 
-![Front-lock camera fall on Gurten, demonstrated with synthetic host telemetry](images/brake-simulator-front-lock.jpg)
+![Actual corner-grip fall during an isolated Dentenberg practice run](images/dentenberg-corner-fall-2026-11-28.jpg)
 
-*Renderer/HUD check using synthetic host telemetry, not a physical lever test. [Rear-skid example](images/brake-simulator-rear-skid.jpg).*
+*Actual practice physics in an isolated app without Bluetooth: an unbraked corner caused this fall. This is not a physical lever test. [Earlier synthetic rear-skid example](images/brake-simulator-rear-skid.jpg).*
 
 The balanced Click/keyboard brake stays available and cannot cause a front-lock fall by itself. Invalid Bluetooth lever input, or 750 ms without advancing telemetry, releases the affected brake; it never pauses the ride. Each channel needs at least 200 ms of fresh readings at or below 5% travel before re-arming. The chain/freehub buzz remains absent, and the short confirmed gear-change click remains enabled.
 
 ## Practice and personal records
 
-**Practise the descent · Dentenberg · forest descent** on the welcome screen places you 55 m before the sector starts. It needs no sensors and does not control the KICKR. It uses the same braking and grip as a real ride, with automatic propulsion on flat sections and rises so you can complete it using only the controls. **Explore in demo** remains available at ×1, ×2, ×4 and ×8; this automatic tour does not score a time. Proportional brake skids and front-lock falls can be explored in demo, with risk based on normal riding speed rather than the accelerated tour multiplier.
+**Practise the descent · Dentenberg · forest descent** on the welcome screen places you 55 m before the sector starts. It needs no sensors and does not control the KICKR. It uses the same braking and grip as a real ride, with automatic propulsion on flat sections and rises so you can complete it using only the controls. **Explore in demo** remains available at ×1, ×2, ×4 and ×8; this automatic tour does not score a time or apply corner-overspeed falls. Proportional brake skids and front-lock/brake-grab falls can be explored in demo, with risk based on normal riding speed rather than the accelerated tour multiplier. Use practice or a real ride to test corner braking.
 
 The timed **Dentenberg · forest descent** sector covers **km 4.480–6.980 of the existing Al Dente course**. It is not a second imported track. `handling.json` defines the sector boundaries and can define sectors for other courses.
 
@@ -42,7 +42,7 @@ If a Click disconnects during a real ride, the route keeps moving and that contr
 
 The built-in tests cover A decoding, release, A+B, braking on a −20% slope, gravity starts at 0 W, time-step stability, excessive corner-entry speed, timing, pausing and record persistence. Run `build.ps1 -SelfTest` to repeat them with the local course data.
 
-The automated descent test, including its approach, takes **384.3 s with 4 runouts** without braking, compared with **365.1 s and no runouts** with anticipatory braking. This compares simulations using practice propulsion; it is neither a pedalling test nor a personal record.
+The original zone-based runout timings in the historical verification reports describe the older model. Current checks cover continuous curvature, alternating GPS jitter, real hairpins, progressive braking, sudden front-brake grabs, recovery and physical travel along the rendered curve. New descent records use a separate model version; previous personal records remain on disk.
 
 Ground geometry was also corrected at corners where the route revisits the same path with small GPS/barometric elevation differences. A continuous mesh prevents overlapping terrain strips, and the surface of the distant pass is hidden immediately around the rider. Route elevations and physics are preserved.
 

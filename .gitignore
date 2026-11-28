@@ -24,6 +24,9 @@ sessions/
 *.mp4
 !docs/images/el-tony-pilot-comparison.mp4
 !docs/images/dentenberg-woodland-comparison.mp4
+!docs/images/dentenberg-trail-feel-comparison.mp4
+!docs/images/trail-feel-reviewed-sections.mp4
+!docs/images/gurten-compound-turn-comparison.mp4
 *.LRF
 *.lrf
 src/MTBIndoorBern/Scene/courses/*/route.json

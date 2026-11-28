@@ -11,12 +11,16 @@ def main():
     parser.add_argument('--audio',type=Path)
     parser.add_argument('--gif-start',type=float,default=14)
     parser.add_argument('--gif-seconds',type=float,default=8)
+    parser.add_argument('--gif-width',type=int,default=800)
     parser.add_argument('--before-label',default='PREVIOUS VERSION')
     parser.add_argument('--after-label',default='CURRENT VERSION')
     parser.add_argument('--course-label',default=None)
     args=parser.parse_args()
     reports=[json.loads((p/'capture-report.json').read_text(encoding='utf-8-sig')) for p in [args.before,args.after]]
     before,after=[r['spec'] for r in reports]
+    if any(s.get('TravelMode','chainage')!='chainage' for s in [before,after]):
+        raise ValueError('This matching-position compositor requires chainage captures; use physical captures for separate motion review')
+    if any((p/'error.txt').exists() for p in [args.before,args.after]):raise ValueError('A capture contains an error report')
     for key in ['StartMeters','SpeedMps','Seconds','Fps','CourseId','Width','Height']:
         if before[key]!=after[key]:raise ValueError(f'Unmatched capture parameter: {key}')
     count=before['Seconds']*before['Fps']
@@ -24,6 +28,7 @@ def main():
     seconds=before['Seconds'];count=seconds*before['Fps']
     if args.output.suffix.lower()!='.mp4':raise ValueError('Output must be an MP4 path')
     if not 0<=args.gif_start<seconds or not 0<args.gif_seconds<=seconds-args.gif_start:raise ValueError('GIF excerpt exceeds the capture')
+    if not 320<=args.gif_width<=1280:raise ValueError('GIF width must be 320–1280 pixels')
     ffmpeg=shutil.which(args.ffmpeg)
     if not ffmpeg:raise FileNotFoundError(args.ffmpeg)
     font=ImageFont.truetype(args.font,18);small=ImageFont.truetype(args.font,13)
@@ -41,7 +46,7 @@ def main():
             draw.line((560,0,560,363),fill='#14231c',width=3)
             distance=before['StartMeters']+index*before['SpeedMps']/before['Fps']
             draw.text((20,369),f"{args.course_label or before['CourseId'].upper()} · Forest singletrack · km {distance/1000:.2f}",font=small,fill='#dbe3d4')
-            draw.text((580,369),'Same route, position and speed · 3D engine capture',font=small,fill='#b8c5b3')
+            draw.text((580,369),'Matching route positions · 3D engine capture',font=small,fill='#b8c5b3')
             canvas.save(temporary/f'{index:04d}.png')
             if index==round((args.gif_start+args.gif_seconds/2)*before['Fps']):canvas.save(args.output.with_suffix('.png'))
         command=[ffmpeg,'-y','-v','error','-framerate',str(before['Fps']),'-i',str(temporary/'%04d.png')]
@@ -49,13 +54,13 @@ def main():
         command+=['-t',str(seconds),'-vf','pad=ceil(iw/2)*2:ceil(ih/2)*2','-c:v','libx264','-preset','medium','-crf','20','-pix_fmt','yuv420p','-movflags','+faststart',str(args.output)]
         subprocess.run(command,check=True)
         subprocess.run([ffmpeg,'-y','-v','error','-ss',str(args.gif_start),'-t',str(args.gif_seconds),'-i',str(args.output),'-an',
-            '-filter_complex','fps=10,scale=800:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=128[p];[b][p]paletteuse=dither=bayer:bayer_scale=3',
+            '-filter_complex',f'fps=10,scale={args.gif_width}:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=128[p];[b][p]paletteuse=dither=bayer:bayer_scale=3',
             '-loop','0',str(args.output.with_suffix('.gif'))],check=True)
     with Image.open(args.output.with_suffix('.gif')) as gif:
         dimensions=gif.size;gif_frames=gif.n_frames
     proof={'course':before['CourseId'],'courseLabel':args.course_label or before['CourseId'].upper(),'beforeLabel':args.before_label,'afterLabel':args.after_label,'mp4Bytes':args.output.stat().st_size,'gifBytes':args.output.with_suffix('.gif').stat().st_size,'gifFrames':gif_frames,
            'seconds':seconds,'fps':before['Fps'],'gifStartSeconds':args.gif_start,'gifSeconds':args.gif_seconds,'startMeters':before['StartMeters'],
-           'endMeters':distance,'width':dimensions[0],'height':dimensions[1],'method':'Deterministic engine capture; not a real-time performance measurement',
+           'endMeters':distance,'width':dimensions[0],'height':dimensions[1],'method':'Deterministic engine capture at matching source chainages; physical-speed input drives camera cues, but reconstructed curve length can differ. Not a real-time performance measurement',
            'audio':'Same application graph rendered offline against the coasting capture trajectory' if args.audio else None}
     args.output.with_suffix('.json').write_text(json.dumps(proof,indent=2)+'\n');print(json.dumps(proof,indent=2))
 

@@ -12,7 +12,7 @@ internal sealed class TrainerLoad
 
     public TrainerLoad(Course course)
     {
-        points = course.Points;
+        points = course.RenderPoints;
         if (points.Length < 2) throw new ArgumentException("A trainer profile needs at least two route points.", nameof(course));
         horizontalDistance = new double[points.Length];
         for (int i = 1; i < points.Length; i++)

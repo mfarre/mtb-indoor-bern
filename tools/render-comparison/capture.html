@@ -3,13 +3,36 @@
 <canvas id="world"></canvas><script type="module">
 import {ForestRenderer} from './forest.js';
 const send=data=>window.chrome.webview.postMessage(data);
+// BEGIN BENCHMARK FRAME PACER
+function createFramePacer(interval,tolerance=.5){
+ let next=null,last=null;
+ return now=>{
+  if(!Number.isFinite(now))return null;
+  next??=now;
+  if(now<next-tolerance)return null;
+  const elapsed=last===null?interval:Math.max(0,now-last);last=now;
+  // Consume the scheduled slot even when rAF arrives just before its deadline.
+  // Modulo on an early accepted timestamp would leave that slot unconsumed,
+  // allowing another frame on the very next vsync (inflating a30fps test).
+  next+=interval;
+  if(next<=now+tolerance)next+=(Math.floor((now+tolerance-next)/interval)+1)*interval;
+  return elapsed;
+ };
+}
+// END BENCHMARK FRAME PACER
 addEventListener('error',e=>send({error:String(e.error??e.message)}));
 addEventListener('unhandledrejection',e=>send({error:String(e.reason)}));
 try{
  const catalog=await fetch('./courses.json').then(r=>r.json());
- const id=new URLSearchParams(location.search).get('course');
+ const parameters=new URLSearchParams(location.search),id=parameters.get('course');
  const info=catalog.find(c=>c.id===id)??catalog[0];
- const [course,world]=await Promise.all(['route.json','world.json'].map(file=>fetch(`./${info.folder}/${file}`).then(r=>r.json())));
+ const [sourceCourse,world]=await Promise.all(['route.json','world.json'].map(file=>fetch(`./${info.folder}/${file}`).then(r=>r.json())));
+ // The host explicitly opts into the new geometry after checking the selected
+ // Scene folder. A missing file on WebView's virtual host can reject fetch.
+ let course=sourceCourse,sampler=null;
+ if(parameters.get('geometry')==='continuous'){const geometry=await import('./route-sampling.js');course=geometry.prepareRoute(sourceCourse);sampler=geometry.createRouteSampler(course);}
+ const advance=(start,metres)=>sampler?sampler.advance(start,metres):Math.max(0,Math.min(course.length,start+metres));
+ const state=(distance,speed,index,epoch='comparison')=>({mode:'demo',demo:true,demoSpeed:1,practice:false,distance,speed:speed*3.6,physicalSpeedKmh:speed*3.6,presentationFresh:true,presentationInterpolated:true,presentationEpoch:epoch,stateSequence:index,presentation:{stableCamera:true}});
  const engine=new ForestRenderer(document.getElementById('world'),course,world,info);await engine.initialize();
  engine.renderer.setPixelRatio(1);
  window.exportRideAudio=async({start,speed,seconds})=>{
@@ -18,8 +41,8 @@ try{
    const context=new OfflineAudioContext(2,48000*seconds,48000),audio=createRideAudio({context,watch:false});
    if(!await audio.unlock())throw Error('Could not initialize the application audio graph');
    for(let n=0;n<=seconds*10;n++){
-    const time=n/10;engine.distance=start+speed*time;
-    audio.update({mode:time>=seconds-.4?'paused':'demo',demo:true,demoSpeed:1,gear:8,gearCount:12,distance:engine.distance,speed:speed*3.6,surface:engine.stats().surface,presentationEpoch:'comparison',stateSequence:n+1,audio:{coasting:true,brake:0,synthetic:true}},time);
+    const time=n/10;engine.distance=advance(start,speed*time);
+    audio.update({...state(engine.distance,speed,n+1),mode:time>=seconds-.4?'paused':'demo',gear:8,gearCount:12,surface:engine.stats().surface,audio:{coasting:true,brake:0,synthetic:true}},time);
    }
    const buffer=await context.startRendering(),length=buffer.length*4,raw=new Uint8Array(44+length),view=new DataView(raw.buffer);
    const text=(offset,value)=>[...value].forEach((c,i)=>view.setUint8(offset+i,c.charCodeAt(0)));
@@ -31,17 +54,17 @@ try{
   }catch(error){send({error:String(error.stack??error)});}
  };
  window.runRenderBenchmark=({start,speed,seconds,fps,warmup})=>{
-  const interval=1000/fps,intervals=[],submission=[],samples=[],stalls=[];
-  let began=null,previous=null,lastRendered=null,measuredStart=null,frames=0;
+  const interval=1000/fps,pace=createFramePacer(interval),intervals=[],submission=[],samples=[],stalls=[];
+  let began=null,lastRendered=null,measuredStart=null,frames=0;
   const percentile=(values,p)=>{const v=[...values].sort((a,b)=>a-b);return v.length?v[Math.min(v.length-1,Math.floor((v.length-1)*p))]:0;};
   const summarize=v=>({p50:percentile(v,.5),p95:percentile(v,.95),p99:percentile(v,.99),max:v.length?Math.max(...v):0});
   function tick(now){
-   began??=now;previous??=now-interval;
-   if(now-previous<interval-.5){requestAnimationFrame(tick);return;}
-   previous=now-((now-previous)%interval);
+   began??=now;
+   const renderInterval=pace(now);
+   if(renderInterval===null){requestAnimationFrame(tick);return;}
    const elapsed=(now-began)/1000,measuring=elapsed>=warmup;
-   const d=start+Math.max(0,elapsed-warmup)*speed;
-   engine.distance=d;const before=performance.now();engine.render(d,interval/1000,'demo',false);const cpu=performance.now()-before;
+   const d=advance(start,Math.max(0,elapsed-warmup)*speed);
+   engine.distance=d;const before=performance.now();engine.render(d,Math.min(.12,renderInterval/1000),'demo',false,state(d,speed,frames+1,'benchmark'));const cpu=performance.now()-before;
    if(measuring){
     measuredStart??=now;
     if(lastRendered!==null){intervals.push(now-lastRendered);if(now-lastRendered>66.7&&stalls.length<20)stalls.push({seconds:elapsed-warmup,distance:d,frameIntervalMs:now-lastRendered,cpuSubmissionMs:cpu});}
@@ -54,10 +77,17 @@ try{
   }
   requestAnimationFrame(tick);
  };
- window.renderCaptureFrame=({distance,dt})=>{
+ let frameIndex=0;
+ window.renderCaptureFrame=({distance,dt,physicalSpeedMps=0,start,elapsed,travelMode='chainage'})=>{
+  if(travelMode==='physical'){
+   if(!Number.isFinite(start)||!Number.isFinite(elapsed)||elapsed<0){send({error:'Physical capture requires start and elapsed seconds'});return;}
+   distance=advance(start,physicalSpeedMps*elapsed);
+  }
+  if(!Number.isFinite(distance)||distance<0||!Number.isFinite(dt)||dt<=0||!Number.isFinite(physicalSpeedMps)||physicalSpeedMps<0){send({error:'Invalid capture frame'});return;}
   if(distance>=course.length){send({error:'Capture exceeds course length'});return;}
-  // Fixed positions and camera timing make both renderer versions directly comparable.
-  engine.distance=distance;engine.render(distance,dt,'demo',false);
+  // Default fixed chainages compare matching places. Physical mode advances by
+  // true route arc; either way the lens/cockpit use explicit physical m/s.
+  engine.distance=distance;engine.render(distance,dt,'demo',false,state(distance,physicalSpeedMps,++frameIndex));
   requestAnimationFrame(()=>requestAnimationFrame(()=>send({type:'frame',distance,...engine.stats()})));
  };
  send({type:'ready'});

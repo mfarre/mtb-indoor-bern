@@ -21,7 +21,7 @@ The simulator interface and documentation are in English. Screenshots illustrate
 - Saved volume/mute controls, seven continuous rolling/wind/braking sound layers and a brief click for a host-confirmed successful gear change. Chain/freehub buzz remains removed.
 - Configurable MTB gearing: **10–51, 10–52 and 11–46** presets, a custom cassette, and 20–60-tooth chainrings.
 - Independent left and right Click connections, without BikeControl, plus mouse and keyboard gear controls.
-- Independent proportional Bluetooth braking, with A / Space as a balanced backup; corner warnings, grip and runout penalties, downhill practice, timing and persistent personal records.
+- Independent proportional Bluetooth braking, with A / Space as a balanced backup; continuous corner grip, camera falls and recovery, downhill practice, timing and persistent personal records.
 - Remembered devices, separate connection indicators on the main screen and automatic searches every five seconds. Optional Click and heart-rate failures do not pause a ride.
 - A saved bike profile and optional guided KICKR response test. Rider/bike weights, wheel, drivetrain, assistance, gradient scaling, course and calibration result are remembered.
 - First-person and aerial views; demo speeds of ×1, ×2, ×4 and ×8 without controlling the trainer.
@@ -42,7 +42,7 @@ The simulator interface and documentation are in English. Screenshots illustrate
 
 **Uetliberg:** [`Scene/courses/uetliberg/`](../src/MTBIndoorBern/Scene/courses/uetliberg/) includes the route, terrain, orthophoto, appearance profile and provenance. It can be built and explored directly. OpenStreetMap-derived data retains its ODbL license and swisstopo data retains its attribution.
 
-**Gurten:** [`Scene/courses/gurten/`](../src/MTBIndoorBern/Scene/courses/gurten/) includes the route assembled from public map data, terrain, orthophoto, appearance, visual features and provenance. It is not based on a personal FIT or recording. The [Gurten guide](GURTEN.md) distinguishes the mapped route from the approximate obstacles. The route ends in Wabern; it does not loop back to the restaurant. A short walking connector at the trail entrance is documented explicitly. Jump shapes affect the rendered road and camera, with no airborne physics.
+**Gurten:** [`Scene/courses/gurten/`](../src/MTBIndoorBern/Scene/courses/gurten/) includes the route assembled from public map data, terrain, orthophoto, appearance, visual features and provenance. It is not based on a personal FIT or recording. The [Gurten guide](GURTEN.md) distinguishes the mapped route from the approximate obstacles. The route ends in Wabern; it does not loop back to the restaurant. A short walking connector at the trail entrance is documented explicitly. Jump shapes affect the rendered road; a [presentation-only contact model](trail-feel.md#jump-shape-and-contact) can briefly lift the camera and cockpit. Riding physics remains ground-following, without added KICKR load from jump features.
 
 **Dentenberg:** `route.json`, `world.json`, `aerial.jpg` and the video-derived ground texture remain in the local installation. Supply those assets in `Scene/courses/al-dente/` to enable the course. Missing elevations were interpolated, noise was smoothed and nearby terrain was adapted to the same elevation profile used by the simulation. The original FIT is not included. Personal FIT files, complete videos, sessions and sensor identifiers are not published.
 

@@ -2,6 +2,7 @@ import fs from 'node:fs/promises';
 import zlib from 'node:zlib';
 import nodePath from 'node:path';
 import {pathToFileURL} from 'node:url';
+import {writeCourseAudit} from './route-quality.mjs';
 const work=nodePath.resolve(process.argv[2]??'');
 if(!process.argv[2])throw Error('Usage: node build_course.mjs WORK_FOLDER');
 const root=pathToFileURL(work+nodePath.sep);
@@ -149,5 +150,10 @@ await fs.writeFile(new URL('route.json',output),JSON.stringify({name:config.name
 await fs.writeFile(new URL('world.json',output),JSON.stringify({terrain,imagery,vertices,indices,trees,roads,buildings,forestSource:forests.length?'OpenStreetMap':'Procedural',sources:['Terrain © swisstopo','© OpenStreetMap contributors — ODbL','Route: planned GPX supplied by the user']}));
 const report={name:config.name,summitDistance:summit.d,descentEnd,appearanceSegments:segments.length,ascent:points.reduce((sum,p,i)=>sum+(i?Math.max(0,p.alt-points[i-1].alt):0),0),points:points.length,length,geoLength:geo,terrainVertices:vertices.length/3,triangles:indices.length/3,forests:forests.length,trees:trees.length,roads:roads.length,buildings:buildings.length,heightMisses:misses,gradeMin:Math.min(...points.map(p=>p.grade)),gradeMax:Math.max(...points.map(p=>p.grade)),tiles:tiles.size};
 await fs.writeFile(new URL('report.json',root),JSON.stringify(report,null,2));console.log(report);
+// Keep source diagnostics/review evidence in the private import workspace.
+// The audit uses the actual game sampler/camera and never rewrites the GPX.
+const quality=await writeCourseAudit({courseDirectory:config.output,reportDirectory:nodePath.join(work,'quality-review'),workDirectory:work});
+console.log({routeQuality:quality.status,visualReview:quality.visualReview.status,reviewFolder:nodePath.join(work,'quality-review')});
+if(quality.status==='blocked')process.exitCode=2;
 
 

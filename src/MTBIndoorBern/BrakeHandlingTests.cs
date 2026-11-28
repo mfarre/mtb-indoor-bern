@@ -35,7 +35,7 @@ internal static class BrakeHandlingTests
         for (int i = 0; i < 10; i++) Advance(tap, 10);
         Check(tap.CrashSequence == 0 && tap.FrontSlip == 0, "A brief front-brake tap does not become a sustained lock");
         var belowThreshold = new TrailHandling(); var slow = new TrailHandling();
-        for (int i = 0; i < 120; i++) { Advance(belowThreshold, 10, .91); Advance(slow, 3.9, 1); }
+        for (int i = 0; i < 120; i++) { Advance(belowThreshold, 10, .89); Advance(slow, 3.9, 1); }
         Check(belowThreshold.CrashSequence == 0 && slow.CrashSequence == 0, "Front-lock requires both the pressure and physical-speed thresholds");
 
         static double CrashAt(double dt)
@@ -47,6 +47,31 @@ internal static class BrakeHandlingTests
             return elapsed;
         }
         Check(Math.Abs(CrashAt(.025) - CrashAt(.02)) < .05, "Front-lock timing is stable across physics steps");
+
+        var ninety = new TrailHandling();
+        for(int i=0;i<40&&ninety.Recovery==0;i++)Advance(ninety,10,.90);
+        Check(ninety.CrashKind=="front-lock"&&ninety.CrashSequence==1,"Exactly 90% front input is sufficient for sustained lock; 100% is not required");
+        foreach(double step in new[]{.02,.025,.05,.1})
+        {
+            var grab=new TrailHandling();Advance(grab,10,.1,dt:step);Advance(grab,10,.9,dt:step);
+            Check(grab.CrashKind=="brake-grab"&&grab.CrashSequence==1&&grab.Recovery==3,"An actual 10-to-90% front squeeze causes an immediate fall across update intervals");
+            for(int i=0;i<(int)(5/step);i++)Advance(grab,10,.9,dt:step);
+            Check(grab.CrashSequence==1,"Abrupt squeeze remains latched until the physical front lever is released");
+        }
+        var progressive=new TrailHandling();Advance(progressive,10,.1);
+        for(int i=0;i<35;i++)Advance(progressive,10,.1+i*.02);
+        Check(progressive.CrashSequence==0&&progressive.FrontBrake>.7,"A progressive squeeze does not inherit an artificial jerk from software pressure smoothing");
+        var stationaryGrab=new TrailHandling();Advance(stationaryGrab,0,.1);Advance(stationaryGrab,0,.9);
+        Check(stationaryGrab.CrashSequence==0,"A sudden squeeze while stationary cannot cause a fall");
+        var slowGrab=new TrailHandling();Advance(slowGrab,3,.1);Advance(slowGrab,3,.9);
+        Check(slowGrab.CrashSequence==0,"Low-speed manoeuvring stays below the front-fall speed threshold");
+        var rearGrab=new TrailHandling();Advance(rearGrab,10,rear:.1);
+        for(int i=0;i<40;i++)Advance(rearGrab,10,rear:.9);
+        Check(rearGrab.RearSlip>.6&&rearGrab.CrashSequence==0,"A rear-only grab skids on a straight instead of inventing a front flip");
+
+        var noTime=new TrailHandling();Advance(noTime,10,.1);
+        Advance(noTime,10,.9,dt:0);Advance(noTime,10,.9,dt:double.NaN);
+        Check(noTime.CrashSequence==0&&noTime.FrontBrake<.9,"Zero or invalid time cannot advance a pressure gesture or produce a fall");
 
         var held = new TrailHandling();
         for (int i = 0; i < 400; i++) Advance(held, 10, 1);
