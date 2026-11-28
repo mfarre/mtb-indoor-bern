@@ -1,0 +1,76 @@
+{
+  "source": "Manetes-MTB-v02-brides.zip",
+  "sourceSha256": "43f0a84329b5945cab0c85818e4343cb4430d29929fe8bf318110eadba5e0310",
+  "sourceFiles": {
+    "maneta.scad": {
+      "sha256": "f0c5a04359115e668a7ce6ffbc015ffac077535814efc3d86a5769f63ab375de",
+      "bytes": 5828
+    },
+    "Plantilla-brides-1a1.pdf": {
+      "sha256": "4dccb66290905679d00c7e5f4b5336ab7c9d3619e0045f1a502f0c30498ed0a2",
+      "bytes": 132753
+    },
+    "STL/comuna/sella.stl": {
+      "sha256": "136f3302d0244708bffa0fad658b9da026fdc631597ca51830b37b4d3f2bc188",
+      "bytes": 2084,
+      "triangles": 40
+    },
+    "STL/dreta/base.stl": {
+      "sha256": "bad83445bfab32e231d97d517a0eaa814320353da89ea4e3784384d5bc264830",
+      "bytes": 224184,
+      "triangles": 4482
+    },
+    "STL/dreta/guia.stl": {
+      "sha256": "5dafac1bc97fe84dff171c87c1179efccf11e9683fd4c6d7c6e4800ecaa6ba86",
+      "bytes": 58684,
+      "triangles": 1172
+    },
+    "STL/dreta/palanca.stl": {
+      "sha256": "b158e601ec104d01e2df9f0481a35fd914aec5585826376db5ef5d531b45f18c",
+      "bytes": 97684,
+      "triangles": 1952
+    },
+    "STL/dreta/tapa.stl": {
+      "sha256": "5d993dbe10dadbd733e9ee3ddd851cd3a9db2bb827bef3a6b6b970d4b7aeb88f",
+      "bytes": 87684,
+      "triangles": 1752
+    },
+    "STL/esquerra/base.stl": {
+      "sha256": "a8d517fec9457976a8d226d1c51b5a7be24d6c877dad7754619ecfec5a6cc99a",
+      "bytes": 224184,
+      "triangles": 4482
+    },
+    "STL/esquerra/guia.stl": {
+      "sha256": "08b01462d9780166771b58cad49fe81cfd3a4ece2adcf5e9956256c2d16c14be",
+      "bytes": 58684,
+      "triangles": 1172
+    },
+    "STL/esquerra/palanca.stl": {
+      "sha256": "259cb8d2fd6c4dbb865e18daf35e80e15f34a4963bcfd129edf63aa063e4a02b",
+      "bytes": 97684,
+      "triangles": 1952
+    },
+    "STL/esquerra/tapa.stl": {
+      "sha256": "6f3421499c6e9d397d55cf1cc1f32c05974325c70fe85dd427b5ffde5ea622fc",
+      "bytes": 87684,
+      "triangles": 1752
+    }
+  },
+  "images": {
+    "docs/images/bluetooth-brake-v02-render.png": {
+      "sha256": "1569c861cedd7c6d6446667e9e6d0b2b5a49427a1d023118b64273b5b317b615",
+      "kind": "Owner-supplied CAD render, original Catalan labels"
+    },
+    "docs/images/bluetooth-brake-v02-prototype.jpg": {
+      "sha256": "5af61adcd59d86e8015f69743572b33235cff78e0bf4c5b35a8d59e1c97faad1",
+      "kind": "Owner-supplied bench photograph, camera and editing metadata removed, decoded pixels unchanged"
+    }
+  },
+  "checks": [
+    "ZIP CRCs valid",
+    "Nine closed and consistently wound STL meshes",
+    "Four matched mirrored pairs",
+    "v01 levers, guides and covers match v02 byte for byte",
+    "Original two-page A4 template rendered and inspected"
+  ]
+}

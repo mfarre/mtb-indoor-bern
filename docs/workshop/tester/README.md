@@ -1,6 +1,6 @@
 # Brake bench tester
 
-[Prototype assembly and wiring guide](../../bluetooth-brakes.md#maneta-v01)
+[Prototype assembly and wiring guide](../../bluetooth-brakes.md#maneta-v02)
 
 A browser-local, read-only test tool for the [brake-bench firmware](../../../firmware/brake-bench/) and [v1 telemetry protocol](../../brake-protocol.md). It reads two AS5600 channels through the TCA9548A and LilyGO T-Beam Supreme. It does not control the trainer, write to the encoders or connect the levers to the simulator.
 

@@ -4,6 +4,16 @@
 
 This log records completed project milestones, their evidence and their limitations. It replaces the development history previously embedded in the README. Entries are newest first; interface screenshots have been refreshed on 22 November 2026 to show the English application. Dated verification reports remain unchanged. Planning work is identified explicitly when it has not been implemented or tested.
 
+## 28 November 2026 · Maneta v02 cable-tie mount
+
+The revision printed by the project owner is now the main hardware design in the brake guide. Each lever uses a V-saddle, a thin anti-slip pad and two reusable nylon cable ties. The print pack includes left/right STL files, a shared saddle mesh, editable OpenSCAD and an A4 template for checking reach and mounting position before printing.
+
+![Owner's photo of the Maneta v02 bench prototype](docs/images/bluetooth-brake-v02-prototype.jpg)
+
+*Owner-supplied photo of the printed assembly on the bench.* The v02 handlebar fit, return and full-stroke magnetic checks are still pending. The documented electronics and calibration procedure apply to this mechanical revision. The earlier bolt-on design and its evidence remain available in the v01 archive.
+
+[v02 assembly guide and render](docs/bluetooth-brakes.md#maneta-v02) · [STL and CAD files](hardware/maneta-v02/) · [Print pack (ZIP)](docs/workshop/downloads/maneta-v02-print-files.zip) · [v01 archive](docs/bluetooth-brakes.md#maneta-v01).
+
 ## 28 November 2026 · Immediate brake capture and a compact ride screen
 
 **Native Brake setup captures the latest fresh, usable encoder value when clicked.** Released/full-pull capture no longer waits for a half-second stability window or averages earlier samples. The browser bench keeps its stable-capture requirement; browser and native calibration remain separate.

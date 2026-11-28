@@ -2,44 +2,50 @@
 
 [Project overview](../README.md) · [Simulator](simulator.md) · [Data acquisition](data-acquisition.md) · [Development log](../DEVELOPMENT_LOG.md)
 
-Build and use the **Maneta v01 proportional Bluetooth brake levers** with MTB Indoor - Bern. This guide covers assembly, electronics, the diagnostic bench and [pairing and calibration in the simulator](#simulator-setup).
+Build and use the **Maneta v02 proportional Bluetooth brake levers** with MTB Indoor - Bern. This is the cable-tie design printed by the project owner. This guide covers assembly, electronics, the diagnostic bench and [pairing and calibration in the simulator](#simulator-setup).
 
-**Status:** printable geometry, build-checked T-Beam Supreme firmware and a browser tester are available. Both assembled levers were observed sending live BLE readings on **28 November 2026**. The sensors still reported weak magnetic fields; magnetic quality, repeatability and complete assembly acceptance need validation. The simulator now accepts both proportional lever channels, with per-board calibration, independent front/rear braking, skid sound and a front-lock camera fall. The new native integration has offline tests; its final on-bike hardware test is still pending.
+**Status:** the v02 print files, T-Beam Supreme firmware and browser tester are available. An [earlier bench test](#bench-acceptance) confirmed live BLE readings on both channels with weak magnetic fields. The simulator accepts both proportional lever channels and supports per-board calibration, independent front/rear braking, skid sound and a front-lock camera fall. The v02 mounting fit and full-stroke magnetic checks, and the native integration's final hardware test, are still pending.
 
 - [Parts and tools](#parts-and-tools)
-- [Mechanical assembly](#mechanical-assembly) and [sensor mounting](#sensor-mounting)
+- [Mechanical assembly](#mechanical-assembly), [handlebar mount](#handlebar-mount) and [sensor mounting](#sensor-mounting)
 - [Wiring: encoders, multiplexer and controller](#wiring)
 - [Firmware and startup](#firmware-and-startup)
 - [Bluetooth bench test](#bluetooth-bench-test)
 - [Simulator pairing, calibration and riding](#simulator-setup)
 - [Troubleshooting](#troubleshooting) and [bench acceptance](#bench-acceptance)
+- [Maneta v01 archive](#maneta-v01)
 - [Hardware and manufacturer references](#hardware-and-manufacturer-references)
 
-## Maneta v01
+## Maneta v02
 
-![Native CAD animation of the Maneta v01 lever pulling and returning, with its spring following the anchors](images/bluetooth-brake-v01-motion.gif)
+![Maneta v02 right-hand lever with two cable ties, with a close-up of the V-saddle on the handlebar](images/bluetooth-brake-v02-render.png)
 
-*Animation rendered in Blender from the v01 STL assembly. Materials, fastener details, spring and cable routing are illustrative. This is not footage of a built prototype or mechanical validation. [Animation provenance and CAD references](brake-v01-render.md).*
+*Supplied design render. The right panel shows the handlebar mount and the two cable ties.*
 
-Each lever uses **six printed PETG parts**: a base, lever, upper guide, sensor cover and two identical clamp halves. An extension spring returns the lever; a rubber stop adds resistance near the end of travel. The nominal design uses a **22.2 mm handlebar tube, a 55 mm pivot-to-finger radius and 22° of travel**. Viewed from the rider's side, the lever points **outward towards the grip and bar end**, with its pivot inboard, as on a conventional bicycle brake.
+![Owner's Maneta v02 bench prototype with printed levers and electronics](images/bluetooth-brake-v02-prototype.jpg)
+
+*Owner-supplied photo of the printed assembly on the bench.*
+
+Each lever uses **five printed PETG parts**: a hand-specific base, lever, upper guide and sensor cover, plus a V-saddle shared by both hands. Two reusable cable ties hold the base and saddle to the handlebar, with a thin rubber pad under the saddle. The spring returns the lever and the rubber stop adds resistance near the end of travel. The nominal pivot-to-finger radius is **55 mm** and the designed travel is **22°**. The lever points outward towards the grip and bar end, with its pivot inboard.
 
 An **AS5600 measures the angle of a magnet fixed to the lever**, not finger force or hydraulic pressure. The PCB stays fixed to the cover. Four wires connect each sensor to external electronics: a TCA9548A selects the two encoders in turn, and one LilyGO T-Beam Supreme streams their readings and diagnostics over Bluetooth LE. Begin on USB power for the bench test.
 
 Downloads and source:
 
-- [Printable left/right STL files and editable CAD — ZIP](workshop/downloads/maneta-v01-print-files.zip)
-- [Mechanical source and printing notes](../hardware/maneta-v01/README.md)
+- [Maneta v02 left/right STL files and editable CAD (ZIP)](workshop/downloads/maneta-v02-print-files.zip)
+- [Individual STL files, copy counts and OpenSCAD parameters](../hardware/maneta-v02/README.md)
+- [A4 positioning template (PDF)](../hardware/maneta-v02/Plantilla-brides-1a1.pdf)
 - [Firmware source — ZIP](workshop/downloads/brake-bench-source.zip)
 - [Firmware source and detailed build notes](../firmware/brake-bench/README.md)
 - [BLE telemetry protocol](brake-protocol.md)
 
 ### Parts and tools
 
-Quantities below make **two levers**. Dimensions are v01 nominal values; measure the printed parts, tube, pins, magnet and PCB before committing to adhesive. Spring rate, rubber feel and clamp tightening torque need validation on the built assembly.
+Quantities below make **two levers**. Measure the printed parts, tube, pins, magnet and PCB before fixing them in place. Start by printing the A4 template at **100%** and checking its **50 mm** scale bar with a ruler. The mounting plate uses roughly **28 mm along the handlebar**. Check reach from your normal grip and confirm clearance with the assembled parts. The template shows reach from above.
 
 | Part | Quantity | Specification and source |
 | --- | --- | --- |
-| PETG printed parts | 12 | Per hand: base, lever, guide, cover and two identical clamp halves. [Print files](workshop/downloads/maneta-v01-print-files.zip). |
+| PETG printed parts | 10 | Per hand: base, lever, upper guide, sensor cover and one shared V-saddle. Print the saddle twice for a pair. [Print files](workshop/downloads/maneta-v02-print-files.zip). |
 | AS5600 modules and magnets | 2 sets | 3.3 V modules with diametrically magnetized discs; nominal magnet Ø6 × 2.5 mm. [Bastelgarage module](https://www.bastelgarage.ch/arduino/as5600-magnetischer-12bit-encoder-3-3v). |
 | TCA9548A multiplexer | 1 | Breakout with upstream SDA/SCL and SD0/SC0, SD1/SC1 channel pads. [Bastelgarage module](https://www.bastelgarage.ch/arduino/modul-breakout-fur-arduino/8-kanal-i2c-multiplexer-tca9548a). |
 | LilyGO T-Beam Supreme | 1 | ESP32-S3 board; this guide targets V3.1 CNC1 wiring. Include a USB data cable. [Official board documentation](https://wiki.lilygo.cc/products/t-beam-series/t-beam-supreme/). |
@@ -47,7 +53,7 @@ Quantities below make **two levers**. Dimensions are v01 nominal values; measure
 | Cover/guide screws | 4 | M3 × 20; check thread engagement and bottoming in the actual print. |
 | Spring anchor hardware | 4 sets | Each: M3 × 8 screw, washer and approximately 2 mm tubular spacer. |
 | Return springs and rubber stops | 2 each | Spring starting point: 18–20 mm relaxed eye spacing, working around 21–30 mm. Rubber starting size: 9 × 6 × 5–6 mm. Supplier part numbers are not yet fixed. |
-| Handlebar clamp hardware | 4 sets | M4 × 40 bolts, low-profile locking nuts and thin washers; check the 22.2 mm clamp fit and actual bolt length. |
+| Handlebar cable ties and pads | 4 ties and 2 pads | Reusable flat nylon ties, 4.8–5 mm wide. Start with 200 mm length and check the loop around the assembled mount. Cut each 1–2 mm thick anti-slip rubber pad to fit the V-saddle. The design notes suggest about 24 × 28 mm before trimming. |
 | Wiring and mounting supplies | As needed | Flexible four-core leads, suitable CNC1 connector lead, insulating double-sided tape, heat-shrink, strain relief and suitable epoxy. [Qwiic/STEMMA QT connector-to-loose-wire cable example](https://www.galaxus.ch/de/s1/product/hutopi-jst-sh-cable-for-qwiic-and-stemma-qt-elektronikkabel-stecker-59730842). Verify connector fit and pin continuity; cable colours do not establish polarity. |
 
 Useful tools: calipers, a small file/deburring tool, hex keys, soldering iron, multimeter and a computer with USB and Bluetooth. A charging-only USB cable cannot upload firmware.
@@ -58,32 +64,40 @@ Use matching left- or right-hand parts. Work unpowered and dry-fit the moving me
 
 ![Exploded native CAD view showing the base, lever, magnet seat, guide, fixed sensor PCB and cover](workshop/assets/lever-exploded.png)
 
-*Unmodified v01 printed meshes, separated vertically for clarity. The electronic component shapes are illustrative; the magnet belongs inside its seat. Spring, clamp and fasteners are omitted from this exploded view.*
+*Exploded v01 reference for the pivot, upper guide and sensor stack. The v02 cable-tie mount is shown in the render above.*
 
 ![Two faces of the v01 lever: raised collar with magnet recess and flat underside with blind pivot bore](workshop/assets/lever-faces.png)
 
 *Raised collar: nominal Ø6.18 × 2.5 mm magnet recess. Flat underside: nominal Ø4.30 mm blind pivot bore. These are separate cavities on opposite faces.*
 
-1. **Clean and dry-fit the pins.** Remove printing burrs. The Ø4 mm pivot enters the main axis of the base; the Ø3 mm limiter sits 12 mm away and enters the curved lever slot. In v01, both 10 mm pins sit flush underneath the base. Secure the pins in the base only, keeping adhesive away from moving surfaces.
+1. **Clean and dry-fit the pins.** Remove printing burrs. The Ø4 mm pivot enters the main axis of the base. The Ø3 mm limiter sits 12 mm away and enters the curved lever slot. Both 10 mm pins sit flush underneath the base. Secure the pins in the base only, keeping adhesive away from moving surfaces.
 2. **Fit the lever.** Place it on both pins with the raised collar facing up. Check that the limiter follows the slot and that the pivot turns freely.
 3. **Fit the upper guide.** Lower it around the collar and align its two fixing holes with the base pillars. It holds the lever vertically without gripping the rotating collar.
 4. **Install the return spring.** Join the fixed post to the lever's spring anchor. Fit a short spacer, spring eye and washer under each M3 × 8 screw so the eye can pivot. Check that the spring covers the intended travel without permanent deformation.
 5. **Add the rubber stop.** Attach it to the vertical backstop facing the lever. Thickness sets when contact begins; stiffness changes the finger feel. Check gentle, medium and firm pulls, then verify that the lever returns every time.
 6. **Trial-fit the empty cover.** Pass the two M3 × 20 screws through the cover and guide into the base pillars. Check thread engagement and that the screws do not bottom out. Tighten gently, verify free return, then remove the cover to fit the sensor.
 
-Use the mechanism's intended travel limits; the sensor must never become a mechanical stop. After the complete bench fit, mount the clamp halves on a compatible tube and check finger, grip and control clearance. Keep cables away from the moving lever. Do not force the fit by overtightening the printed parts.
+Use the mechanism's travel limits and maintain clearance around the sensor throughout the stroke.
+
+### Handlebar mount
+
+1. Seat the V-saddle's locating tab in the recess beneath the base. Place the thin anti-slip pad between the saddle and a straight section of handlebar.
+2. Thread one cable tie up through a slot, across the top of the base, down through the matching slot at the same position along the handlebar and around the underside of the bar. Repeat with the second pair of slots. Keep both tie heads accessible at the side and clear of your palm, cables and hoses.
+3. Tighten the two ties alternately by hand. Check that both faces of the V-saddle seat against the bar through the pad. With the bike stationary, pull and release the lever repeatedly. Reposition the mount if it rotates, the pad slips or the lever touches another control. Check that you can release both ties to remove the mount.
+
+This mount is for a **stationary indoor simulator bike**. Keep the bicycle's real brakes available and unobstructed.
 
 ### Sensor mounting
 
 ![Underside of the sensor cover, showing the fixed PCB with its sensor chip facing the lever magnet](workshop/assets/sensor-cover.png)
 
-*The PCB's back attaches to the inner cover roof. The chip faces away from the cover and towards the magnet. The cover's two mounting holes attach to the guide/base; v01 has no separate posts for the PCB's four holes.*
+*The PCB's back attaches to the inner cover roof. The chip faces the magnet. The cover's two mounting holes attach to the guide and base. The v02 design allows room for a 23 × 23 mm PCB.*
 
 ![Section diagram: stationary cover and sensor chip above a magnet rotating with the lever, with clearance between them](workshop/assets/sensor-stack.svg)
 
 *Spacing in the diagram is illustrative. Set the actual gap from the chosen magnet, mechanical clearance and live magnetic diagnostics.*
 
-1. **Retain a centred diametric magnet.** Measure the recess and disc. v01 expects a Ø6 × 2.5 mm magnet, with its face level with the collar top. If the chosen magnet needs an insert or shim, make it nonmagnetic and measured so the magnet remains centred on the pivot axis. Keep the separate underside pivot bore free for its pin.
+1. **Retain a centred diametric magnet.** Measure the recess and disc. The nominal Ø6 × 2.5 mm disc sits with its face level with the collar top. If the chosen magnet needs an insert or shim, make it nonmagnetic and measured so the magnet remains centred on the pivot axis. Keep the separate underside pivot bore free for its pin.
 2. **Fix the PCB to the cover.** Start with thin insulating double-sided tape on the PCB's back. Centre the **AS5600 chip**, rather than the board outline, on the pivot axis. The small cover hole is an alignment reference, not a screw fixing through the sensor. Use a reversible, insulated mount while checking fit.
 3. **Adjust the air gap using the signal.** Measure between the magnet face and the facing **chip-package surface**, not the PCB surface. Maintain clearance throughout the stroke, then adjust spacing while monitoring MD/ML/MH and AGC. A weak field calls for checking centring and cautiously reducing the gap; an excessive field calls for more separation. There is no universal spacer thickness. Verify healthy status throughout travel before fixing the final spacing.
 4. **Adjust spacing without tilt.** Equal spacers under both cover feet raise the cover; a stable insulating PCB pad can lower the sensor. Recheck parallelism, screw engagement and clearance from every solder joint and moving part.
@@ -91,6 +105,8 @@ Use the mechanism's intended travel limits; the sensor must never become a mecha
 6. **Test before permanent adhesive.** Temporarily retain the magnet and board without allowing either to slip. Run the electrical test below, then secure the magnet, allow the adhesive to cure and repeat the test with the cover tightened.
 
 Do not drill through the blind magnet/pivot cavities or put a screw through the sensor axis. The magnet rotates with the lever; the PCB and cover stay fixed.
+
+[Enclosure and cable strain relief](../hardware/maneta-v02/README.md#enclosure-and-cable-strain-relief).
 
 ### Wiring
 
@@ -224,13 +240,14 @@ Keep USB power connected for the Bluetooth bench test. The board resumes adverti
 Use this checklist for the completed assembly and record the results with the actual hardware and firmware revisions:
 
 - [ ] Both levers move freely, return consistently and do not catch wires or touch the sensor.
+- [ ] The saddles stay seated and the mounts do not rotate when the levers are pulled firmly on the stationary bike.
 - [ ] Connector orientation, 3.3 V, common ground and all bus connections are checked.
 - [ ] Both sensors remain magnetically healthy throughout the full stroke.
 - [ ] Released and comfortable full-pull endpoints are captured for both channels.
 - [ ] Ten pulls and releases show stable return and independent channels.
 - [ ] Final assembly, disconnect/reconnect and saved endpoint restoration are checked.
 
-**First live observation, 28 November 2026:** the hosted Chrome tester received both channels with **MD=1, ML=1, MH=0 and AGC=128**. The builder reported changing raw angles when pulling the levers, in opposite directions; endpoint mapping supports either direction. Measure each assembly's own released/full-pull values. Live transport and changing raw readings are established; healthy field, repeatability, latency and final mechanical acceptance are not yet established by that observation.
+**First live bench observation, 28 November 2026:** the hosted Chrome tester received both channels with **MD=1, ML=1, MH=0 and AGC=128**. The builder reported that pulling the levers changed their raw angles in opposite directions. Endpoint mapping supports either direction. Measure each assembly's own endpoints and check the installed v02 levers through their full stroke.
 
 The firmware build and automated software tests do not validate physical fit or the magnetic gap. Complete and record the remaining bench checks before marking the assembly as verified. This accessory is an **indoor simulator input**; it does not modify the bicycle's real braking system.
 
@@ -254,9 +271,20 @@ During a ride, the two levers independently slow the virtual front and rear whee
 
 **Backup controls:** hold the right Click **A** or keyboard **A / Space** for balanced braking; release to coast. This backup cannot cause a front-lock fall by itself. A disconnected Click releases its held input without pausing the ride. Click **+ / B**, keyboard and mouse shifting remain documented in [simulator controls](simulator.md#controls). The [19 November test](verification-downhill-2026-11-19.json) records the right Click check; a physical two-Click reconnect test remains pending.
 
+## Maneta v01
+
+The earlier bolt-on design uses six printed parts per hand, including two matching clamp halves on a nominal 22.2 mm round tube. The original clamp uses two M4 × 40 bolts, low-profile locking nuts and thin washers per lever. Use the v01 parts and fit measurements for that mount. The pivot, spring and sensor references above also illustrate the common mechanism.
+
+![Native CAD animation of the Maneta v01 lever pulling and returning](images/bluetooth-brake-v01-motion.gif)
+
+*Historical v01 assembly animation. [Render provenance and CAD references](brake-v01-render.md).*
+
+- [Maneta v01 print files (ZIP)](workshop/downloads/maneta-v01-print-files.zip)
+- [Individual v01 files and print notes](../hardware/maneta-v01/README.md)
+
 ## Hardware and manufacturer references
 
-- [Maneta v01 mechanical source and printing notes](../hardware/maneta-v01/README.md), [firmware source](../firmware/brake-bench/README.md) and [BLE protocol](brake-protocol.md).
+- [Maneta v02 mechanical source and printing notes](../hardware/maneta-v02/README.md), [firmware source](../firmware/brake-bench/README.md) and [BLE protocol](brake-protocol.md).
 - [Initial design discussion](https://chatgpt.com/share/6b02a20d-5db8-83eb-93a7-cbb479549aaa) and [original attachment discussion](https://chatgpt.com/s/t_6b02aac7f4a8819189ca3bd0214c126f), retained as project provenance; the assembly instructions are fully included above.
 - [LilyGO T-Beam Supreme official guide](https://wiki.lilygo.cc/products/t-beam-series/t-beam-supreme/), [hardware notes and pin map](https://github.com/Xinyuan-LilyGO/LilyGo-LoRa-Series/blob/master/docs/en/t_beam_supreme/t_beam_supreme_hw.md), [V3.1 schematic](https://github.com/Xinyuan-LilyGO/LilyGo-LoRa-Series/blob/master/schematic/T-Beam-S3-Supreme/T-Beam-S3-Supreme-V3.1.pdf) and [ESP32/PMU core schematic](https://github.com/Xinyuan-LilyGO/LilyGo-LoRa-Series/blob/master/schematic/T-Beam-S3-Supreme/T-Beam-S3-Core.pdf).
 - [ams AS5600 datasheet](https://cdn-learn.adafruit.com/assets/assets/000/138/130/original/Magnetic_Rotary_Position_Sensor_AS5600_Datasheet.pdf), a manufacturer document hosted by Adafruit: magnet alignment, gap, pin roles and diagnostic registers.

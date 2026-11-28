@@ -1,6 +1,6 @@
 # Brake Bench BLE protocol v1
 
-[Assembly guide](bluetooth-brakes.md#maneta-v01) · [Tester](https://mfarre.github.io/mtb-indoor-bern/workshop/tester/) · [Firmware](../firmware/brake-bench/)
+[Assembly guide](bluetooth-brakes.md#maneta-v02) · [Tester](https://mfarre.github.io/mtb-indoor-bern/workshop/tester/) · [Firmware](../firmware/brake-bench/)
 
 This is a project-specific telemetry service for the dual-encoder bench test. It is not a Bluetooth HID, Cycling Power or Fitness Machine service, and is consumed by both the browser bench and the Windows simulator. The simulator applies its own per-board endpoint calibration and never writes calibration or braking commands to the board.
 

@@ -8,7 +8,7 @@
 | --- | --- | --- |
 | Simulator | [Setup, controls, courses and architecture](simulator.md) | Working Windows application |
 | Data acquisition | [Recording workflow and hardware](data-acquisition.md) | Track Lab works with FIT and video; additional sensor streams are planned |
-| Bluetooth brakes | [Prototype assembly, wiring and current input support](bluetooth-brakes.md) | Independent proportional levers, skid sound and front-lock falls are implemented; physical validation of the new integration is pending |
+| Bluetooth brakes | [Maneta v02 assembly, wiring and calibration](bluetooth-brakes.md#maneta-v02) | v02 print files are available. The simulator supports independent proportional levers, skid sound and front-lock falls. Final hardware validation is pending. |
 
 ## User guides
 
@@ -20,7 +20,7 @@
 - [Dentenberg autumn woodland and quieter ride sound](dentenberg-visuals.md)
 - [Eiger Bike Challenge 20 km, summer scenery and starting sectors](EIGER.md)
 - [Track Lab: import, align, annotate and export](track-lab.md)
-- [Maneta v01: assembly, wiring and firmware](bluetooth-brakes.md#maneta-v01)
+- [Maneta v02 assembly, wiring and firmware](bluetooth-brakes.md#maneta-v02)
 - [Bluetooth brake bench tester](https://mfarre.github.io/mtb-indoor-bern/workshop/tester/)
 
 ## Developer tools and assets
@@ -32,9 +32,11 @@
 - [Bike profile and calibration UI checks](../tools/calibration-ui/README.md)
 - [Rendering assets and provenance](render-assets.md)
 - [Archived Bluetooth brake concept provenance](brake-concept-render.md)
-- [Maneta v01 render from the actual CAD design](brake-v01-render.md)
-- [Reusable brake CAD reference renderer](../tools/brake-render/README.md)
-- [Printable Maneta v01 parts](../hardware/maneta-v01/README.md)
+- [Maneta v02 individual STL files, CAD and A4 template](../hardware/maneta-v02/README.md)
+- [Maneta v02 print pack (ZIP)](workshop/downloads/maneta-v02-print-files.zip)
+- [Archived Maneta v01 render provenance](brake-v01-render.md)
+- [Maneta v01 CAD reference renderer](../tools/brake-render/README.md)
+- [Archived Maneta v01 printable parts](../hardware/maneta-v01/README.md)
 - [T-Beam Supreme brake bench firmware](../firmware/brake-bench/README.md)
 - [Brake bench BLE protocol](brake-protocol.md)
 - [Third-party notices](../THIRD_PARTY_NOTICES.md)
