@@ -2,7 +2,7 @@
 
 [Project overview](../README.md) · [Simulator](simulator.md) · [Development log](../DEVELOPMENT_LOG.md)
 
-Open **Bike and calibration** from the top bar or welcome screen. Opening this screen pauses the ride and releases trainer load. The profile works even if you skip the guided test. The app labels and screenshots are in English.
+Open the settings cog and choose **Bike & calibration**. Opening this screen pauses the ride and releases trainer load. The profile works even if you skip the guided test. The app labels and screenshots are in English.
 
 ## Configure your bicycle
 

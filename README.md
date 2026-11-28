@@ -45,7 +45,13 @@ Select a course and choose **Explore in demo**. Pause, click the elevation profi
 
 On **Eiger Bike Challenge 20 km**, choose the whole course or start from any of its three sectors before riding or exploring in demo. [Eiger route and sector guide](docs/EIGER.md).
 
-Left and right Zwift Clicks have separate pairing and status indicators. A lost Click no longer pauses the ride: click the 3D trail with the **left mouse button to shift up** or the **right mouse button to shift down**. Keyboard and on-screen braking remain available. Heart-rate status distinguishes a connected sensor from one that is actually sending pulse readings. [Connection and controls guide](docs/simulator.md#first-connection).
+Left and right Zwift Clicks have separate pairing and status indicators. A lost Click no longer pauses the ride: click the 3D trail with the **left mouse button to shift up** or the **right mouse button to shift down**. Keyboard braking remains available. Heart-rate status distinguishes a connected sensor from one that is actually sending pulse readings. [Connection and controls guide](docs/simulator.md#first-connection).
+
+The ride screen uses compact device icons, a settings cog and a speaker button. Searching icons pulse gently; hover for status details. The settings menu groups devices, bike calibration, brake setup, view/sound and activities.
+
+[![Compact ride HUD in an offline demo without Bluetooth devices](docs/images/ride-hud-compact-2026-11-28.jpg)](docs/simulator.md#controls)
+
+*Demo capture without Bluetooth devices. [Settings menu](docs/images/ride-settings-menu-2026-11-28.jpg).*
 
 **EST. KCAL** shows a power-based exercise-energy estimate during real trainer rides. **Activities** keeps local recordings: choose **1 · Save TCX**, then **2 · Open Strava ↗** and select the file on Strava. Review it as an indoor ride before saving. This is manual file upload, without automatic account linking or OAuth. Demo and practice do not create workouts. [Calories, activity storage and Strava guide](docs/activities-strava.md).
 

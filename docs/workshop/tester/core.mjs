@@ -25,9 +25,13 @@ export function channelState(frame, channel) {
   if (!(frame.flags & (2 << channel)) || !validRaw(value.raw) || value.status === 255 ||
       !Number.isInteger(value.agc) || value.agc < 0 || value.agc > 128)
     return fault('Encoder read failed');
-  if (!Number.isInteger(value.status) || value.status < 0 || value.status > 255 || (value.status & ~0x38) || (value.status & 0x18) === 0x18)
+  if (!Number.isInteger(value.status) || value.status < 0 || value.status > 255)
     return fault('Invalid magnetic status');
   if (!(value.status & 0x20)) return fault('Magnet not detected');
+  // Only MD/ML/MH are defined. Unexpected diagnostic bits or conflicting field
+  // flags do not invalidate a readable detected angle, but remain provisional.
+  if ((value.status & ~0x38) || (value.status & 0x18) === 0x18)
+    return { healthy: false, usable: true, text: `Magnetic diagnostics 0x${value.status.toString(16).toUpperCase().padStart(2, '0')} · provisional`, kind: 'warn' };
   // A detected magnet with ML or MH still supplies an angle for provisional
   // bench calibration. Keep the warning distinct from a healthy magnetic setup.
   if (value.status & 0x10) return { healthy: false, usable: true, text: 'Magnetic field too weak · provisional', kind: 'warn' };

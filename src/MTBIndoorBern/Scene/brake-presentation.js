@@ -54,7 +54,7 @@ export function brakeHud(state = {}, hostFresh = true) {
   const front = live ? clamp(state.frontBrake) : 0, rear = live ? clamp(state.rearBrake) : 0;
   const frontSlip = live ? clamp(state.frontSlip) : 0, rearSlip = live ? clamp(state.rearSlip) : 0;
   const recovery = live ? clamp(state.recovery, 0, 3) : 0;
-  let notice = device?.detail || device?.status || (state.demo ? 'Demo · simulated braking' : 'A / Space: balanced brake');
+  let notice = device?.detail || device?.status || (state.demo ? 'Demo · simulated braking' : 'Balanced brake input');
   let kind = device?.inputConfirmed === false || ['warning', 'arming', 'uncalibrated', 'stale', 'waiting', 'searching', 'fault', 'disconnected'].includes(device?.state) ? 'warn' : '';
   if (!hostFresh) { notice = 'Ride signal stale · brake display unavailable'; kind = 'warn'; }
   else if (recovery > 0 && state.crashKind === 'front-lock') { notice = `FRONT WHEEL LOCK · recovering ${recovery.toFixed(1)} s`; kind = 'danger'; }

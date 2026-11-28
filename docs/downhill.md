@@ -2,7 +2,7 @@
 
 [Project overview](../README.md) · [Simulator](simulator.md) · [Bluetooth brake project](bluetooth-brakes.md) · [Development log](../DEVELOPMENT_LOG.md)
 
-Hold **A on the right Zwift Click 2** to brake; release it to coast again. You can also hold **Space**, the **A** key or the on-screen **A / Space · Brake** button. `+` shifts up and `B` shifts down, as before. Detection of A being pressed and released has been checked with the real controller.
+Use the two calibrated Bluetooth levers for independent front and rear braking. As a balanced backup, hold **A on the right Zwift Click 2**, keyboard **Space** or **A**, then release to coast. `+` shifts up and `B` shifts down, as before. Detection of A being pressed and released has been checked with the real controller.
 
 The brake reduces virtual bicycle speed. **It does not apply a physical brake or increase KICKR load.** On descents, gravity moves the bicycle even at zero power. Small flat sections and rises may require pedalling during a real ride.
 
@@ -26,7 +26,7 @@ During a front-lock fall the camera tips and drops towards the ground, virtual p
 
 *Renderer/HUD check using synthetic host telemetry, not a physical lever test. [Rear-skid example](images/brake-simulator-rear-skid.jpg).*
 
-The balanced Click/Space/on-screen brake stays available and cannot cause a front-lock fall by itself. Invalid Bluetooth lever input, or 750 ms without advancing telemetry, releases the affected brake; it never pauses the ride. Each channel needs at least 200 ms of fresh readings at or below 5% travel before re-arming. The chain/freehub buzz remains absent, and the short confirmed gear-change click remains enabled.
+The balanced Click/keyboard brake stays available and cannot cause a front-lock fall by itself. Invalid Bluetooth lever input, or 750 ms without advancing telemetry, releases the affected brake; it never pauses the ride. Each channel needs at least 200 ms of fresh readings at or below 5% travel before re-arming. The chain/freehub buzz remains absent, and the short confirmed gear-change click remains enabled.
 
 ## Practice and personal records
 
@@ -36,7 +36,7 @@ The timed **Dentenberg · forest descent** sector covers **km 4.480–6.980 of t
 
 During a real ride, timing starts when you cross the start line and ends at the finish. It includes stops and recoveries. Your best time is saved to `records.json` beside the executable and reappears when the app reopens. Pausing within the sector invalidates the time; practice and demo sessions cannot set records either. Changes to the route or grip model separate older records from new ones.
 
-If a Click disconnects during a real ride, the route keeps moving and that controller's held brake input is released. The other Click and keyboard/on-screen controls remain available while reconnection runs. For backup shifting, click the 3D trail with the left mouse button to shift up or the right button to shift down. Keyboard and on-screen braking release when focus is lost; input messages expire to prevent a stuck brake if the view is interrupted. Trainer telemetry loss and an interrupted 3D view still release load and pause the ride.
+If a Click disconnects during a real ride, the route keeps moving and that controller's held brake input is released. The other Click and keyboard controls remain available while reconnection runs. For backup shifting, click the 3D trail with the left mouse button to shift up or the right button to shift down. Keyboard braking releases when focus is lost; input messages expire to prevent a stuck brake if the view is interrupted. Trainer telemetry loss and an interrupted 3D view still release load and pause the ride.
 
 ## Verification
 

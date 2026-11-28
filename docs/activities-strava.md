@@ -2,7 +2,7 @@
 
 [Simulator](simulator.md) · [Bike setup and calibration](bike-calibration.md) · [Development log](../DEVELOPMENT_LOG.md)
 
-The simulator displays **EST. KCAL** during real trainer rides and keeps a local activity recording. Use **Activities** to review a ride, save a TCX file and open Strava's file uploader. Uploading remains a deliberate action on Strava; the simulator does not connect to your Strava account or publish automatically.
+The simulator displays **EST. KCAL** during real trainer rides and keeps a local activity recording. Open the settings cog and choose **Activities** to review a ride, save a TCX file and open Strava's file uploader. Uploading remains a deliberate action on Strava; the simulator does not connect to your Strava account or publish automatically.
 
 ![Activities and Strava export, using a labelled synthetic test recording](images/activities-strava.png)
 

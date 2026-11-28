@@ -15,7 +15,8 @@ export function setupPresentationControls(send,audio,onChange,onDialogOpen=()=>{
  }
  function refreshAudio(){
   const status=audio.status(),button=$('sound-toggle');
-  button.textContent=status==='unavailable'?'Sound unavailable':value.muted?'Sound off':value.volume===0?'Sound 0%':status==='locked'?'Enable sound':'Sound on';
+  const label=status==='unavailable'?'Sound unavailable':value.muted?'Sound off':value.volume===0?'Sound 0%':status==='locked'?'Enable sound':'Sound on';
+  button.setAttribute('aria-label',label);button.setAttribute('data-sound',!value.muted&&value.volume>0&&status==='ready'?'on':'off');
   button.disabled=status==='unavailable';button.setAttribute('aria-pressed',String(!value.muted&&status==='ready'));
   button.title=value.muted?'Enable trail and bike sound':value.volume===0?'Volume is 0%. Raise it in View & sound.':status==='locked'?'Click to enable sound':'Mute trail and bike sound';
   $('sound-note').textContent=status==='unavailable'?'Audio is unavailable. The ride still works normally.':status==='locked'?'Sound starts after you press Start, Demo or Enable sound.':'Procedural trail, tyre, wind and bike sounds. No music.';

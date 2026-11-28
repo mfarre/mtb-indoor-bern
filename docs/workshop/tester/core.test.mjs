@@ -35,9 +35,9 @@ test('detected weak and strong fields are usable for provisional calibration, ne
   assert.equal(channelState(decodeFrame(frame()), 0).usable, true);
   assert.equal(channelState(null, 0).usable, false);
 });
-test('missing magnet, I2C faults, invalid status bits and malformed values are not usable', () => {
+test('missing magnet, I2C faults, sentinels and malformed values are not usable', () => {
   for (const settings of [{ flags: 0 }, { flags: 1 }, { status: 0 }, { status: 16 }, { status: 8 },
-    { status: 56 }, { status: 33 }, { status: 160 }, { status: 255 }, { left: 4096 }, { agc: 129 }]) {
+    { status: 0x81 }, { status: 0xd8 }, { status: 255 }, { left: 4096 }, { agc: 129 }]) {
     const state = channelState(decodeFrame(frame(settings)), 0);
     assert.equal(state.usable, false, JSON.stringify(settings)); assert.equal(state.healthy, false); assert.equal(state.kind, 'fault');
   }
@@ -49,6 +49,22 @@ test('missing magnet, I2C faults, invalid status bits and malformed values are n
   assert.equal(channelState(decodeFrame(frame()), 2).usable, false);
   assert.equal(channelState(decodeFrame(frame({ flags: 3 })), 0).usable, true);
   assert.equal(channelState(decodeFrame(frame({ flags: 3 })), 1).usable, false, 'each encoder requires its own successful read');
+});
+
+test('extra and conflicting diagnostic flags keep detected angles provisional without bypassing read faults', () => {
+  for (const status of [0x21, 0xa0, 0x38, 0xb8, 0xfe]) {
+    const state = channelState(decodeFrame(frame({ status })), 0);
+    assert.equal(state.usable, true); assert.equal(state.healthy, false); assert.equal(state.kind, 'warn');
+    assert.ok(state.text.includes(`0x${status.toString(16).toUpperCase().padStart(2, '0')}`));
+    assert.match(state.text, /provisional/);
+    for (const extra of [{ flags: 5 }, { flags: 6 }, { left: 65535 }, { agc: 129 }])
+      assert.equal(channelState(decodeFrame(frame({ status, ...extra })), 0).usable, false, JSON.stringify({ status, ...extra }));
+  }
+  for (let status = 0; status <= 255; status++) {
+    const state = channelState(decodeFrame(frame({ status })), 0);
+    assert.equal(state.usable, status !== 255 && Boolean(status & 0x20), `status ${status}: no magnet/read sentinel stays blocked`);
+    assert.equal(state.healthy, status === 0x20, `status ${status}: diagnostics cannot be healthy`);
+  }
 });
 test('calibration crosses zero and supports the reversed lever', () => {
   const left = buildCalibration(4050, 204), right = buildCalibration(1200, 950);
@@ -85,17 +101,17 @@ test('stable endpoint capture averages through wrap and rejects moving/fault/sta
   assert.throws(() => stableCapture(samples.map((s, i) => ({ ...s, raw: 1000 + i * 3 })), 560), /moving/);
   assert.throws(() => stableCapture(samples.map((s, i) => ({ ...s, healthy: i !== 10 })), 560), /detected magnet/);
 });
-test('stable weak or strong samples allow provisional endpoints but faults remain blocked', () => {
+test('stable readable diagnostic samples allow provisional endpoints but faults remain blocked', () => {
   const window = settings => Array.from({ length: 12 }, (_, i) => {
     const value = decodeFrame(frame(settings)); const state = channelState(value, 0);
     return { time: i * 50, raw: value.channels[0].raw, healthy: state.healthy, usable: state.usable };
   });
-  for (const status of [48, 40]) {
+  for (const status of [48, 40, 0x21, 0xa0, 0x38, 0xb8]) {
     const release = stableCapture(window({ left: 674, status, agc: 128 }), 560);
     const pulled = stableCapture(window({ left: 950, status, agc: 128 }), 560);
     assert.equal(normalize(812, buildCalibration(release, pulled)), .5);
   }
-  for (const settings of [{ status: 0 }, { status: 16 }, { status: 56 }, { status: 33 }, { flags: 0 }, { flags: 1 }, { left: 65535 }])
+  for (const settings of [{ status: 0 }, { status: 16 }, { status: 0x81 }, { status: 255 }, { flags: 0 }, { flags: 1 }, { left: 65535 }])
     assert.throws(() => stableCapture(window(settings), 560), /detected magnet/, JSON.stringify(settings));
   const weak = window({ status: 48, agc: 128 });
   assert.throws(() => stableCapture(weak, 1000), /half a second/);

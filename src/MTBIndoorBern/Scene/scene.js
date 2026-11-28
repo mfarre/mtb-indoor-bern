@@ -8,6 +8,7 @@ import {setupCourseSectors,updateCourseSectors,drawSectorProfile} from './course
 import {setupMouseShifting} from './ride-input.js';
 import {PresentationTimeline,FrameMetrics} from './ride-presentation.js';
 import {setupPresentationControls} from './presentation-controls.js';
+import {setupRideToolbar} from './ride-toolbar.js';
 import {createRideAudio} from './ride-audio.js';
 import {setupActivities,calorieDisplay} from './activities-ui.js';
 import {BrakePresentation,brakeHud,BRAKE_VISUAL_STALE_MS} from './brake-presentation.js';
@@ -22,11 +23,11 @@ const audio=Object.fromEntries(['unlock','update','setPreferences','silence','di
 }]));
 const send=(action,extra={})=>{
  if(['start','demo','practice','resume','preview'].includes(action))audio.unlock();
- if(['pause','stop','devices','course','profile-request','activities-open','error'].includes(action)){audio.silence();brakePresentation.reset();}
+ if(['pause','stop','devices','brake-setup','course','profile-request','activities-open','error'].includes(action)){audio.silence();brakePresentation.reset();}
  return bridge?.postMessage({action,...extra});
 };
 const format=(v,n=0)=>Number(v).toLocaleString('en-GB',{minimumFractionDigits:n,maximumFractionDigits:n});
-let state={mode:'ready',distance:0,speed:0,elapsed:0,climbed:0,gear:8,demo:false},course,world,info,engine,overview=false,lastFrame=0,nextFrameAt=0,lastStats=performance.now(),totalFrames=0,errors=[],devicesKey='',lastDetailDraw=-Infinity,lastVisualDistance=0,lastFrameMetrics={};
+let state={mode:'ready',distance:0,speed:0,elapsed:0,climbed:0,gear:8,demo:false},course,world,info,engine,overview=false,lastFrame=0,nextFrameAt=0,lastStats=performance.now(),totalFrames=0,errors=[],lastDetailDraw=-Infinity,lastVisualDistance=0,lastFrameMetrics={};
 const timeline=new PresentationTimeline(),frameMetrics=new FrameMetrics();
 const brakePresentation=new BrakePresentation();let lastHostStateAt=-Infinity,lastBrakeHudAt=-Infinity;
 const presentation=setupPresentationControls(send,audio,(next,previous)=>{
@@ -40,6 +41,7 @@ const activities=setupActivities(send,clearBrake);
 bridge?.addEventListener('message',event=>activities.receive(event.data));
 const bikeSettings=setupBikeSettings(send);
 setupMouseShifting($('world'),send,()=>state);
+const toolbar=setupRideToolbar(action=>{clearBrake();send(action);},document,clearBrake);
 $('bike-settings').onclick=()=>bikeSettings.open();
 bridge?.addEventListener('message',event=>{if(event.data?.type==='open-profile')bikeSettings.open();else if(event.data?.type==='bike-profile'||event.data?.type==='calibration')updateBikeSettings(event.data);});
 setupProfileSeek($('profile'),send,()=>state,()=>course);
@@ -65,19 +67,7 @@ setInterval(()=>send('heartbeat'),1000);
 document.addEventListener('visibilitychange',()=>{frameMetrics.reset();timeline.clear();brakePresentation.reset();lastFrame=0;nextFrameAt=0;lastStats=performance.now();if(document.hidden)audio.silence();});
 window.addEventListener('pagehide',()=>audio.dispose());
 window.mtbPresentationDiagnostics=()=>({...lastFrameMetrics,...engine?.stats(),totalFrames,distance:state.distance,visualDistance:lastVisualDistance,presentation:presentation.value,audio:audio.status()});
-function refreshDevices(){
- const snapshot=state.devices??['KICKR','Right Click','Left Click','Heart rate'].map(label=>({label,state:'searching'})),key=JSON.stringify(snapshot);
- if(key===devicesKey)return;devicesKey=key;$('equipment').replaceChildren();
- const labels={connected:'Connected',connecting:'Connecting',searching:'Searching · every 5 s',paused:'Paused',unpaired:'Not paired',waiting:'Waiting for data',stale:'No recent data',warning:'Check sensor alignment',arming:'Release both levers',uncalibrated:'Calibration required',fault:'Sensor unavailable'};
- for(const d of snapshot){
-  const b=document.createElement('button');b.className='device-chip '+d.state;
-  const icon=document.createElement('i');icon.className='connection-icon';icon.textContent=d.state==='connected'?'✓':d.state==='paused'?'Ⅱ':['waiting','stale','warning','arming','uncalibrated','fault'].includes(d.state)?'!':'';
-  const label=document.createElement('span'),strong=document.createElement('b'),small=document.createElement('small');
-  strong.textContent=d.label;small.textContent=d.status??labels[d.state]??'Checking';
-  b.title=[d.name||d.label,small.textContent].join(' · ');
-  label.append(strong,small);b.append(icon,label);b.setAttribute('aria-label',d.label+': '+small.textContent);b.onclick=()=>send('devices');$('equipment').append(b);
- }
-}
+function refreshDevices(){toolbar.update(state.devices);}
 function refreshHud(){
  const running=state.mode==='ride'||state.mode==='demo',pausedDemo=state.demo&&state.mode==='paused';document.body.classList.toggle('riding',running||pausedDemo);document.body.classList.toggle('demo',state.demo&&(running||pausedDemo));document.body.classList.toggle('paused',state.mode==='paused'||state.mode==='finished');document.body.classList.toggle('demo-paused',pausedDemo);
  for(const id of['watts','cadence','heart'])$(id).textContent=state[id]==null?'—':format(state[id]);$('speed').textContent=format(state.speed,1);$('distance').textContent=format(state.distance/1000,2);
@@ -105,7 +95,7 @@ function refreshHud(){
 function refreshBrakeHud(){
  lastBrakeHudAt=performance.now();
  const running=state.mode==='ride'||state.mode==='demo',fresh=performance.now()-lastHostStateAt<=BRAKE_VISUAL_STALE_MS,brakes=brakeHud(state,fresh);
- $('lever-brakes').hidden=!running&&!brakes.device;
+ $('lever-brakes').hidden=!running||(!brakes.device&&brakes.front===0&&brakes.rear===0)||brakes.device?.state==='unpaired';
  for(const side of['front','rear']){const pressure=brakes[side];$('lever-'+side).textContent=brakes.available?`${Math.round(pressure*100)}%`:'—';$('lever-'+side+'-fill').style.width=`${pressure*100}%`;}
  $('lever-brake-signal').textContent=brakes.notice;$('lever-brakes').dataset.kind=brakes.kind;
  const frontLock=running&&fresh&&state.crashKind==='front-lock'&&(state.recovery??0)>0;

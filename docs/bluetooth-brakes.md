@@ -2,7 +2,7 @@
 
 [Project overview](../README.md) · [Simulator](simulator.md) · [Data acquisition](data-acquisition.md) · [Development log](../DEVELOPMENT_LOG.md)
 
-This document covers the **Maneta v01 magnetic brake-lever prototype**, its assembly, electronics and Bluetooth bench test. The simulator's existing right Zwift Click 2 A-button input is described under [Working today](#working-today).
+Build and use the **Maneta v01 proportional Bluetooth brake levers** with MTB Indoor - Bern. This guide covers assembly, electronics, the diagnostic bench and [pairing and calibration in the simulator](#simulator-setup).
 
 **Status:** printable geometry, build-checked T-Beam Supreme firmware and a browser tester are available. Both assembled levers were observed sending live BLE readings on **28 November 2026**. The sensors still reported weak magnetic fields; magnetic quality, repeatability and complete assembly acceptance need validation. The simulator now accepts both proportional lever channels, with per-board calibration, independent front/rear braking, skid sound and a front-lock camera fall. The new native integration has offline tests; its final on-bike hardware test is still pending.
 
@@ -11,6 +11,7 @@ This document covers the **Maneta v01 magnetic brake-lever prototype**, its asse
 - [Wiring: encoders, multiplexer and controller](#wiring)
 - [Firmware and startup](#firmware-and-startup)
 - [Bluetooth bench test](#bluetooth-bench-test)
+- [Simulator pairing, calibration and riding](#simulator-setup)
 - [Troubleshooting](#troubleshooting) and [bench acceptance](#bench-acceptance)
 - [Hardware and manufacturer references](#hardware-and-manufacturer-references)
 
@@ -136,7 +137,7 @@ Before powering up, check connector orientation, common ground, 3.3 V rather tha
 
 ### Firmware and startup
 
-The ESP32-S3 application advertises as **MTB Brake Bench** and sends raw angles plus diagnostics at a nominal **20 Hz**. Bus faults can reduce the sampling rate. Calibration stays in the browser; the firmware does not store endpoints or write permanent sensor settings.
+The ESP32-S3 application advertises as **MTB Brake Bench** and sends raw angles plus diagnostics at a nominal **20 Hz**. Bus faults can reduce the sampling rate. Calibration stays locally in the browser or simulator, with separate profiles; the firmware does not store endpoints or write permanent sensor settings.
 
 [Download firmware source ZIP](workshop/downloads/brake-bench-source.zip) · [Firmware README](../firmware/brake-bench/README.md) · [BLE protocol](brake-protocol.md)
 
@@ -191,7 +192,7 @@ Keep USB power connected for the Bluetooth bench test. The board resumes adverti
 **[Open the Bluetooth bench tester](https://mfarre.github.io/mtb-indoor-bern/workshop/tester/)** in desktop Chrome or Edge on a computer with Bluetooth enabled. Open it directly, rather than inside an embedded preview. Web Bluetooth requires HTTPS or a localhost server; a `file://` page or ordinary LAN HTTP URL is unsuitable.
 
 1. **Connect from the miniapp.** Power the controller, press **Connect Bluetooth**, select **MTB Brake Bench** in the browser chooser and allow access. Use this page's chooser rather than pairing it as an operating-system game controller. Keep only one BLE client connected.
-2. **Check magnetic health.** A healthy channel has fresh readings and **MD = 1, ML = 0, MH = 0** throughout travel. These are the magnet-detected, field-too-low and field-too-high flags in AS5600 STATUS register `0x0B`. With MD=1 and a weak/strong-field warning, the bench still shows the angle and permits provisional calibration; it keeps the amber warning. Missing magnets, failed reads and stale data remain faults. Successful I2C reads or visible motion alone do not prove magnetic accuracy.
+2. **Check magnetic health.** A healthy channel has fresh, valid readings and **STATUS `0x20`: MD = 1, ML = 0, MH = 0**, with no unexpected status bits, throughout travel. These are the magnet-detected, field-too-low and field-too-high flags in AS5600 STATUS register `0x0B`. A detected, readable magnet with a weak/strong field or an unexpected status combination can still provide provisional travel and calibration; the amber warning remains visible, with the raw status in hexadecimal when unexpected. Missing magnets, failed reads and stale data remain faults. Successful I2C reads or visible motion alone do not prove magnetic accuracy.
 3. **Inspect the raw angle.** The 12-bit raw reading spans 0–4095. A 22° stroke corresponds to roughly 250 counts; the usable assembled stroke can be smaller. Crossing 4095/0 is normal, and the tester accounts for the wrap and direction when calibrating.
 4. **Capture release.** Release one lever, hold it still for at least **0.5 seconds**, then press **Set released** for that channel.
 5. **Capture full pull.** Hold a comfortable full pull steadily for at least 0.5 seconds and press **Set full pull**. Repeat both captures for the second lever. The percentage means calibrated lever travel, not force or hydraulic pressure.
@@ -210,7 +211,8 @@ Keep USB power connected for the Bluetooth bench test. The board resumes adverti
 | Board missing from Bluetooth chooser | Check USB power and serial startup. Use a supported browser with Bluetooth permission; close another BLE app/tab connected to the board. Confirm the correct firmware is advertising as **MTB Brake Bench**, then reset and retry. Cancelling the chooser is not a sensor fault. |
 | Mux or encoder missing | Power down and inspect VCC/GND/SDA/SCL, address straps, RESET pull-up, solder joints and fitted bus pull-ups. Confirm separate channels and that SD/SDA is not swapped with SC/SCL. Serial diagnostics identify the affected channel. |
 | Weak, strong or missing magnetic field | Confirm a centred diametric magnet, air gap and alignment. Move it closer for weak field or farther away for excessive field, then check the whole stroke. Endpoint calibration cannot repair bad magnetic alignment. |
-| Angle moves but calibration used to be blocked | Update/reload the tester. A detected, readable magnet with a weak/strong-field warning can now be calibrated provisionally; the warning stays visible. Use stable captures or enter measured raw endpoints. Missing magnets, invalid reads and stale data still block live capture. |
+| Angle moves but calibration used to be blocked | Update the app or reload the tester. A detected, readable magnet can be calibrated provisionally despite a weak/strong field or unexpected status bits; the warning stays visible. Native **Brake setup** captures the latest fresh reading immediately. The browser bench still requires a stable half-second hold. Missing magnets, invalid reads and stale data block both. |
+| Unexpected magnetic status | Record the displayed hexadecimal STATUS and inspect wiring, module revision and magnetic alignment. With MD set and valid raw/read/AGC data, unexpected status bits or simultaneous ML/MH remain usable provisionally. This does not confirm magnetic health. STATUS `0xFF` remains an invalid-read sentinel. |
 | Endpoints do not survive reconnecting | Check the per-lever save message. Browser storage must be available, and the same browser profile, site and Bluetooth device must be used. A different device or demo cannot reuse the saved profile. |
 | Angle stays fixed, jumps or changes when pressing the cover | The magnet must rotate with the lever while the PCB stays fixed. Check for a sliding magnet, loose PCB, moving cable or contact with the chip. A single 4095/0 raw-angle wrap is normal. |
 | Lever does not return consistently | Check pivot/guide binding, trapped spring eyes, rubber-stop stiffness and wires in the mechanism. Do not tighten the cover to force misaligned parts together. |
@@ -235,38 +237,22 @@ The firmware build and automated software tests do not validate physical fit or 
 ## Simulator setup
 
 1. Disconnect the browser bench before connecting from MTB Indoor. The browser is a diagnostic tool; it is not a bridge into the game.
-2. Open **Brake setup**, choose **MTB Brake Bench** and connect. The saved board reconnects through the normal five-second search cycle.
-3. For each lever, hold it still for about half a second and choose **1 · Capture released**, then hold a comfortable full pull equally steadily and choose **2 · Capture full pull**. Completed captures save automatically. Alternatively enter both raw endpoints and choose **Save calibration**. Measure your own assembly; opposite directions and the 4095/0 crossing are handled automatically.
+2. Open the settings cog and choose **Brake setup**, select **MTB Brake Bench** and connect. The saved board reconnects through the normal five-second search cycle.
+3. Release one lever and choose **1 · Capture released**, then pull to a comfortable stop and choose **2 · Capture full pull**. Each click captures that channel's latest fresh, usable raw reading immediately; native setup does not require a half-second stability window. Keep the lever at the intended endpoint when clicking. Completed captures save automatically. Alternatively enter both raw endpoints and choose **Save calibration**. Measure your own assembly; opposite directions and the 4095/0 crossing are handled automatically.
 4. The default is **left = front, right = rear**. Clear the mapping checkbox and save to swap the roles.
 5. Release the levers to arm braking, close setup and resume riding. The HUD shows front/rear travel and connection status.
 
-![Native Brake setup with synthetic QA readings and no Bluetooth connection](images/brake-setup-native.jpg)
+![Immediate native endpoint capture with synthetic QA readings and no Bluetooth connection](images/brake-capture-native-2026-11-28.jpg)
 
 *Isolated native UI check with synthetic readings, not a physical Bluetooth session. The displayed endpoints are example test data; capture or enter your own assembly's values.*
 
-Native calibration belongs to the selected board and protocol version and is stored privately in `settings.json`. It is separate from browser storage. Weak or strong magnetic fields retain a visible provisional warning; missing magnets, invalid angles, read failures or **750 ms without advancing telemetry** release the affected input. A multiplexer or connection failure releases both inputs. Each channel re-arms only after fresh, advancing samples show **at most 5% travel for at least 200 ms**. Repeated copies of one packet cannot satisfy this release check. Losing the brake board never pauses the ride.
+Native calibration belongs to the selected board and protocol version and is stored privately in `settings.json`. It is separate from browser storage. Weak/strong fields and unexpected STATUS combinations remain visibly provisional when the magnet is detected and raw angle, communication and AGC are valid. Unexpected status warnings include the hexadecimal byte. Missing magnets, invalid angles, STATUS `0xFF`, read failures or **750 ms without advancing telemetry** release the affected input. A multiplexer or connection failure releases both inputs. Each channel re-arms only after fresh, advancing samples show **at most 5% travel for at least 200 ms**. Repeated copies of one packet cannot satisfy this release check. Losing the brake board never pauses the ride.
 
 The encoders measure **travel, not force**. A stronger spring or rubber stop changes finger feel without changing the measured quantity. Endpoint calibration maps the actual travel onto the game's 0–100% input.
 
-## Working today
+During a ride, the two levers independently slow the virtual front and rear wheels. Hard rear braking can skid; sustained excessive front braking at speed can cause a camera fall and a three-second recovery while the timers keep running. Braking changes virtual speed, without actuating a physical brake or adding KICKR load. [Braking and recovery rules](downhill.md#two-proportional-levers).
 
-- Hold **A** on the right Click 2 to brake; release it to coast. Keyboard **A / Space** and the on-screen brake are also supported.
-- **+** and **B** retain their MTB gear functions in this application. Left and right Clicks have independent connection slots; mouse clicks on the 3D trail provide backup shifting (left up, right down).
-- Braking changes virtual speed. It does not actuate the bicycle's physical brake or add braking load to the KICKR.
-- Corner warnings, grip loss and runout penalties make braking useful on descents. [Downhill guide](downhill.md).
-- Losing a Click releases its held brake input and starts reconnection without pausing the ride. Keyboard and on-screen braking remain available; the other Click keeps its own connection and input state.
-
-The recorded hardware check detected **six presses and six releases**, with no unintended shifts. This is evidence for the right Click 2 integration, not the custom lever. See the [19 November verification report](verification-downhill-2026-11-19.json).
-
-The independent two-Click connection and recovery changes from 28 November have software checks; a physical two-controller and reconnect test remains pending.
-
-The Click/keyboard/on-screen path remains a **pressed/released, balanced brake**. It coexists with the two proportional levers and does not trigger a front-lock fall by itself. Hard proportional braking can create a skid; excessive front braking at speed can tip the camera towards the ground and stop progress for a three-second recovery. See the [gameplay rules](downhill.md#two-proportional-levers).
-
-### Existing, tested input
-
-| Hardware | Role in this project | Links and status |
-| --- | --- | --- |
-| Zwift Click 2, right controller | Wireless A-button braking and MTB shifting | [Official installation guide](https://support.zwift.com/de/installing-your-zwift-click-H1pXM6Zp) · [Official controller guide](https://support.zwift.com/de/using-your-zwift-click-S1by2SXWp). Tested in this app. The manufacturer's pages describe Zwift's own button assignments; this app uses the mapping above. |
+**Backup controls:** hold the right Click **A** or keyboard **A / Space** for balanced braking; release to coast. This backup cannot cause a front-lock fall by itself. A disconnected Click releases its held input without pausing the ride. Click **+ / B**, keyboard and mouse shifting remain documented in [simulator controls](simulator.md#controls). The [19 November test](verification-downhill-2026-11-19.json) records the right Click check; a physical two-Click reconnect test remains pending.
 
 ## Hardware and manufacturer references
 
@@ -276,6 +262,7 @@ The Click/keyboard/on-screen path remains a **pressed/released, balanced brake**
 - [ams AS5600 datasheet](https://cdn-learn.adafruit.com/assets/assets/000/138/130/original/Magnetic_Rotary_Position_Sensor_AS5600_Datasheet.pdf), a manufacturer document hosted by Adafruit: magnet alignment, gap, pin roles and diagnostic registers.
 - [Texas Instruments TCA9548A datasheet](https://www.ti.com/lit/ds/symlink/tca9548a.pdf): address selection, reset, pull-ups and channel switching.
 - [Chrome Web Bluetooth documentation](https://developer.chrome.com/docs/capabilities/bluetooth): browser chooser, permissions and secure contexts.
+- [Zwift Click installation](https://support.zwift.com/de/installing-your-zwift-click-H1pXM6Zp) and [controller guide](https://support.zwift.com/de/using-your-zwift-click-S1by2SXWp), for the optional backup controller. This app's assignments are listed above; the manufacturer documents Zwift's assignments.
 
 ## What needs to be recorded next
 

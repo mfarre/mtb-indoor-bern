@@ -1,4 +1,4 @@
-import { SERVICE_UUID, TELEMETRY_UUID, PROTOCOL_VERSION, decodeFrame, channelState, buildCalibration, normalize, stableCapture, storageKey, parseCalibration, FrameClock } from './core.mjs?v=20261128-bench2';
+import { SERVICE_UUID, TELEMETRY_UUID, PROTOCOL_VERSION, decodeFrame, channelState, buildCalibration, normalize, stableCapture, storageKey, parseCalibration, FrameClock } from './core.mjs?v=20261128-status3';
 
 const $ = id => document.getElementById(id);
 const clock = new FrameClock();

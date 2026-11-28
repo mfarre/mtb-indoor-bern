@@ -33,12 +33,28 @@ internal static class BrakeProtocolTests
         var invalid = Frame(1, 50); invalid[0] = 2; Throws(() => BrakeProtocol.Decode(invalid), "unknown version rejected");
         invalid = Frame(1, 50); invalid[1] |= 8; Throws(() => BrakeProtocol.Decode(invalid), "unknown flags rejected");
         invalid = Frame(1, 50); invalid[19] = 1; Throws(() => BrakeProtocol.Decode(invalid), "reserved data rejected");
-        foreach (byte status in new byte[] { 0, 0x18, 0x38, 0xff, 0x21 })
+        foreach (byte status in new byte[] { 0, 0x18, 0xff, 0x81, 0xd8 })
             Check(!BrakeProtocol.ChannelState(BrakeProtocol.Decode(Frame(1, 50, leftStatus: status)), true).Usable, "missing magnet and invalid status are faults");
         foreach (byte status in new byte[] { 0x28, 0x30 })
         {
             var warning = BrakeProtocol.ChannelState(BrakeProtocol.Decode(Frame(1, 50, leftStatus: status, leftAgc: 128)), true);
             Check(warning.Usable && !warning.Healthy, "readable weak/strong field is explicitly provisional");
+        }
+        foreach (byte status in new byte[] { 0x21, 0xa0, 0x38, 0xb8, 0xfe })
+        {
+            var diagnostic = BrakeProtocol.ChannelState(BrakeProtocol.Decode(Frame(1, 50, leftStatus: status)), true);
+            Check(diagnostic.Usable && !diagnostic.Healthy && diagnostic.Status.Contains($"0x{status:X2}") && diagnostic.Status.Contains("provisional"),
+                "detected readable angle retains unexpected diagnostic byte as a provisional warning");
+            foreach (var invalidReading in new byte[][] {
+                Frame(1, 50, leftStatus: status, flags: 5), Frame(1, 50, leftStatus: status, flags: 6),
+                Frame(1, 50, leftStatus: status, left: 65535), Frame(1, 50, leftStatus: status, leftAgc: 129) })
+                Check(!BrakeProtocol.ChannelState(BrakeProtocol.Decode(invalidReading), true).Usable, "diagnostic permission must not bypass transport/raw/AGC faults");
+        }
+        for (int status = 0; status <= 255; status++)
+        {
+            var magnetic = BrakeProtocol.ChannelState(BrakeProtocol.Decode(Frame(1, 50, leftStatus: (byte)status)), true);
+            Check(magnetic.Usable == (status != 255 && (status & 0x20) != 0), "all status bytes preserve missing-magnet and read-sentinel protection");
+            Check(magnetic.Healthy == (status == 0x20), "only normal detected magnetic state is healthy");
         }
         Check(!BrakeProtocol.ChannelState(BrakeProtocol.Decode(Frame(1, 50, left: 65535)), true).Usable, "raw sentinel rejected");
         Check(!BrakeProtocol.ChannelState(BrakeProtocol.Decode(Frame(1, 50, leftAgc: 129)), true).Usable, "AGC outside 3.3V range rejected");
@@ -109,7 +125,16 @@ internal static class BrakeProtocolTests
         warningState.Accept(Frame(15, 750, 1300, 2000, leftStatus: 0x30, leftAgc: 128), 750);
         var warned = warningState.Snapshot(true, 111, "Synthetic board", provisional, 750);
         Check(warned.Front == 1 && warned.State == "warning" && !warned.Left.Healthy, "provisional input works with an explicit warning");
-        Throws(() => warningState.Capture(true, 750), "moving endpoint cannot be captured");
+        var currentCapture = warningState.Capture(true, 750);
+        Check(currentCapture.Raw == 1300 && currentCapture.Provisional, "native capture uses the current fresh position without a stability delay");
+        var instant = new BrakeInputState();
+        instant.Accept(Frame(1, 50, 1234, leftStatus: 0xa0), 50);
+        var firstCapture = instant.Capture(true, 50);
+        Check(firstCapture.Raw == 1234 && firstCapture.Provisional, "single readable diagnostic frame supports immediate provisional capture");
+        instant.Accept(Frame(1, 50, 1234, leftStatus: 0xa0), 790);
+        Throws(() => instant.Capture(true, 800), "duplicate diagnostic frames do not extend capture freshness");
+        instant.Accept(Frame(2, 100, 1235, leftStatus: 0x81), 850);
+        Throws(() => instant.Capture(true, 850), "unknown bits without MD cannot permit capture");
         invalid = Frame(16, 800); invalid[0] = 2; warningState.Accept(invalid, 800);
         var malformed = warningState.Snapshot(true, 111, "Synthetic board", provisional, 800);
         Check(malformed.Front == 0 && malformed.Rear == 0 && malformed.State == "fault", "invalid frame releases immediately");

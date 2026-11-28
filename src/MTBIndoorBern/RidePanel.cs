@@ -23,7 +23,7 @@ internal sealed partial class RidePanel : Panel
     private CourseInfo selectedCourse;
     private readonly CalibrationTrainerAdapter trainerAdapter;
     private readonly CalibrationSession calibration;
-    private bool profileOpen;
+    private bool profileOpen, brakeSetupOpen;
     private double lastProfilePost;
     public bool CalibrationActive => calibration.Active;
     public RideSession Ride { get; private set; }
@@ -108,7 +108,7 @@ internal sealed partial class RidePanel : Panel
             using var json = JsonDocument.Parse(e.WebMessageAsJson);
             var message = json.RootElement;
             var action = message.GetProperty("action").GetString();
-            if(calibration.Active && action is not ("heartbeat" or "stats" or "error" or "pause" or "stop" or "devices" or "profile-request" or "profile-close" or "calibration-cancel" or "profile-save" or "presentation-settings" or "activities-open" or "activities-list" or "activities-close")) {PostCalibration();return;}
+            if(calibration.Active && action is not ("heartbeat" or "stats" or "error" or "pause" or "stop" or "devices" or "brake-setup" or "profile-request" or "profile-close" or "calibration-cancel" or "profile-save" or "presentation-settings" or "activities-open" or "activities-list" or "activities-close")) {PostCalibration();return;}
             if((profileOpen || activitiesOpen) && action is ("start" or "demo" or "practice" or "resume" or "course" or "settings" or "preview" or "start-sector"))return;
             switch (action)
             {
@@ -163,6 +163,22 @@ internal sealed partial class RidePanel : Panel
                 case "seek": Ride.SeekDemo(message.GetProperty("distance").GetDouble()); break;
                 case "stop": await calibration.CancelAsync("Test stopped");await Ride.ResetAsync(); break;
                 case "devices": await PauseAllAsync("Ride paused to configure devices"); devices(); break;
+                case "brake-setup":
+                    if (brakeSetupOpen) break;
+                    brakeSetupOpen = true;
+                    // WebView2 must return from its message callback before a
+                    // native modal window starts another UI message loop.
+                    BeginInvoke(new Action(async () =>
+                    {
+                        try
+                        {
+                            await PauseAllAsync("Ride paused to configure brake levers");
+                            if (!IsDisposed) { using var setup = new BrakeSetupForm(equipment); setup.ShowDialog(FindForm()); }
+                        }
+                        catch (Exception ex) { log("Brake setup: " + ex.Message); }
+                        finally { brakeSetupOpen = false; }
+                    }));
+                    break;
                 case "gear": Ride.Shift(message.GetProperty("delta").GetInt32()); break;
                 case "settings": Ride.Configure(message.GetProperty("weight").GetDouble(), message.GetProperty("difficulty").GetDouble(),message.GetProperty("chainring").GetInt32()); break;
                 case "course":

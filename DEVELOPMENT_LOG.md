@@ -4,6 +4,28 @@
 
 This log records completed project milestones, their evidence and their limitations. It replaces the development history previously embedded in the README. Entries are newest first; interface screenshots have been refreshed on 22 November 2026 to show the English application. Dated verification reports remain unchanged. Planning work is identified explicitly when it has not been implemented or tested.
 
+## 28 November 2026 · Immediate brake capture and a compact ride screen
+
+**Native Brake setup captures the latest fresh, usable encoder value when clicked.** Released/full-pull capture no longer waits for a half-second stability window or averages earlier samples. The browser bench keeps its stable-capture requirement; browser and native calibration remain separate.
+
+![Immediate native brake capture demonstrated with synthetic offline QA readings](docs/images/brake-capture-native-2026-11-28.jpg)
+
+*Synthetic offline QA, without a Bluetooth connection. The displayed endpoints are test data, not recommended calibration values.*
+
+**Unexpected magnetic diagnostics stay visible without discarding a usable angle.** A detected magnet with valid read, raw-angle and AGC data can supply provisional travel even when AS5600 STATUS contains unexpected bits or simultaneous ML/MH. The warning includes the hexadecimal status and never claims healthy magnetic conditions. Missing magnet detection, STATUS `0xFF`, invalid values, failed reads, mux faults and stale telemetry remain unavailable. Protocol frame validation and the fresh-release re-arm gate are unchanged; no firmware reflash is needed.
+
+**The ride screen gives more room to the trail.** Five compact device icons replace the status strips, searching/connecting indicators pulse gently and detailed status remains available on hover or keyboard focus. A settings cog groups devices, bike calibration, brake setup, view/sound and activities; an adjacent speaker icon controls sound. Aerial and focus views move into **View & sound**. The separate native navigation bar and visible A/Space brake badge are removed, while keyboard/Click backup braking and relevant front/rear lever meters remain.
+
+| Compact ride HUD | Settings menu |
+| --- | --- |
+| [![Compact ride HUD in an offline demo without Bluetooth devices](docs/images/ride-hud-compact-2026-11-28.jpg)](docs/images/ride-hud-compact-2026-11-28.jpg) | [![Settings menu in an offline demo without Bluetooth devices](docs/images/ride-settings-menu-2026-11-28.jpg)](docs/images/ride-settings-menu-2026-11-28.jpg) |
+
+*Demo screenshots without Bluetooth devices, not evidence of a physical training session.*
+
+The brake guide now leads with the actual proportional levers and native setup. The old “Working today” section and prominent Click-only table have been replaced by a compact backup-controls reference.
+
+**Verification:** public and personal Windows builds and full self-tests passed, along with 27 browser-bench tests and the toolbar, presentation, activity, audio and input checks. An isolated native UI test captured and automatically saved both lever endpoint pairs without typing, while STATUS `0x37` remained a usable diagnostic warning. Settings → Brake setup, Devices → Back to ride, demo seeking, resume and pause were checked. The local installation was updated with all 15 protected settings, records and private-course files unchanged; activities were preserved. These software and synthetic-data checks do not establish physical magnetic quality or a new on-bike result. [Verification record](docs/verification-brake-capture-ui-2026-11-28.json) · [Native setup](docs/bluetooth-brakes.md#simulator-setup) · [Client status policy](docs/brake-protocol.md#validity-and-client-behavior).
+
 ## 28 November 2026 · Proportional front and rear brakes in the simulator
 
 **The Windows simulator now reads both Maneta v01 lever channels directly over Bluetooth.** **Brake setup** pairs the board, captures or accepts released/full-pull endpoints and saves calibration for that board and protocol. Left controls the front brake and right the rear by default; the mapping can be swapped. Browser bench calibration remains separate, and the browser must disconnect before the simulator connects. No firmware reflash is needed. The AS5600 measures lever travel, not finger force.

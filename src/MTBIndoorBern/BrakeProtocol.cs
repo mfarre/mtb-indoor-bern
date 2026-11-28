@@ -31,9 +31,14 @@ internal static class BrakeProtocol
         if ((frame.Flags & 1) == 0) return new(false, false, "Multiplexer not responding");
         if ((frame.Flags & (left ? 2 : 4)) == 0 || !BrakeEndpoints.ValidRaw(value.Raw) || value.Status == 255 || value.Agc is < 0 or > 128)
             return new(false, false, "Encoder read failed");
-        if ((value.Status & ~0x38) != 0 || (value.Status & 0x18) == 0x18)
+        if (value.Status is < 0 or > 255)
             return new(false, false, "Invalid magnetic status");
         if ((value.Status & 0x20) == 0) return new(false, false, "Magnet not detected");
+        // STATUS only defines MD/ML/MH. Extra bits and conflicting field flags
+        // are diagnostics, not read failures, when an actual magnet is detected.
+        // Retain the original byte and an explicit warning; never call it healthy.
+        if ((value.Status & ~0x38) != 0 || (value.Status & 0x18) == 0x18)
+            return new(false, true, $"Magnetic diagnostics 0x{value.Status:X2} · provisional");
         if ((value.Status & 0x10) != 0) return new(false, true, "Magnetic field too weak · provisional");
         if ((value.Status & 0x08) != 0) return new(false, true, "Magnetic field too strong · provisional");
         return new(true, true, "Magnetic field healthy");

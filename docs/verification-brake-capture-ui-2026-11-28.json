@@ -1,0 +1,36 @@
+{
+  "date": "2026-11-28",
+  "scope": "Immediate native brake capture, provisional magnetic diagnostics and compact ride controls",
+  "baseline_commit": "bc3ae41ce14927a00e7caa32a69ecbdc744d5990",
+  "builds": {
+    "public_windows_x64": "PASS",
+    "personal_windows_x64": "PASS",
+    "public_self_tests": "PASS: Uetliberg, Gurten, Eiger Bike Challenge 20 km",
+    "personal_self_tests": "PASS: Dentenberg, Uetliberg, Gurten, Eiger Bike Challenge 20 km"
+  },
+  "automated_checks": {
+    "native_capture": "PASS: first sample, latest moving angle, independent channels, 750 ms freshness, read/mux/missing-magnet/malformed-frame rejection",
+    "magnetic_policy": "PASS: exhaustive 256-byte STATUS coverage in native and browser clients; detected readable diagnostic flags remain provisional",
+    "browser_bench": "27 tests PASS; stable browser capture remains unchanged",
+    "toolbar": "PASS: accessible device states, routing, menu keyboard navigation, outside dismissal, focus restoration and stable icon nodes",
+    "existing_ui_checks": "PASS: activities, presentation controls and interpolation, brake presentation, audio and mouse/keyboard input",
+    "independent_review": "PASS after deferring the native modal outside WebView2 WebMessageReceived"
+  },
+  "observed_native_ui": {
+    "fixture": "Isolated offline Windows build with Bluetooth discovery disabled; invented board and advancing 20 Hz telemetry with STATUS 0x37",
+    "capture": "Both released/full-pull button pairs captured and autosaved without typing; left 1000 to 1300, right 2000 to 1700",
+    "provisional_signal": "Both channels showed readable travel with Magnetic diagnostics 0x37; no invalid-status block",
+    "navigation": "Settings menu opened native Brake setup and returned to the ride; KICKR icon opened Devices and Back to ride returned to paused demo",
+    "ride": "Gurten demo, seeking, resume and pause worked with the compact toolbar and hidden keyboard-brake button",
+    "screenshots": ["images/ride-hud-compact-2026-11-28.jpg", "images/ride-settings-menu-2026-11-28.jpg", "images/brake-capture-native-2026-11-28.jpg"],
+    "physical_brake_test": false,
+    "minimum_window_size_visually_verified": false
+  },
+  "installation": {
+    "app_files_updated": 9,
+    "source_files_updated": 15,
+    "protected_files_unchanged": 15,
+    "settings_records_activities_private_course_preserved": true
+  },
+  "limits": "Software checks and synthetic UI readings do not validate physical magnetic quality or repeatability. No firmware reflash or new trainer-control command is required."
+}

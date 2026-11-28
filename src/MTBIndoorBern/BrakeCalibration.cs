@@ -155,16 +155,13 @@ internal sealed class BrakeInputState
 
     public BrakeEndpointCapture Capture(bool left, long nowMilliseconds)
     {
-        if (!clock.Fresh(nowMilliseconds)) throw new InvalidOperationException("Fresh brake telemetry is required before capturing an endpoint.");
-        var recent = history.Where(s => nowMilliseconds - s.Time is >= 0 and <= 650).ToArray();
-        if (recent.Length < 10 || nowMilliseconds - recent[^1].Time > 150 || recent[^1].Time - recent[0].Time < 450)
-            throw new InvalidOperationException("Hold this lever still with usable readings for at least half a second.");
-        if (recent.Any(s => !BrakeProtocol.ChannelState(s.Frame, left).Usable))
-            throw new InvalidOperationException("A detected magnet and valid encoder readings are required before capture.");
-        int origin = left ? recent[0].Frame.Left.Raw : recent[0].Frame.Right.Raw;
-        var deltas = recent.Select(s => BrakeEndpoints.WrapDelta(left ? s.Frame.Left.Raw : s.Frame.Right.Raw, origin)).ToArray();
-        if (deltas.Max() - deltas.Min() > 12) throw new InvalidOperationException("The lever is still moving. Hold it steady and try again.");
-        int raw = ((int)Math.Round(origin + deltas.Average(), MidpointRounding.AwayFromZero) % 4096 + 4096) % 4096;
-        return new(raw, recent.Any(s => !BrakeProtocol.ChannelState(s.Frame, left).Healthy));
+        if (frame is null || !clock.Fresh(nowMilliseconds))
+            throw new InvalidOperationException("No fresh brake reading. Connect the board and try again.");
+        var magnetic = BrakeProtocol.ChannelState(frame, left);
+        if (!magnetic.Usable) throw new InvalidOperationException("Cannot capture: " + magnetic.Status + ".");
+        // Capture the latest accepted reading at the click, not a historical
+        // stability window. Input-lock serialization keeps value/status atomic.
+        // Gameplay's 200 ms release gate remains independent of calibration.
+        return new(left ? frame.Left.Raw : frame.Right.Raw, !magnetic.Healthy);
     }
 }

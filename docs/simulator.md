@@ -4,7 +4,11 @@
 
 **MTB Indoor - Bern** is a Windows simulator with Swiss 3D courses, Bluetooth connectivity to a Wahoo KICKR, virtual MTB gearing and heart-rate data. It has been tested with a **KICKR CORE, right Zwift Click 2 and Garmin HRM-Dual**. Uetliberg, Gurten and Eiger Bike Challenge 20 km are included in the public repository; the local installation also has Dentenberg (Al Dente).
 
-![El Tony jump scenery on the Gurten course](images/gurten-el-tony.png)
+| Compact ride display | Settings menu |
+| --- | --- |
+| [![Compact ride HUD in an offline demo without Bluetooth devices](images/ride-hud-compact-2026-11-28.jpg)](images/ride-hud-compact-2026-11-28.jpg) | [![Ride settings menu in an offline demo without Bluetooth devices](images/ride-settings-menu-2026-11-28.jpg)](images/ride-settings-menu-2026-11-28.jpg) |
+
+*Demo captures without Bluetooth devices; they show the interface, not a live training session.*
 
 The simulator interface and documentation are in English. Screenshots illustrate the English interface; dated captures may predate newer controls.
 
@@ -17,7 +21,7 @@ The simulator interface and documentation are in English. Screenshots illustrate
 - Saved volume/mute controls, seven continuous rolling/wind/braking sound layers and a brief click for a host-confirmed successful gear change. Chain/freehub buzz remains removed.
 - Configurable MTB gearing: **10–51, 10–52 and 11–46** presets, a custom cassette, and 20–60-tooth chainrings.
 - Independent left and right Click connections, without BikeControl, plus mouse and keyboard gear controls.
-- Virtual braking with A / Space, corner warnings, grip and runout penalties; downhill practice, timing and persistent personal records.
+- Independent proportional Bluetooth braking, with A / Space as a balanced backup; corner warnings, grip and runout penalties, downhill practice, timing and persistent personal records.
 - Remembered devices, separate connection indicators on the main screen and automatic searches every five seconds. Optional Click and heart-rate failures do not pause a ride.
 - A saved bike profile and optional guided KICKR response test. Rider/bike weights, wheel, drivetrain, assistance, gradient scaling, course and calibration result are remembered.
 - First-person and aerial views; demo speeds of ×1, ×2, ×4 and ×8 without controlling the trainer.
@@ -75,23 +79,25 @@ Keep the `Scene` folder beside the executable. Imagery, terrain and Three.js are
 ## First connection
 
 1. Power on the KICKR, put on the heart-rate strap and press a button on each Click to wake it.
-2. Open **Devices**, select each sensor and press **Connect**. **Right Click** and **Left Click** are separate slots; a previously saved right Click remains in the right slot.
-3. Open **Bike and calibration**, set the weights, wheel and drivetrain, then press **Save profile**. The guided response test is optional.
+2. Open the settings cog and choose **Devices**, select each sensor and press **Connect**. **Right Click** and **Left Click** are separate slots; a previously saved right Click remains in the right slot.
+3. Choose **Bike & calibration** from that menu, set the weights, wheel and drivetrain, then press **Save profile**. The guided response test is optional.
 4. Pedal for a few seconds until power and cadence arrive, then press **Start ride**.
 
 The public repository starts with no paired sensors. Once connected, devices are remembered in `settings.json` beside the executable; this file is excluded from Git. **Disconnect** pauses reconnection until **Connect** is pressed or the app is reopened. **Forget this device** removes the saved pairing.
 
-The main screen shows the KICKR, both Clicks, heart rate and optional Bluetooth brakes. **Waiting for data** means Bluetooth is connected but no usable button or pulse reading has arrived yet; press a Click button to confirm input. **No recent data** on the heart-rate sensor means its last pulse sample is stale. A battery or connection update alone does not count as a pulse reading. Missing or stale heart rate is shown as a dash with a waiting/no-recent-pulse label instead of retaining an old number.
+The main screen shows compact icons for the KICKR, both Clicks, heart rate and optional Bluetooth brakes. Searching/connecting icons pulse gently; paused, unpaired and fault states stay static. Hover or focus an icon for its detailed status. **Waiting for data** means Bluetooth is connected but no usable button or pulse reading has arrived yet; press a Click button to confirm input. **No recent data** on the heart-rate sensor means its last pulse sample is stale. A battery or connection update alone does not count as a pulse reading. Missing or stale heart rate is shown as a dash with a waiting/no-recent-pulse label instead of retaining an old number.
 
 Heart-rate readings become stale after eight seconds; a connection without fresh pulse data is retried after 20 seconds through the normal search loop. A Click stays confirmed during ordinary idle periods. If a Click reports **Zwift activation requested**, it has not yet confirmed usable input: activation through Zwift is not implemented by this app. Use the backup controls until it is activated and sending button events.
 
-The Clicks, heart-rate strap and proportional brake board are optional for riding. Open **Brake setup** to pair the board, calibrate both levers and choose their front/rear mapping. See the [lever setup guide](bluetooth-brakes.md#simulator-setup). A Click disconnect releases that controller's held brake input and starts reconnection without pausing the route or changing the gear. The other controller, mouse, keyboard and on-screen controls remain usable. Loss of fresh trainer telemetry or an interrupted 3D view still pauses the ride and releases trainer load.
+The Clicks, heart-rate strap and proportional brake board are optional for riding. Choose **Brake setup** from the settings menu to pair the board, calibrate both levers and choose their front/rear mapping. See the [lever setup guide](bluetooth-brakes.md#simulator-setup). A Click disconnect releases that controller's held brake input and starts reconnection without pausing the route or changing the gear. The other controller, mouse and keyboard controls remain usable. Loss of fresh trainer telemetry or an interrupted 3D view still pauses the ride and releases trainer load.
 
 ![Separate KICKR, right Click, left Click and heart-rate configuration cards](images/devices-four-slots-2026-11-28.png)
 
 *Native offline verification capture. Both Click slots are visible; no hardware connection is claimed by this screenshot.*
 
 ## Controls
+
+The settings cog opens **Devices**, **Bike & calibration**, **Brake setup**, **View & sound** and **Activities**. The adjacent speaker icon enables or mutes sound. **Aerial view** and **Focus view** are inside **View & sound**, alongside volume, stable-camera and frame-rate preferences. The separate native navigation bar and visible A/Space brake badge have been removed; keyboard/Click backup braking remains available, and the front/rear lever meters appear when relevant.
 
 | Control or on-screen label | Action |
 | --- | --- |
@@ -100,9 +106,9 @@ The Clicks, heart-rate strap and proportional brake board are optional for ridin
 | Left Click `−` | Shift down |
 | Left mouse click on the 3D trail | Shift up during a ride or moving demo |
 | Right mouse click on the 3D trail | Shift down during a ride or moving demo |
-| Right Click `A` / keyboard `A` or Space / brake button | Hold the balanced backup brake; release to coast |
+| Right Click `A` / keyboard `A` or Space | Hold the balanced backup brake; release to coast |
 | Calibrated Bluetooth levers | Independent proportional front/rear braking; strong pulls can skid, and sustained excessive front braking at speed can cause a fall |
-| Brake setup | Pair the board, save endpoint calibration and choose left/right mapping |
+| Settings → Brake setup | Pair the board, save endpoint calibration and choose left/right mapping |
 | Practise the descent · … | Start before the selected course's downhill section, without trainer control or a record |
 | Escape / Pause | Pause and release trainer control |
 | Resume demo | Continue a paused demo from the same position |
@@ -110,8 +116,9 @@ The Clicks, heart-rate strap and proportional brake board are optional for ridin
 | Stop / restart | Return to the selected starting point |
 | Start from, on Eiger | Choose the whole route or one of three sectors before riding/demo |
 | F11 | Toggle the maximized window |
-| Aerial view | Change camera |
-| Activities | Pause and review saved real rides |
+| Settings → View & sound → Aerial view | Change camera |
+| Speaker icon | Enable or mute ride sound |
+| Settings → Activities | Pause and review saved real rides |
 | 1 · Save TCX, in Activities | Save the selected workout to a local file |
 | 2 · Open Strava ↗, after export | Open Strava’s uploader; select the file and review it there |
 | Explore in demo | Travel through the course without controlling the trainer |

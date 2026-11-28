@@ -108,30 +108,18 @@ internal sealed class MainForm : Form
         var root=new TableLayoutPanel{Dock=DockStyle.Fill,Padding=new Padding(28,18,28,18),ColumnCount=1,RowCount=6};
         foreach(int h in new[]{32,68,42})root.RowStyles.Add(new RowStyle(SizeType.Absolute,h));root.RowStyles.Add(new RowStyle(SizeType.Percent,100));root.RowStyles.Add(new RowStyle(SizeType.Absolute,35));root.RowStyles.Add(new RowStyle(SizeType.Absolute,75));
         root.Controls.Add(Theme.Label("MTB INDOOR - BERN   /   YOUR DEVICES",11,Theme.Accent,FontStyle.Bold),0,0);
-        var heading=new TableLayoutPanel{Dock=DockStyle.Fill,ColumnCount=2};heading.ColumnStyles.Add(new ColumnStyle(SizeType.Percent,100));heading.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute,220));
-        heading.Controls.Add(Theme.Label("Saved devices",30,style:FontStyle.Bold));scan=Theme.Button("Search now",true);scan.Margin=new Padding(0,12,14,12);heading.Controls.Add(scan);root.Controls.Add(heading,0,1);
+        var heading=new TableLayoutPanel{Dock=DockStyle.Fill,ColumnCount=3};heading.ColumnStyles.Add(new ColumnStyle(SizeType.Percent,100));heading.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute,180));heading.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute,180));
+        heading.Controls.Add(Theme.Label("Saved devices",30,style:FontStyle.Bold));scan=Theme.Button("Search now",true);scan.Margin=new Padding(0,12,14,12);heading.Controls.Add(scan);
+        var back=Theme.Button("Back to ride");back.Margin=new Padding(0,12,14,12);heading.Controls.Add(back);root.Controls.Add(heading,0,1);
         var statusRow=new TableLayoutPanel{Dock=DockStyle.Fill,ColumnCount=2};statusRow.ColumnStyles.Add(new ColumnStyle(SizeType.Percent,100));statusRow.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute,240));
         scanStatus=Theme.Label("Automatic search every 5 seconds",10,Theme.Muted);showAll=new CheckBox{Text="Show all sensors",Dock=DockStyle.Fill,ForeColor=Theme.Muted,Font=Theme.Font(10)};statusRow.Controls.Add(scanStatus);statusRow.Controls.Add(showAll);root.Controls.Add(statusRow,0,2);
         cards=[new(equipment,SensorRole.Trainer,"KICKR","Power · cadence · MTB load"),new(equipment,SensorRole.Controller,"Right Click","Zwift Click 2 · + / B / A"),new(equipment,SensorRole.LeftController,"Left Click","Zwift Click 2 · −"),new(equipment,SensorRole.HeartRate,"Heart rate","Garmin HRM-Dual")];
         var grid=new TableLayoutPanel{Dock=DockStyle.Fill,ColumnCount=cards.Length};for(int i=0;i<cards.Length;i++){grid.ColumnStyles.Add(new ColumnStyle(SizeType.Percent,100f/cards.Length));grid.Controls.Add(cards[i],i,0);}root.Controls.Add(grid,0,3);
         root.Controls.Add(Theme.Label("Devices and settings are saved automatically. Disconnect pauses reconnection until you select Connect or reopen the app.",10,Theme.Muted),0,4);root.Controls.Add(log,0,5);
-        var shell=new TableLayoutPanel{Dock=DockStyle.Fill,RowCount=2,ColumnCount=1,Margin=Padding.Empty};shell.RowStyles.Add(new RowStyle(SizeType.Absolute,48));shell.RowStyles.Add(new RowStyle(SizeType.Percent,100));
-        var nav=new FlowLayoutPanel{Dock=DockStyle.Fill,Padding=new Padding(20,4,0,4)};
-        var rideButton=Theme.Button("Ride",true);rideButton.Dock=DockStyle.None;rideButton.Size=new Size(150,38);
-        var devicesButton=Theme.Button("Devices");devicesButton.Dock=DockStyle.None;devicesButton.Size=new Size(150,38);devicesButton.Margin=new Padding(10,0,0,0);nav.Controls.Add(rideButton);nav.Controls.Add(devicesButton);shell.Controls.Add(nav,0,0);
-        var bikeButton=Theme.Button("Bike and calibration");bikeButton.Dock=DockStyle.None;bikeButton.Size=new Size(230,38);bikeButton.Margin=new Padding(10,0,0,0);nav.Controls.Add(bikeButton);
-        var brakeButton=Theme.Button("Brake setup");brakeButton.Dock=DockStyle.None;brakeButton.Size=new Size(160,38);brakeButton.Margin=new Padding(10,0,0,0);nav.Controls.Add(brakeButton);
         var content=new Panel{Dock=DockStyle.Fill,Margin=Padding.Empty};content.Controls.Add(root);
         circuit=new RidePanel(equipment,preferences,()=>{circuit!.Visible=false;root.Visible=true;root.BringToFront();},AddLog,smokeFile,smokeDemo);
-        content.Controls.Add(circuit);circuit.BringToFront();root.Visible=false;shell.Controls.Add(content,0,1);Controls.Add(shell);
-        rideButton.Click+=(_,_)=>{root.Visible=false;circuit.Visible=true;circuit.BringToFront();};
-        devicesButton.Click+=async(_,_)=>{await circuit.PauseAllAsync("Ride paused to configure devices");circuit.Visible=false;root.Visible=true;root.BringToFront();};
-        bikeButton.Click+=(_,_)=>{root.Visible=false;circuit.Visible=true;circuit.BringToFront();circuit.OpenProfile();};
-        brakeButton.Click+=async(_,_)=>
-        {
-            await circuit.PauseAllAsync("Ride paused to configure brake levers");
-            using var setup=new BrakeSetupForm(equipment);setup.ShowDialog(this);
-        };
+        content.Controls.Add(circuit);circuit.BringToFront();root.Visible=false;Controls.Add(content);
+        back.Click+=(_,_)=>{root.Visible=false;circuit.Visible=true;circuit.BringToFront();};
         equipment.BeforeTrainerChange=async()=>{await circuit.PauseAllAsync("Ride paused to reconnect the KICKR");};
         equipment.Shift+=d=>Ui(()=>{if(!circuit.CalibrationActive)circuit.Ride.Shift(d);});
         equipment.Changed+=()=>Ui(RefreshEquipment);
