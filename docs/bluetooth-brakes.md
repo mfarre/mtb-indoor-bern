@@ -2,9 +2,9 @@
 
 [Project overview](../README.md) · [Simulator](simulator.md) · [Data acquisition](data-acquisition.md) · [Development log](../DEVELOPMENT_LOG.md)
 
-Build and use the **Maneta v02 proportional Bluetooth brake levers** with MTB Indoor - Bern. This is the cable-tie design printed by the project owner. This guide covers assembly, electronics, the diagnostic bench and [pairing and calibration in the simulator](#simulator-setup).
+**Maneta v02 is a working prototype of two 3D-printed Bluetooth brake levers** for MTB Indoor - Bern. The levers send their measured travel to the Windows simulator for independent front and rear braking. This guide covers assembly, wiring, the browser diagnostic tester and [simulator pairing and calibration](#simulator-setup).
 
-**Status:** the v02 print files, T-Beam Supreme firmware and browser tester are available. An [earlier bench test](#bench-acceptance) confirmed live BLE readings on both channels with weak magnetic fields. The simulator accepts both proportional lever channels and supports per-board calibration, independent front/rear braking, skid sound and a front-lock camera fall. The v02 mounting fit and full-stroke magnetic checks, and the native integration's final hardware test, are still pending.
+The printed levers have sent live BLE readings on both channels. The simulator integration has passed software checks; final on-bike validation and full-stroke magnetic checks remain pending. Both channels reported weak fields in the recorded bench test. See [validation and remaining checks](#bench-acceptance).
 
 - [Parts and tools](#parts-and-tools)
 - [Mechanical assembly](#mechanical-assembly), [handlebar mount](#handlebar-mount) and [sensor mounting](#sensor-mounting)
@@ -213,7 +213,7 @@ Keep USB power connected for the Bluetooth bench test. The board resumes adverti
 4. **Capture release.** Release one lever, hold it still for at least **0.5 seconds**, then press **Set released** for that channel.
 5. **Capture full pull.** Hold a comfortable full pull steadily for at least 0.5 seconds and press **Set full pull**. Repeat both captures for the second lever. The percentage means calibrated lever travel, not force or hydraulic pressure.
 6. **Keep the endpoints.** Each completed pair is saved automatically for this selected Bluetooth device and protocol in the browser; check the save message on its card. Alternatively, enter already measured released/full-pull raw counts and choose **Save endpoints**. **Clear** removes that lever's saved calibration. This does not write settings into the controller, and a saved mapping does not fix a weak field.
-7. **Repeat and inspect.** Pull and release each lever ten times. Watch its percentage and raw angle for smooth movement, repeatable release and independent channels. The tester now uses just the two lever cards: the shared history plot and CSV session recorder have been removed. Record your hardware revision, endpoints and observations in a bench note or screenshot.
+7. **Repeat and inspect.** Pull and release each lever ten times. Watch its percentage and raw angle for smooth movement, repeatable release and independent channels. Record your hardware revision, endpoints and observations in a bench note or screenshot.
 8. **Repeat after final assembly.** Cure the magnet adhesive, secure the PCB, tighten the cover and check again. Test disconnection and reconnection: invalid or stale readings must not look like a live lever position.
 
 [Try the tester in demo mode](https://mfarre.github.io/mtb-indoor-bern/workshop/tester/?demo=1) to explore the interface without hardware. Demo signals do not validate sensors, wiring or Bluetooth. Demo calibration stays in memory and never loads or overwrites a physical device's saved endpoints.
@@ -247,9 +247,11 @@ Use this checklist for the completed assembly and record the results with the ac
 - [ ] Ten pulls and releases show stable return and independent channels.
 - [ ] Final assembly, disconnect/reconnect and saved endpoint restoration are checked.
 
-**First live bench observation, 28 November 2026:** the hosted Chrome tester received both channels with **MD=1, ML=1, MH=0 and AGC=128**. The builder reported that pulling the levers changed their raw angles in opposite directions. Endpoint mapping supports either direction. Measure each assembly's own endpoints and check the installed v02 levers through their full stroke.
+**Recorded hardware test, 28 November 2026:** the hosted Chrome tester received both channels with **MD=1, ML=1, MH=0 and AGC=128**. The builder reported that pulling the levers changed their raw angles in opposite directions. This confirms live acquisition and BLE transport, with weak magnetic fields still to resolve. [Bench record](verification-brake-bench-2026-11-28.json).
 
-The firmware build and automated software tests do not validate physical fit or the magnetic gap. Complete and record the remaining bench checks before marking the assembly as verified. This accessory is an **indoor simulator input**; it does not modify the bicycle's real braking system.
+**Simulator checks:** native pairing, per-board calibration and independent front/rear braking are implemented. Software tests cover input handling, saved endpoints, disconnect behavior and the skid/fall effects; UI checks used synthetic readings. Physical pairing and reconnect, saved endpoints on the mounted levers, magnetic quality and repeatability, and on-bike feel still need a recorded test. [Integration record](verification-brakes-simulator-2026-11-28.json) · [Native capture checks](verification-brake-capture-ui-2026-11-28.json).
+
+Complete the checklist on each assembly before marking it as verified. This accessory is an **indoor simulator input**; it does not modify the bicycle's real braking system.
 
 ## Simulator setup
 
@@ -267,7 +269,7 @@ Native calibration belongs to the selected board and protocol version and is sto
 
 The encoders measure **travel, not force**. A stronger spring or rubber stop changes finger feel without changing the measured quantity. Endpoint calibration maps the actual travel onto the game's 0–100% input.
 
-During a ride, the two levers independently slow the virtual front and rear wheels. Hard rear braking can skid; sustained excessive front braking at speed can cause a camera fall and a three-second recovery while the timers keep running. Braking changes virtual speed, without actuating a physical brake or adding KICKR load. [Braking and recovery rules](downhill.md#two-proportional-levers).
+During a ride, the two levers apply independent front and rear braking to the virtual bike. Hard rear braking can skid; grabbing the front brake or holding excessive front braking at speed can cause a camera fall and a three-second recovery while the timers keep running. Braking changes virtual speed, without actuating a physical brake or adding KICKR load. [Braking and recovery rules](downhill.md#two-proportional-levers).
 
 **Backup controls:** hold the right Click **A** or keyboard **A / Space** for balanced braking; release to coast. This backup cannot cause a front-lock fall by itself. A disconnected Click releases its held input without pausing the ride. Click **+ / B**, keyboard and mouse shifting remain documented in [simulator controls](simulator.md#controls). The [19 November test](verification-downhill-2026-11-19.json) records the right Click check; a physical two-Click reconnect test remains pending.
 
@@ -297,7 +299,7 @@ The earlier bolt-on design uses six printed parts per hand, including two matchi
 1. Physical fit, return behavior and exact spring, rubber, magnet, board and sensor-module revisions.
 2. Actual wiring and firmware revision, released/full-travel endpoints, repeatability, latency and disconnect behavior.
 3. Battery operation and power behavior, if the USB bench setup is extended to battery use.
-4. A dated on-bike report for native pairing, endpoint restoration, independent braking, disconnect recovery and the new skid/fall effects.
+4. A dated on-bike report for native pairing, endpoint restoration, independent braking, disconnect recovery and skid/fall effects.
 
 ## Source code for the integration
 

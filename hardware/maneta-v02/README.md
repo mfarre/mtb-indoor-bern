@@ -2,7 +2,9 @@
 
 [Assembly, wiring and simulator setup](../../docs/bluetooth-brakes.md#maneta-v02) · [Print package](../../docs/workshop/downloads/maneta-v02-print-files.zip) · [Maneta v01 archive](../maneta-v01/README.md)
 
-Maneta v02 is the printed indoor brake lever with a slotted base, a common V-saddle and two cable ties per side. The v01 levers, upper guides and sensor covers are identical to the corresponding v02 meshes. To convert a v01 pair, print the two v02 bases and two copies of the saddle.
+Maneta v02 is the current printed Bluetooth brake prototype for the indoor simulator. It uses a slotted base, a common V-saddle and two cable ties per side. The assembled levers have sent live BLE readings from both sensors; [full-stroke magnetic and on-bike checks remain pending](../../docs/bluetooth-brakes.md#bench-acceptance).
+
+The v01 levers, upper guides and sensor covers are identical to the corresponding v02 meshes. To convert a v01 pair, print the two v02 bases and two copies of the saddle.
 
 ## Check reach before printing
 

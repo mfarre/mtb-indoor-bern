@@ -2,6 +2,8 @@
 
 [Bluetooth brakes](../../docs/bluetooth-brakes.md) · [Render provenance](../../docs/brake-v01-render.md)
 
+This tool reproduces the archived **Maneta v01** renders. For the current printed revision, use the [Maneta v02 files](../../hardware/maneta-v02/README.md) and [build guide](../../docs/bluetooth-brakes.md).
+
 Build the right-hand Maneta v01 assembly directly from its five STL files. The clamp mesh is used twice. The script reverses the cover and clamp print orientations using the transforms in the supplied OpenSCAD source, then renders the assembled device and a view with the sensor cover removed.
 
 ## Inputs and running

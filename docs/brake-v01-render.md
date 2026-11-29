@@ -1,8 +1,10 @@
-# Maneta v01 render provenance
+# Maneta v01 render archive
 
 [Bluetooth brakes](bluetooth-brakes.md) · [Development log](../DEVELOPMENT_LOG.md) · [Documentation index](README.md)
 
-The Maneta v01 views are based on the owner's **Maneta-MTB-v01.zip** design package, supplied on 22 November 2026. Both pages of `planol.pdf`, `MUNTATGE.md`, the OpenSCAD assembly and the STL meshes were inspected before rendering.
+These images document the earlier Maneta v01 design. The current printed prototype, firmware and simulator connection are covered in the [Maneta v02 guide](bluetooth-brakes.md#maneta-v02).
+
+The v01 views are based on the owner's **Maneta-MTB-v01.zip** design package, supplied on 22 November 2026. Both pages of `planol.pdf`, `MUNTATGE.md`, the OpenSCAD assembly and the STL meshes were inspected before rendering.
 
 ## Published images
 
@@ -12,7 +14,7 @@ The Maneta v01 views are based on the owner's **Maneta-MTB-v01.zip** design pack
 
 ![Direct rendering of the supplied right-hand STL assembly](images/bluetooth-brake-v01-cad.png)
 
-The original conceptual illustration remains above the animated assembly in the brake guide and on the repository landing page. It records the earlier design exploration; it is not the geometry reference for this rendering. The realistic still remains available above.
+The [original concept illustration](brake-concept-render.md), realistic still and animation are retained as design history. The current overview shows the actual v02 prototype.
 
 ## Pull-and-release animation
 
@@ -24,7 +26,7 @@ The loop illustrates the design's nominal travel; it does not model measured for
 
 ## Source and assembly
 
-The package contains the five printable shapes for each hand, `maneta.scad`, `planol.pdf` and `MUNTATGE.md`. Each assembled lever uses six printed PETG pieces because the clamp half is printed twice. The [printable meshes and editable CAD](../hardware/maneta-v01/README.md) are now included in the repository. The original archive and historical assembly documents remain local; the [Maneta v01 section](bluetooth-brakes.md#maneta-v01) contains the current English assembly and bench-test instructions directly in Markdown.
+The package contains the five printable shapes for each hand, `maneta.scad`, `planol.pdf` and `MUNTATGE.md`. Each assembled lever uses six printed PETG pieces because the clamp half is printed twice. The [printable meshes and editable CAD](../hardware/maneta-v01/README.md) are included in the repository. The original archive and historical assembly documents remain local; the [Maneta v01 archive](bluetooth-brakes.md#maneta-v01) explains the older mount and links to the shared electronics guide.
 
 [Design-attachment conversation](https://chatgpt.com/s/t_6b02aac7f4a8819189ca3bd0214c126f) · [Initial planning discussion](https://chatgpt.com/share/6b02a20d-5db8-83eb-93a7-cbb479549aaa)
 
@@ -49,7 +51,7 @@ The reference fixes the six printed parts, their proportions and their assembled
 
 PETG colours and surface finish, the detailed spring coils, fastener recesses, sensor-board details, wire routing and the handlebar/grip/stem appearance are visualization choices. ImageGen can interpret small details; use the original CAD and PDF for dimensions. The AS5600 PCB is under the cover. The four-wire lead goes to an external controller: the design does not specify a local Bluetooth pod or LED on the lever.
 
-This is a rendering of a proposed mechanical prototype, not a photograph of a built device or evidence of fit, strength or sensor accuracy. The package defines lever-angle sensing; it does not measure hydraulic pressure or finger force. The [hardware guide](bluetooth-brakes.md#parts-and-tools) links the components, bench firmware and pending physical validation.
+These images are renders of the v01 design, not photographs or mechanical test results. The design measures lever angle, not hydraulic pressure or finger force. For the current physical prototype and observed Bluetooth results, use the [hardware guide](bluetooth-brakes.md#bench-acceptance).
 
 ## Generation method and prompt
 

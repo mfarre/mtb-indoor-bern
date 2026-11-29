@@ -2,9 +2,9 @@
 
 [Assembly and wiring guide](https://github.com/mfarre/mtb-indoor-bern/blob/main/docs/bluetooth-brakes.md#maneta-v02) · [Bluetooth tester](https://mfarre.github.io/mtb-indoor-bern/workshop/tester/) · [Wire protocol](../../docs/brake-protocol.md)
 
-An ESP32-S3 application for a **LilyGO T-Beam Supreme** and two AS5600 angle encoders behind a TCA9548A. It sends raw angle and diagnostic readings to the browser tester over Bluetooth LE. The Windows simulator now consumes this telemetry directly after pairing and calibration in **Brake setup**. This firmware still only reads encoders and sends telemetry; it does not actuate brakes, control a trainer or implement a Bluetooth gamepad. No firmware reflash is needed for the simulator integration.
+Firmware for a **LilyGO T-Beam Supreme** and two AS5600 angle encoders connected through a TCA9548A multiplexer. It streams raw angles and diagnostics over Bluetooth LE to either the browser tester or the Windows simulator. Pair and calibrate directly in the simulator's **Brake setup** to use independent front and rear braking. Both clients use the same firmware; switching between them needs no reflash.
 
-The code is build-checked, with host tests for acquisition failures and packet encoding. On 28 November 2026, both assembled levers were observed sending live BLE readings to the hosted Chrome tester. Both still reported weak magnetic fields, so magnetic quality and full bench acceptance remain unverified. Check the board revision and complete the assembly guide's bench test for each build.
+Both assembled prototype levers sent live BLE readings to the hosted Chrome tester on 28 November 2026. Both reported weak magnetic fields. The firmware build and host tests passed; the simulator integration has also passed software checks. Full-stroke magnetic quality and final on-bike checks remain pending. See the [validation records and bench checklist](../../docs/bluetooth-brakes.md#bench-acceptance).
 
 ## Board profile and electrical connection
 
@@ -62,7 +62,7 @@ These are example messages, not a recorded measurement. `left=1/right=1` mean re
 
 Open the [online Bluetooth tester](https://mfarre.github.io/mtb-indoor-bern/workshop/tester/) in desktop Chrome or Edge on a computer with Bluetooth enabled. Click **Connect Bluetooth**, select **MTB Brake Bench**, and allow the browser connection. Select it from the webpage's chooser rather than pairing it as an operating-system game controller.
 
-Keep only one BLE client connected. The tester displays raw angles, magnetic diagnostics, connection freshness and calibrated travel in two lever cards. Capture stable release/full-pull positions, or enter measured raw endpoints and choose **Save endpoints**. Completed calibrations are saved automatically for that Bluetooth device and protocol in the browser; **Clear** removes one lever's saved endpoints. Demo calibration stays in memory. The combined plot, session recorder and CSV export have been removed.
+Keep only one BLE client connected. The tester displays raw angles, magnetic diagnostics, connection freshness and calibrated travel in two lever cards. Capture stable release/full-pull positions, or enter measured raw endpoints and choose **Save endpoints**. Completed calibrations are saved automatically for that Bluetooth device and protocol in the browser; **Clear** removes one lever's saved endpoints. Demo calibration stays in memory.
 
 The firmware stores no calibration or permanent AS5600 settings and passes raw angles and diagnostic flags through unchanged. With detected magnet and valid communication/raw/AGC data, the browser and simulator allow weak/strong fields or unexpected STATUS combinations as provisional input; unexpected-status warnings show the hexadecimal byte. Missing magnets, invalid values, STATUS `0xFF`, failed reads and stale telemetry remain unavailable. This client-side policy does not establish magnetic health or require a firmware reflash. Native **Brake setup** captures the latest fresh reading immediately; the browser tester still requires a stable half-second capture. The firmware resumes advertising after a client disconnects. If a device remains busy, close other BLE apps/tabs or reset the board.
 
@@ -76,7 +76,7 @@ Hold the board's **PWR** button for about **6 seconds** (the default hardware se
 
 - Samples at a nominal **20 Hz**, selects only mux channel 0 or 1, and disconnects the branch after each read. A sampling cycle begins with all channels off.
 - Reads `STATUS`, `RAW_ANGLE` and `AGC`. Successful I2C communication and a healthy magnetic field are different states. Healthy means MD=1 and ML=MH=0.
-- Publishes a fixed 20-byte read/notify characteristic; no writable control characteristic, Wi-Fi connection or LoRa transmission is used.
+- Publishes a fixed 20-byte read/notify characteristic. It sends telemetry only: it does not actuate brakes, control a trainer or act as a Bluetooth gamepad. No writable control characteristic, Wi-Fi connection or LoRa transmission is used.
 - Sets a **15 ms per-I2C-operation timeout**. Faults can reduce the sample rate. After three consecutive whole-bus failures it attempts a bounded open-drain bus clear, at most once per second, then reinitializes only the external bus.
 - Never substitutes a previous reading for a failed read. If mux channel isolation becomes uncertain, both sensor readings are invalidated.
 - No AS5600 OTP/configuration writes, permanent calibration or actuator commands are issued. The only I2C configuration writes select TCA9548A channels; AS5600 writes set the register pointer for reads.

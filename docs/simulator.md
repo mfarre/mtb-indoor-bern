@@ -2,7 +2,7 @@
 
 [Project overview](../README.md) · [Development log](../DEVELOPMENT_LOG.md) · [Data acquisition](data-acquisition.md) · [Bluetooth brakes](bluetooth-brakes.md)
 
-**MTB Indoor - Bern** is a Windows simulator with Swiss 3D courses, Bluetooth connectivity to a Wahoo KICKR, virtual MTB gearing and heart-rate data. It has been tested with a **KICKR CORE, right Zwift Click 2 and Garmin HRM-Dual**. Uetliberg, Gurten and Eiger Bike Challenge 20 km are included in the public repository; the local installation also has Dentenberg (Al Dente).
+**MTB Indoor - Bern** is a Windows simulator with Swiss 3D courses, a Bluetooth KICKR connection, virtual MTB gearing and proportional brake controls. This guide covers installation, devices and riding. For the printed levers, use the [Maneta v02 assembly and setup guide](bluetooth-brakes.md).
 
 | Compact ride display | Settings menu |
 | --- | --- |
@@ -10,24 +10,17 @@
 
 *Demo captures without Bluetooth devices; they show the interface, not a live training session.*
 
-The simulator interface and documentation are in English. Screenshots illustrate the English interface; dated captures may predate newer controls.
+The interface is in English. Dated screenshots may predate newer controls.
 
 ## Features
 
-- 3D courses with SWISSIMAGE aerial imagery, elevation data, buildings, vegetation, shadows, textured roads and a handlebar view.
-- Consistent geographical gradient: the road, motion physics and trainer control start from the same elevation profile. The trainer averages the surrounding 40 m and ramps terrain-driven load changes; the rendered road, gradient display and virtual motion retain the local slope. Gurten's visual jump shapes do not pulse the KICKR load.
-- Live power, cadence, heart rate, speed, distance, altitude, elevation profile and estimated exercise calories from measured trainer power.
-- Local recordings of real trainer rides, with pause-aware TCX export and a button opening Strava’s manual file uploader. Demo and practice are excluded. See [activities, calories and Strava](activities-strava.md).
-- Saved volume/mute controls, seven continuous rolling/wind/braking sound layers and a brief click for a host-confirmed successful gear change. Chain/freehub buzz remains removed.
-- Configurable MTB gearing: **10–51, 10–52 and 11–46** presets, a custom cassette, and 20–60-tooth chainrings.
-- Independent left and right Click connections, without BikeControl, plus mouse and keyboard gear controls.
-- Independent proportional Bluetooth braking, with A / Space as a balanced backup; continuous corner grip, camera falls and recovery, downhill practice, timing and persistent personal records.
-- Remembered devices, separate connection indicators on the main screen and automatic searches every five seconds. Optional Click and heart-rate failures do not pause a ride.
-- A saved bike profile and optional guided KICKR response test. Rider/bike weights, wheel, drivetrain, assistance, gradient scaling, course and calibration result are remembered.
-- First-person and aerial views; demo speeds of ×1, ×2, ×4 and ×8 without controlling the trainer.
-- Three selectable starting sectors on Eiger Bike Challenge 20 km, with summer Alpine scenery and race furniture.
-- A separate course catalog, editable appearance profiles and support for additional routes. Gurten adds approximate jumps and berms based on official references, El Tony signage and a direct demo preview.
-- Video-informed autumn surfaces and vegetation for Al Dente. [Track Lab](track-lab.md) imports, aligns, reviews and annotates local FIT/video sessions; see the separate [data acquisition section](data-acquisition.md).
+- Swiss courses with SWISSIMAGE imagery, terrain, buildings, vegetation and a handlebar or aerial view.
+- Power, cadence, heart rate, virtual speed, distance, altitude and an elevation profile.
+- Configurable MTB gearing, independent left/right Click connections, and mouse and keyboard controls.
+- Front/rear proportional braking, corner grip, skids, falls and downhill practice or timed sectors.
+- Saved bike, device, camera and sound settings, with an optional guided KICKR response test.
+- Local workout recording, estimated calories and TCX export for manual upload to Strava.
+- Demo exploration at ×1, ×2, ×4 or ×8 without trainer control.
 
 ## Courses and data
 
@@ -40,13 +33,13 @@ The simulator interface and documentation are in English. Screenshots illustrate
 
 [`Scene/courses.json`](../src/MTBIndoorBern/Scene/courses.json) defines the catalog. Each course has a folder with `route.json`, `world.json` and `aerial.jpg`. The selector only shows courses with these essential assets installed. A whole-course ride starts at km 0. On courses with starting sectors, the **Start from** selector previews the selected entry point before **Start ride** or **Explore in demo**.
 
-**Uetliberg:** [`Scene/courses/uetliberg/`](../src/MTBIndoorBern/Scene/courses/uetliberg/) includes the route, terrain, orthophoto, appearance profile and provenance. It can be built and explored directly. OpenStreetMap-derived data retains its ODbL license and swisstopo data retains its attribution.
+**Uetliberg:** [course assets](../src/MTBIndoorBern/Scene/courses/uetliberg/) include the route, terrain, orthophoto, appearance and provenance.
 
-**Gurten:** [`Scene/courses/gurten/`](../src/MTBIndoorBern/Scene/courses/gurten/) includes the route assembled from public map data, terrain, orthophoto, appearance, visual features and provenance. It is not based on a personal FIT or recording. The [Gurten guide](GURTEN.md) distinguishes the mapped route from the approximate obstacles. The route ends in Wabern; it does not loop back to the restaurant. A short walking connector at the trail entrance is documented explicitly. Jump shapes affect the rendered road; a [presentation-only contact model](trail-feel.md#jump-shape-and-contact) can briefly lift the camera and cockpit. Riding physics remains ground-following, without added KICKR load from jump features.
+**Gurten:** [course assets](../src/MTBIndoorBern/Scene/courses/gurten/) use public map data and photographs. The route ends in Wabern and includes a short walking connector at the trail entrance. The [Gurten guide](GURTEN.md) explains the approximate jumps and berms. Their [camera contact effect](trail-feel.md#jump-shape-and-contact) adds no KICKR load; riding physics remains ground-following.
 
-**Dentenberg:** `route.json`, `world.json`, `aerial.jpg` and the video-derived ground texture remain in the local installation. Supply those assets in `Scene/courses/al-dente/` to enable the course. Missing elevations were interpolated, noise was smoothed and nearby terrain was adapted to the same elevation profile used by the simulation. The original FIT is not included. Personal FIT files, complete videos, sessions and sensor identifiers are not published.
+**Dentenberg:** supply `route.json`, `world.json`, `aerial.jpg` and the video-derived ground texture in `Scene/courses/al-dente/` to enable the course. Those assets and the original FIT remain local. [Track Lab](track-lab.md) supports review of the recordings used to prepare its appearance.
 
-**Eiger Bike Challenge 20 km:** [`Scene/courses/eiger-20/`](../src/MTBIndoorBern/Scene/courses/eiger-20/) includes the official downloadable route, SWISSIMAGE orthophoto, near and distant Alpine terrain, mapped buildings and summer appearance. Choose the full route or any of three sectors and ride through to the finish. The [Eiger guide](EIGER.md) explains sources, splits and race scenery.
+**Eiger Bike Challenge 20 km:** [course assets](../src/MTBIndoorBern/Scene/courses/eiger-20/) use the organisers' GPX with Alpine terrain and summer scenery. Choose the full route or one of three starting sectors and continue to the finish. See the [Eiger guide](EIGER.md) for sources and splits.
 
 [GPX import tools](../tools/course-import/README.md) prepare Swiss courses from the command line. Adding a course to the catalog and reviewing its appearance remain manual steps.
 
@@ -85,19 +78,19 @@ Keep the `Scene` folder beside the executable. Imagery, terrain and Three.js are
 
 The public repository starts with no paired sensors. Once connected, devices are remembered in `settings.json` beside the executable; this file is excluded from Git. **Disconnect** pauses reconnection until **Connect** is pressed or the app is reopened. **Forget this device** removes the saved pairing.
 
-The main screen shows compact icons for the KICKR, both Clicks, heart rate and optional Bluetooth brakes. Searching/connecting icons pulse gently; paused, unpaired and fault states stay static. Hover or focus an icon for its detailed status. **Waiting for data** means Bluetooth is connected but no usable button or pulse reading has arrived yet; press a Click button to confirm input. **No recent data** on the heart-rate sensor means its last pulse sample is stale. A battery or connection update alone does not count as a pulse reading. Missing or stale heart rate is shown as a dash with a waiting/no-recent-pulse label instead of retaining an old number.
+The main screen has separate status icons for the KICKR, both Clicks, heart rate and brakes. Hover or focus an icon for details. **Waiting for data** means Bluetooth is connected but no usable input has arrived; press a Click button to confirm it. Missing or stale heart rate appears as a dash, with **No recent data** when the last pulse is stale. Battery and connection updates do not count as pulse readings.
 
 Heart-rate readings become stale after eight seconds; a connection without fresh pulse data is retried after 20 seconds through the normal search loop. A Click stays confirmed during ordinary idle periods. If a Click reports **Zwift activation requested**, it has not yet confirmed usable input: activation through Zwift is not implemented by this app. Use the backup controls until it is activated and sending button events.
 
-The Clicks, heart-rate strap and proportional brake board are optional for riding. Choose **Brake setup** from the settings menu to pair the board, calibrate both levers and choose their front/rear mapping. See the [lever setup guide](bluetooth-brakes.md#simulator-setup). A Click disconnect releases that controller's held brake input and starts reconnection without pausing the route or changing the gear. The other controller, mouse and keyboard controls remain usable. Loss of fresh trainer telemetry or an interrupted 3D view still pauses the ride and releases trainer load.
+The Clicks, heart-rate strap and brake board are optional. **Brake setup** pairs the board, calibrates both levers and sets their front/rear mapping; follow the [lever setup steps](bluetooth-brakes.md#simulator-setup). Devices are searched for every five seconds. A Click disconnect releases its held brake input without pausing or changing gear; the other controls remain available. Loss of fresh trainer telemetry or an interrupted 3D view pauses the ride and releases trainer load.
 
 ![Separate KICKR, right Click, left Click and heart-rate configuration cards](images/devices-four-slots-2026-11-28.png)
 
-*Native offline verification capture. Both Click slots are visible; no hardware connection is claimed by this screenshot.*
+*Device settings shown without connected sensors.*
 
 ## Controls
 
-The settings cog opens **Devices**, **Bike & calibration**, **Brake setup**, **View & sound** and **Activities**. The adjacent speaker icon enables or mutes sound. **Aerial view** and **Focus view** are inside **View & sound**, alongside volume, stable-camera and frame-rate preferences. The separate native navigation bar and visible A/Space brake badge have been removed; keyboard/Click backup braking remains available, and the front/rear lever meters appear when relevant.
+The settings cog opens **Devices**, **Bike & calibration**, **Brake setup**, **View & sound** and **Activities**. **View & sound** includes **Aerial view**, **Focus view**, volume, stable-camera and frame-rate preferences. The adjacent speaker icon mutes or enables rolling, wind and brake sounds, plus a brief click after a confirmed gear change. Front/rear lever meters appear when relevant.
 
 | Control or on-screen label | Action |
 | --- | --- |
@@ -107,7 +100,7 @@ The settings cog opens **Devices**, **Bike & calibration**, **Brake setup**, **V
 | Left mouse click on the 3D trail | Shift up during a ride or moving demo |
 | Right mouse click on the 3D trail | Shift down during a ride or moving demo |
 | Right Click `A` / keyboard `A` or Space | Hold the balanced backup brake; release to coast |
-| Calibrated Bluetooth levers | Independent proportional front/rear braking; strong pulls can skid, and sustained excessive front braking at speed can cause a fall |
+| Calibrated Bluetooth levers | Proportional front/rear braking; strong or abrupt pulls can cause skids and falls |
 | Settings → Brake setup | Pair the board, save endpoint calibration and choose left/right mapping |
 | Practise the descent · … | Start before the selected course's downhill section, without trainer control or a record |
 | Escape / Pause | Pause and release trainer control |
@@ -133,21 +126,19 @@ The left stream ignores mirrored right-side `+`, `A` and `B` events, so a single
 
 ## Calories and saved activities
 
-**EST. KCAL** is an estimate from measured power, using a fixed 24% cycling-efficiency assumption. Pauses, rejected/missing data, resting metabolism, demo and practice do not add workout calories. It is separate from the rider/bike weights and trainer-response calibration.
+**EST. KCAL** estimates exercise calories from measured power at an assumed 24% cycling efficiency. Pauses, missing data, resting metabolism, demo and practice do not add calories.
 
-Open **Activities** to review recent local workouts. **1 · Save TCX** writes a file; **2 · Open Strava ↗** opens the browser uploader. Select that file on Strava, mark it as an indoor ride, and review its details and visibility before saving. The simulator does not upload automatically or report that opening the page means publication succeeded.
+Open **Activities** to review local workouts. Use **1 · Save TCX**, then **2 · Open Strava ↗**. Select the file in Strava's uploader, mark it as an indoor ride, and review its details and visibility before saving. Upload is manual.
 
-Recordings contain timestamps, measured power and available cadence/heart rate, with virtual distance and estimated calories. They contain no GPS coordinates or outdoor elevation. Checkpoints and completed rides remain in the private `activities` directory beside the executable, including recovery backups; they are excluded from the public repository. Read the [activity and Strava guide](activities-strava.md) for the formula, recovery behaviour and format limitations.
+Recordings contain timestamps, measured power, available cadence/heart rate, virtual distance and estimated calories, without GPS coordinates or outdoor elevation. Files and recovery backups stay in the private `activities` directory beside the executable, excluded from Git. The [activity and Strava guide](activities-strava.md) covers the calculation, recovery and export limits.
 
 ## MTB gearing and trainer load
 
-Gear 1 is the lowest: **32×51** with the initial profile. Cassette, chainring and wheel circumference are configurable. Load depends on gradient, total weight, surface, gear and cadence; virtual speed comes from measured power and the same force model.
+Gear 1 is the lowest: **32×51** with the initial profile. Choose a **10–51, 10–52 or 11–46** cassette preset or enter a custom cassette, with a 20–60-tooth chainring and your wheel circumference. Load depends on gradient, total weight, surface, gear and cadence; virtual speed comes from measured power and the same force model.
 
-Trainer gradient is averaged across 40 m of the route, using its actual horizontal path length through bends. Resistance increases use the saved torque ramp; ordinary terrain-driven reductions are limited to twice that rate. Shifting to an easier gear, low-cadence assistance and a zero target still reduce load promptly. The model retains a 600 W cap. Pausing or closing releases control, and reconnecting the trainer does not restart the effort. Gradient scaling affects KICKR load while the virtual route retains the full geographical gradient. The existing bike profile and calibration remain valid.
+The road, motion physics and trainer use the same elevation profile. Trainer load uses the surrounding 40 m average and ramps terrain-driven changes; the rendered road, displayed gradient and virtual motion keep the local slope. Gradient scaling reduces KICKR load without changing the route. Easier gears, low-cadence assistance and a zero target reduce load promptly. Target load is capped at 600 W. Pausing or closing releases control; reconnecting does not restart the effort.
 
 The optional guided test refines response transitions without changing measured watts or certifying their accuracy. Read the [bike and calibration guide](bike-calibration.md) for equations, thresholds and model limitations.
-
-The Click button provides balanced backup braking alongside the two proportional Bluetooth levers. The [Bluetooth brake guide](bluetooth-brakes.md) documents assembly, native pairing and calibration, and the remaining physical validation.
 
 ## Repository structure
 
@@ -171,15 +162,13 @@ build.ps1             Build and basic checks
 
 ## Verification and current limitations
 
-Tests cover BLE/FTMS packets, gradients across installed courses, uphill starts, gear direction, low-cadence load reduction, load limits, pausing, persistence and sensor identity. A previous physical pedaling test confirmed reduced load when shifting from gear 3 to gear 1 and returning to flat terrain, with acknowledgements for every KICKR command.
+Automated checks cover Bluetooth packets, physics, trainer load, input, persistence and activity export. Physical checks with a **KICKR CORE, right Zwift Click 2 and Garmin HRM-Dual** confirmed trainer commands and easier-gear load reduction. Other trainers have not been validated.
 
-Previous physical checks used **KICKR CORE**, **right Zwift Click 2** and **Garmin HRM-Dual**. Separate left/right connections and recovery are implemented; a physical session with both Clicks, repeated disconnect/reconnect and live heart-rate recovery is still pending. Other trainers have not been validated. The guided response-calibration milestone used a simulated trainer; a completed physical guided test is not claimed. The project is not a full photogrammetric reconstruction or an official Wahoo, Zwift or Garmin integration.
+Separate left/right Click connections and recovery are implemented; a physical session with both Clicks and live reconnection is pending. The guided response test has been checked with a simulated trainer. The [brake guide](bluetooth-brakes.md) records the printed Maneta v02 prototype, live BLE bench results and remaining mount/on-bike checks. This is an independent project, not an official Wahoo, Zwift or Garmin integration.
 
-Run `node tools/ride-input/test.mjs` for the mouse-input regression checks. They cover gear direction, active versus paused modes, control/dialog isolation, modifiers, drag cancellation and loss of focus without connecting hardware.
+Run `node tools/ride-input/test.mjs` for mouse-input checks, including gear direction, paused modes, menus, dragging and loss of focus, without connecting hardware.
 
-Activity recording and TCX checks cover measured-work integration, pauses and sensor gaps, demo exclusion, UTC timestamps, missing sensor fields, partial-course starts, atomic storage and backup recovery. A synthetic export passed the official Garmin TCX v2 and ActivityExtension v2 schemas. Those offline tests do not establish successful Strava ingestion or a new physical recording session.
-
-Historical build, physics, interface and rendering evidence is linked from the [development log](../DEVELOPMENT_LOG.md). Performance captures and hardware checks describe the conditions actually tested.
+The [activity guide](activities-strava.md) documents TCX checks and upload limits. Dated build, rendering and hardware evidence is in the [development log](../DEVELOPMENT_LOG.md).
 
 ## Sources and credits
 

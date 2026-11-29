@@ -1,8 +1,10 @@
-# Maneta v01 printable parts
+# Maneta v01 archive
 
 [Assembly and wiring guide](https://github.com/mfarre/mtb-indoor-bern/blob/main/docs/bluetooth-brakes.md#maneta-v01) · [Bluetooth brake project](https://github.com/mfarre/mtb-indoor-bern/blob/main/docs/bluetooth-brakes.md)
 
-An indoor simulator lever with a rotating diametric magnet, fixed AS5600 angle sensor, extension spring and rubber end stop. The files describe a prototype; printed fit, clamp performance and return behaviour need a physical check.
+The earlier bolt-on indoor simulator lever, kept here with its original print files. For the current printed prototype and cable-tie mount, use [Maneta v02](../maneta-v02/README.md).
+
+Both versions use a rotating diametric magnet, fixed AS5600 angle sensor, extension spring and rubber end stop. Check printed fit, clamp performance and return behaviour on any v01 assembly.
 
 ## Print one hand
 
@@ -28,4 +30,4 @@ Nominal magnet is a diametrically magnetized Ø6 × 2.5 mm disc. The top seat is
 
 The ten STL files are unchanged from the original v01 design. Only comments in the OpenSCAD source have been translated; its executable geometry is unchanged. [File hashes and source manifest](source-manifest.json).
 
-The shared controller and BLE bench firmware are in [firmware/brake-bench](../../firmware/brake-bench/). The browser tester provides diagnostics and local endpoint calibration. The Windows simulator reads the same telemetry directly after separate pairing and calibration in **Brake setup**; disconnect the browser before connecting the simulator. [Native setup and current validation status](../../docs/bluetooth-brakes.md#simulator-setup).
+Both versions use the same [controller firmware](../../firmware/brake-bench/), browser diagnostics and native simulator connection. Follow [simulator pairing and calibration](../../docs/bluetooth-brakes.md#simulator-setup) and the [current validation status](../../docs/bluetooth-brakes.md#bench-acceptance).

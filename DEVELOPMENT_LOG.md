@@ -2,7 +2,15 @@
 
 [Project overview](README.md) · [Simulator](docs/simulator.md) · [Data acquisition](docs/data-acquisition.md) · [Bluetooth brakes](docs/bluetooth-brakes.md)
 
-This log records completed project milestones, their evidence and their limitations. It replaces the development history previously embedded in the README. Entries are newest first; interface screenshots have been refreshed on 22 November 2026 to show the English application. Dated verification reports remain unchanged. Planning work is identified explicitly when it has not been implemented or tested.
+This log records completed project milestones, their evidence and their limitations, newest first. Each entry describes the state at that date; the [current guides](docs/README.md) describe the latest behavior. Earlier entries and dated verification reports keep their original results. Planning work is identified explicitly when it has not been implemented or tested.
+
+## 29 November 2026 · A clearer project overview and current brake documentation
+
+The README is shorter and introduces the simulator, Track Lab and Bluetooth brakes in one place. It shows the current Gurten animation, an aligned recording in Track Lab and a photo of the printed Maneta v02 levers. Setup, hardware references and test details stay in the linked guides.
+
+The brake documentation now leads with the built prototype and live readings from both channels. It distinguishes that evidence from software-tested simulator integration and the remaining mounting, magnetic-repeatability and on-bike checks. The v01 parts and concept renders are labelled as design history. Simulator and downhill guides reflect the current corner grip and front/rear brake behavior; Track Lab's future sensor imports remain clearly separate from existing brake support.
+
+Repeated summaries and outdated current-status wording were removed. The documentation index groups the three main workflows and separates recent verification from older reports. Local documentation links and anchors were checked. This update changes documentation only; it does not change the app, firmware, assets or historical test records.
 
 ## 28 November 2026 · Continuous turns, trail cues and braking consequences
 

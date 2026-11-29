@@ -1,6 +1,8 @@
-# Bluetooth brake concept render
+# Archived Bluetooth brake concept
 
 [Bluetooth brakes](bluetooth-brakes.md) · [Documentation index](README.md)
+
+This page preserves the initial illustration and its generation prompt. The project now has a [printed Maneta v02 prototype, firmware and simulator integration](bluetooth-brakes.md); this concept image does not describe the current hardware.
 
 - **Created:** 22 November 2026.
 - **Asset:** [`images/bluetooth-brake-concept.png`](images/bluetooth-brake-concept.png).
