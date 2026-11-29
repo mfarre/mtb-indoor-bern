@@ -88,9 +88,9 @@ try{
  // even though the sampled centreline and its motion metrics are identical.
  const modelCopy=path.join(root,'model-copy'),repository=new URL('../../',import.meta.url);
  const copyFiles=['tools/course-import/route-quality.mjs','tools/course-import/fetch_gpx.py','tools/course-import/build_course.mjs',
-  ...['route-sampling.js','rider-camera.js','gurten-features.js','road-ribbon.js','alpine-ground.js','vendor/three.module.js','vendor/three.core.js'].map(name=>'src/MTBIndoorBern/Scene/'+name)];
+  ...['route-sampling.js','rider-camera.js','gurten-features.js','road-ribbon.js','alpine-ground.js','course-details.js','trail-support.js','vendor/three.module.js','vendor/three.core.js'].map(name=>'src/MTBIndoorBern/Scene/'+name)];
  for(const name of copyFiles){const target=path.join(modelCopy,name);await fs.mkdir(path.dirname(target),{recursive:true});await fs.copyFile(new URL(name,repository),target);}
- for(const moduleName of ['road-ribbon.js','alpine-ground.js']){
+ for(const moduleName of ['road-ribbon.js','alpine-ground.js','course-details.js','trail-support.js']){
   const directory=path.join(root,'renderer-review-'+moduleName),modulePath=path.join(modelCopy,'src/MTBIndoorBern/Scene',moduleName),originalModule=await fs.readFile(modulePath);
   const runCopiedAudit=async()=>{
    const run=spawnSync(process.execPath,[path.join(modelCopy,'tools/course-import/route-quality.mjs'),courseDirectory,'--out',directory],{encoding:'utf8'});

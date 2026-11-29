@@ -18,6 +18,8 @@
 - [Dentenberg / Al Dente](DENTENBERG.md), [Gurten](GURTEN.md), [Eiger Bike Challenge 20 km](EIGER.md) and [Uetliberg](simulator.md#courses-and-data)
 - [Dentenberg woodland](dentenberg-visuals.md) and [El Tony rendering and sound](el-tony-pilot.md)
 - [Curves, camera motion, jumps and falls](trail-feel.md)
+- [Grounded trails and overlapping recorded passes](grounded-trails.md)
+- [Speed perception: research on nearby trees and other games](speed-perception.md)
 
 ## Hardware and development
 
@@ -36,6 +38,7 @@ Each report records the tests performed on its date. The current guides describe
 
 | Area | Latest report |
 | --- | --- |
+| Grounded trails across all four courses | [29 November](verification-grounded-trails-2026-11-29.json) |
 | Trail motion, corner grip and braking falls | [28 November](verification-trail-feel-2026-11-28.json) |
 | Native brake capture and compact ride controls | [28 November](verification-brake-capture-ui-2026-11-28.json) |
 | Proportional brakes in the simulator | [28 November](verification-brakes-simulator-2026-11-28.json) |

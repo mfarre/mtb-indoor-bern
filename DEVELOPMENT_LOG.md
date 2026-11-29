@@ -4,6 +4,26 @@
 
 This log records completed project milestones, their evidence and their limitations, newest first. Each entry describes the state at that date; the [current guides](docs/README.md) describe the latest behavior. Earlier entries and dated verification reports keep their original results. Planning work is identified explicitly when it has not been implemented or tested.
 
+## 29 November 2026 · Grounded trails and research on speed perception
+
+### Closing the gap beneath the trail
+
+A rider report led to a four-course audit. The previous renderer could leave Dentenberg almost 3.9 metres above its ground where nearby recorded passes had different elevations. Sampled gaps also reached 1.73 m on Uetliberg, 2.16 m on Eiger and 0.51 m on Gurten, excluding constructed jumps. A separate cross-slope/grid error could bury a road edge.
+
+The fix blends terrain corrections continuously, gives the full road footprint clearance and builds filled earthen support from the actual final road vertices. Shoulders meet the rendered ground triangles; road and earth use the same nearby-pass visibility rule. Tight-turn extensions cannot fold through themselves. The riding profile and trainer gradients are unchanged, and Gurten's existing jump mounds retain their own geometry.
+
+![Dentenberg before and after: the road joins the hillside](docs/images/dentenberg-grounding.gif)
+
+[Four-course comparison, explanation and performance table](docs/grounded-trails.md) · [44-second review sequence](docs/images/grounded-trails-review.mp4) · [Verification record](docs/verification-grounded-trails-2026-11-29.json).
+
+Verification built the production meshes for all four courses, checked 83,710 ordinary rows at centre and both edges, and ray-tested repeated passes and all 40 Gurten jumps. No terrain intrusion or inverted support faces remained in that run. Eleven captured sections cover the reported gaps, opposite passes, tight Eiger turns, Boll departure/return and El Tony. The Windows build and offline self-test passed. Three short matched benchmarks retained 30 fps at 960 × 540 on the GTX 660, with higher CPU submission cost documented in the review. A final visibility optimisation avoids uploading the whole terrain index; its 32 compared frames were pixel-identical. The reusable [GPX import workflow](docs/course-import-workflow.md#grounding-every-imported-trail) now retains both floating- and buried-edge checks.
+
+### What nearby trees can contribute
+
+The rider's observation is a useful direction: nearby trunks and ground detail provide stronger motion references than distant scenery. Primary optic-flow research supports using visible ground motion for steering. A separate driving-simulator study found lower speeds with trees nearer the road, but no speed effect from changing tree spacing; that is not an MTB-specific calibration.
+
+Official Descenders screenshots show nearby foreground trunks and undergrowth while keeping the riding line readable. PlayStation's Riders Republic description highlights first-person speed and wooded biking. These are game references, not proof that extra trees alone improve braking. The proposed next comparison keeps speed, camera and field of view fixed, then tests irregular close edge detail without hiding the corner exit. This milestone documents the research; it does not introduce tree collisions or claim a validated new vegetation layout. [Full research note, primary links and proposed comparison](docs/speed-perception.md).
+
 ## 29 November 2026 · Dentenberg is playable from the public repository
 
 **All four courses now ship with the simulator.** Dentenberg includes its processed 12.24 km riding line, terrain, mapped surroundings and SWISSIMAGE orthophoto. A fresh public build can load the course, start from Boll-Utzigen and explore the Al Dente woodland without the owner's original FIT or video. The existing 2,449 route points, gradients and terrain geometry are preserved.

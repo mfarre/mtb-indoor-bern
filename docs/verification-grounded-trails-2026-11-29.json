@@ -1,0 +1,287 @@
+{
+  "date": "2026-11-29",
+  "status": "PASS",
+  "baselineCommit": "316b53da638d86490c8474d68895091bf87c61af",
+  "scope": "Rendering-only ground reconstruction, earthen support and visibility; no source route, ride profile, trainer, camera or braking physics changes.",
+  "baselineGapAudit": {
+    "method": "Actual road centre and both edges every fifth dense renderer row against the rendered two-metre grid triangles; constructed jumps excluded. These are sampled maxima, not a survey.",
+    "courses": [
+      {
+        "course": "al-dente",
+        "samples": 10275,
+        "maximumSampledGapM": 3.8836524693384717
+      },
+      {
+        "course": "uetliberg",
+        "samples": 19017,
+        "maximumSampledGapM": 1.7294179545158386
+      },
+      {
+        "course": "gurten",
+        "samples": 5103,
+        "maximumSampledGapM": 0.5113728854792043
+      },
+      {
+        "course": "eiger-20",
+        "samples": 15813,
+        "maximumSampledGapM": 2.163005110234508
+      }
+    ]
+  },
+  "productionMeshRegression": {
+    "courses": [
+      {
+        "id": "al-dente",
+        "roadRows": 17118,
+        "supportVertices": 222534,
+        "supportTriangles": 410807,
+        "ordinaryRowsChecked": 17118,
+        "skippedJumpSegments": 0,
+        "maxAnchorErrorM": 2.929687502728484e-05,
+        "maxOuterErrorM": 3.051596547720692e-05,
+        "maxBaseAboveRoadM": -0.22485073090899732,
+        "invertedFaces": 0,
+        "nonFinite": 0,
+        "activePassAndJumpRaycasts": 9
+      },
+      {
+        "id": "uetliberg",
+        "roadRows": 31689,
+        "supportVertices": 411957,
+        "supportTriangles": 760395,
+        "ordinaryRowsChecked": 31689,
+        "skippedJumpSegments": 0,
+        "maxAnchorErrorM": 2.929687502728484e-05,
+        "maxOuterErrorM": 3.0515048592860694e-05,
+        "maxBaseAboveRoadM": -0.22371431330952873,
+        "invertedFaces": 0,
+        "nonFinite": 0,
+        "activePassAndJumpRaycasts": 3
+      },
+      {
+        "id": "eiger-20",
+        "roadRows": 26351,
+        "supportVertices": 342563,
+        "supportTriangles": 630098,
+        "ordinaryRowsChecked": 26351,
+        "skippedJumpSegments": 0,
+        "maxAnchorErrorM": 2.929687502728484e-05,
+        "maxOuterErrorM": 6.1034201962684165e-05,
+        "maxBaseAboveRoadM": -0.06193585913752031,
+        "invertedFaces": 0,
+        "nonFinite": 0,
+        "activePassAndJumpRaycasts": 6
+      },
+      {
+        "id": "gurten",
+        "roadRows": 10012,
+        "supportVertices": 130156,
+        "supportTriangles": 204099,
+        "ordinaryRowsChecked": 8552,
+        "skippedJumpSegments": 1500,
+        "maxAnchorErrorM": 2.929687502728484e-05,
+        "maxOuterErrorM": 3.0516255151269434e-05,
+        "maxBaseAboveRoadM": -0.22027708032021565,
+        "invertedFaces": 0,
+        "nonFinite": 0,
+        "activePassAndJumpRaycasts": 44
+      }
+    ],
+    "failures": [],
+    "sourceProfilesUnchanged": true,
+    "ordinarySupportOffsetM": 0.03,
+    "existingGurtenJumpEarthOffsetApproxM": 0.047
+  },
+  "checks": [
+    "Production meshes for all four courses, every ordinary road row at centre and both edges",
+    "All 40 Gurten constructed jump midpoints",
+    "Both repeated passes and former floating/buried edge hotspots",
+    "Synthetic support, inherited taper limits and stored Float32 triangle regressions",
+    "Eiger ground continuity and supported opposing arms",
+    "Boll station layout and route preservation",
+    "Camera, ribbon and jump contact regressions",
+    "GPX review identity invalidated by renderer-only changes",
+    "Windows Release build and full offline native self-test"
+  ],
+  "visualReview": {
+    "method": "Production frame sequences and contact sheets inspected; original recordings not used or published. Separate matched before/after captures. Vegetation placement and reconstructed banks remain illustrative.",
+    "captures": [
+      {
+        "name": "boll",
+        "course": "al-dente",
+        "startMeters": 0,
+        "speedMps": 3,
+        "seconds": 6,
+        "frames": 48,
+        "fps": 8,
+        "travelMode": "chainage"
+      },
+      {
+        "name": "boll-return",
+        "course": "al-dente",
+        "startMeters": 12155,
+        "speedMps": 3,
+        "seconds": 6,
+        "frames": 48,
+        "fps": 8,
+        "travelMode": "chainage"
+      },
+      {
+        "name": "dentenberg",
+        "course": "al-dente",
+        "startMeters": 4610,
+        "speedMps": 6,
+        "seconds": 8,
+        "frames": 64,
+        "fps": 8,
+        "travelMode": "chainage"
+      },
+      {
+        "name": "dentenberg-return",
+        "course": "al-dente",
+        "startMeters": 4785,
+        "speedMps": 6,
+        "seconds": 6,
+        "frames": 48,
+        "fps": 8,
+        "travelMode": "chainage"
+      },
+      {
+        "name": "eiger",
+        "course": "eiger-20",
+        "startMeters": 8385,
+        "speedMps": 6,
+        "seconds": 8,
+        "frames": 64,
+        "fps": 8,
+        "travelMode": "chainage"
+      },
+      {
+        "name": "eiger-shoulder",
+        "course": "eiger-20",
+        "startMeters": 13412,
+        "speedMps": 3,
+        "seconds": 8,
+        "frames": 64,
+        "fps": 8,
+        "travelMode": "chainage"
+      },
+      {
+        "name": "eiger-tight",
+        "course": "eiger-20",
+        "startMeters": 16115,
+        "speedMps": 3,
+        "seconds": 8,
+        "frames": 64,
+        "fps": 8,
+        "travelMode": "chainage"
+      },
+      {
+        "name": "el-tony",
+        "course": "gurten",
+        "startMeters": 5055,
+        "speedMps": 6,
+        "seconds": 8,
+        "frames": 64,
+        "fps": 8,
+        "travelMode": "chainage"
+      },
+      {
+        "name": "gurten",
+        "course": "gurten",
+        "startMeters": 5235,
+        "speedMps": 6,
+        "seconds": 8,
+        "frames": 64,
+        "fps": 8,
+        "travelMode": "chainage"
+      },
+      {
+        "name": "uetliberg",
+        "course": "uetliberg",
+        "startMeters": 10705,
+        "speedMps": 6,
+        "seconds": 8,
+        "frames": 64,
+        "fps": 8,
+        "travelMode": "chainage"
+      },
+      {
+        "name": "uetliberg-return",
+        "course": "uetliberg",
+        "startMeters": 11915,
+        "speedMps": 6,
+        "seconds": 6,
+        "frames": 48,
+        "fps": 8,
+        "travelMode": "chainage"
+      }
+    ],
+    "visibilityOptimisation": {
+      "recheckedFrames": 32,
+      "maximumMeanChannelDifferenceOf255": 0.0,
+      "geometryUnchanged": true
+    }
+  },
+  "performance": {
+    "method": "Same machine, 960x540, pixel ratio 1, 30 fps target, 5 s warm-up, 12 s measured, 6 m/s physical travel. CPU submission is not GPU time. Short renderer-only benchmarks, no live Bluetooth.",
+    "gpu": "NVIDIA GeForce GTX 660 / ANGLE Direct3D11",
+    "courses": [
+      {
+        "course": "al-dente",
+        "before": {
+          "fps": 30.0,
+          "frameP95Ms": 33.4,
+          "cpuSubmissionP95Ms": 7.7,
+          "stallsOver66Ms": 0
+        },
+        "after": {
+          "fps": 30.0,
+          "frameP95Ms": 33.5,
+          "cpuSubmissionP95Ms": 23.7,
+          "stallsOver66Ms": 0
+        }
+      },
+      {
+        "course": "uetliberg",
+        "before": {
+          "fps": 30.0,
+          "frameP95Ms": 33.4,
+          "cpuSubmissionP95Ms": 8.1,
+          "stallsOver66Ms": 0
+        },
+        "after": {
+          "fps": 30.0,
+          "frameP95Ms": 33.4,
+          "cpuSubmissionP95Ms": 35.5,
+          "stallsOver66Ms": 0
+        }
+      },
+      {
+        "course": "eiger-20",
+        "before": {
+          "fps": 30.0,
+          "frameP95Ms": 33.5,
+          "cpuSubmissionP95Ms": 23.6,
+          "stallsOver66Ms": 0
+        },
+        "after": {
+          "fps": 30.0,
+          "frameP95Ms": 33.4,
+          "cpuSubmissionP95Ms": 30.9,
+          "stallsOver66Ms": 0
+        }
+      }
+    ]
+  },
+  "research": {
+    "guide": "speed-perception.md",
+    "evidence": "Primary optic-flow and roadside-tree studies; official game imagery and publisher/editorial descriptions. No claim of a validated new vegetation layout or tree collisions."
+  },
+  "modulesSha256": {
+    "alpine-ground.js": "a8336f07872282c97bce94daa5d8cb3f6786ca6664f8416e0afbcff69455222a",
+    "course-details.js": "fe512d859b56395f5581c89ed96694b053a4a27553325ae73191485ae368f67a",
+    "trail-support.js": "81932f5e01fc2cdb1bcd13b9e2772db4e32528cd770c89d15d7a08399648e005",
+    "forest.js": "a573702baad7a07a16c8dcb5370103d17392fe6969d984117a675d19da413ff5"
+  }
+}

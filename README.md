@@ -12,6 +12,8 @@ I use it to prepare for the Eiger Bike-Challenge and explore braking with my dau
 
 The latest scenery pass extends the [woodland kit to Uetliberg, Eiger and Gurten](docs/course-vegetation.md), with a [recreated Boll-Utzigen station start](docs/boll-utzigen.md) for Dentenberg. [Course and camera review](docs/course-scenery-review.md).
 
+The [trail-grounding fix](docs/grounded-trails.md) closes suspended road edges across the four courses. New [speed-perception research](docs/speed-perception.md) examines nearby trees, readable trail edges and references from Descenders and Riders Republic.
+
 ## Three parts
 
 | Part | What it does | Guide |

@@ -1,0 +1,57 @@
+{
+  "method": "Production renderer frame sequence; exported at 8 fps, not a real-time performance measurement. Silent. Chainage-mode diagnostic captures.",
+  "seconds": 44.0,
+  "width": 960,
+  "height": 596,
+  "sections": [
+    {
+      "course": "al-dente",
+      "title": "DENTENBERG / UPPER PASS",
+      "startMeters": 4610,
+      "speedMps": 6,
+      "seconds": 8,
+      "travelMode": "chainage"
+    },
+    {
+      "course": "al-dente",
+      "title": "DENTENBERG / RETURN PASS",
+      "startMeters": 4785,
+      "speedMps": 6,
+      "seconds": 6,
+      "travelMode": "chainage"
+    },
+    {
+      "course": "uetliberg",
+      "title": "UETLIBERG / RETURN PASS",
+      "startMeters": 11915,
+      "speedMps": 6,
+      "seconds": 6,
+      "travelMode": "chainage"
+    },
+    {
+      "course": "eiger-20",
+      "title": "EIGER / TIGHT TURN",
+      "startMeters": 16115,
+      "speedMps": 3,
+      "seconds": 8,
+      "travelMode": "chainage"
+    },
+    {
+      "course": "eiger-20",
+      "title": "EIGER / LOWERED SHOULDER",
+      "startMeters": 13412,
+      "speedMps": 3,
+      "seconds": 8,
+      "travelMode": "chainage"
+    },
+    {
+      "course": "gurten",
+      "title": "GURTEN / EL TONY JUMP CONTROL",
+      "startMeters": 5055,
+      "speedMps": 6,
+      "seconds": 8,
+      "travelMode": "chainage"
+    }
+  ],
+  "sha256": "b98b5060b7463255c9302507f25053aa2105f91695f75e79fac8538ae62a6de8"
+}
