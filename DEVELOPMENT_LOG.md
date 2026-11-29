@@ -8,6 +8,8 @@ This log records completed project milestones, their evidence and their limitati
 
 The [public homepage](https://mfarre.github.io/mtb-indoor-bern/) introduces the project with short English copy, actual Gurten footage, simulator captures, the printed brake prototype and Track Lab. It links directly to [simulator setup](docs/simulator.md#build-and-run), [brake assembly and calibration](docs/bluetooth-brakes.md) and the [recording workflow](docs/data-acquisition.md). The responsive static page uses the existing GitHub Pages site and keeps the browser brake tester available.
 
+Dentenberg also has its own woodland preview alongside Gurten, Uetliberg and Eiger, labelled as a local course. Its source route assets remain outside the public repository.
+
 Verified in Chrome at 360, 390, 768 and 1280 px: no horizontal overflow, working mobile menu, video dialog and focus return. Reduced-motion preferences prevent automatic background-video loading. Local links and guide anchors were checked; no simulator or firmware behavior changed.
 
 ## 29 November 2026 · Gradient colours make the climbs easier to read

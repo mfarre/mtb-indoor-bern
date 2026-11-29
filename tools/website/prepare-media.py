@@ -27,6 +27,7 @@ render(sources['gurten'], 26, 'crop=960:540:0:44',
      '-pix_fmt', 'yuv420p', '-movflags', '+faststart'], 'gurten-loop.mp4')
 for name, source, seconds, crop in [
     ('gurten', sources['gurten'], 28, 'crop=960:540:0:44'),
+    ('dentenberg', sources['gurten'], 11, 'crop=960:540:0:44'),
     ('uetliberg', sources['scenery'], 9, 'crop=960:540:0:56'),
     ('eiger', sources['scenery'], 15, 'crop=960:540:0:56'),
 ]:
@@ -35,7 +36,7 @@ for name, source, seconds, crop in [
 manifest = {
     'method': 'Unaltered simulator imagery excerpted from published offline renderer captures. Only the review caption bands are cropped; no generated scenery. Not a real-time frame-rate or hardware test.',
     'hero': {'start_seconds': 26, 'duration_seconds': 6, 'crop': [960, 540, 0, 44]},
-    'posters': {'gurten': 28, 'uetliberg': 9, 'eiger': 15},
+    'posters': {'gurten': 28, 'dentenberg': 11, 'uetliberg': 9, 'eiger': 15},
     'sources': [{'path': p.relative_to(root).as_posix(), 'sha256': hashlib.sha256(p.read_bytes()).hexdigest()} for p in sources.values()],
     'assets': [{'path': p.relative_to(root).as_posix(), 'bytes': p.stat().st_size, 'sha256': hashlib.sha256(p.read_bytes()).hexdigest()} for p in sorted(out.iterdir()) if p.suffix in {'.webp', '.mp4'}],
 }
