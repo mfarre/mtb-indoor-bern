@@ -1,6 +1,6 @@
 # Documentation
 
-[Project overview](../README.md) · [Development log](../DEVELOPMENT_LOG.md)
+[Website](https://mfarre.github.io/mtb-indoor-bern/) · [Project overview](../README.md) · [Development log](../DEVELOPMENT_LOG.md)
 
 ## Start here
 
@@ -21,6 +21,7 @@
 
 ## Hardware and development
 
+- [Website source and media](website.md)
 - [Maneta v02 STL, CAD and mounting template](../hardware/maneta-v02/README.md)
 - [Brake firmware](../firmware/brake-bench/README.md), [BLE protocol](brake-protocol.md) and [browser tester guide](workshop/tester/README.md)
 - [Open the brake tester](https://mfarre.github.io/mtb-indoor-bern/workshop/tester/)

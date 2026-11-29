@@ -59,3 +59,4 @@ records.json.tmp
 !tools/activities/**
 *.tcx
 !docs/images/course-scenery-reviewed-sections.mp4
+!docs/site/gurten-loop.mp4

@@ -1,0 +1,50 @@
+{
+  "method": "Unaltered simulator imagery excerpted from published offline renderer captures. Only the review caption bands are cropped; no generated scenery. Not a real-time frame-rate or hardware test.",
+  "hero": {
+    "start_seconds": 26,
+    "duration_seconds": 6,
+    "crop": [
+      960,
+      540,
+      0,
+      44
+    ]
+  },
+  "posters": {
+    "gurten": 28,
+    "uetliberg": 9,
+    "eiger": 15
+  },
+  "sources": [
+    {
+      "path": "docs/images/trail-feel-reviewed-sections.mp4",
+      "sha256": "47332e31df4636c504b34ab2048ffac1a906ba9367c93d5d5accb67aa0198078"
+    },
+    {
+      "path": "docs/images/course-scenery-reviewed-sections.mp4",
+      "sha256": "6bf06d258c235b0622675ea8c1e5afebc91473ffcde86f5d91a2117c9ce3d1ed"
+    }
+  ],
+  "assets": [
+    {
+      "path": "docs/site/eiger.webp",
+      "bytes": 51048,
+      "sha256": "c51324aee3470502ee1ba56d44127472b3d38890cdf09f0c5dca38457fc093bc"
+    },
+    {
+      "path": "docs/site/gurten-loop.mp4",
+      "bytes": 2720617,
+      "sha256": "4cce6be4fd5555036c2556c0bb05fbf4cff4feb3b9deb1549bd5da9e177c1efd"
+    },
+    {
+      "path": "docs/site/gurten.webp",
+      "bytes": 83512,
+      "sha256": "a7ef4f56eac7c8d4a9d0d55eec839e0f4b8aa8f9c6789ffbb46342dbda2c9239"
+    },
+    {
+      "path": "docs/site/uetliberg.webp",
+      "bytes": 87160,
+      "sha256": "30d537b4ab207a48bb5021473ec75ad45284010785907642d0a627a0bc529de9"
+    }
+  ]
+}

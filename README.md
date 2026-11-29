@@ -1,5 +1,7 @@
 # MTB Indoor - Bern
 
+[Website](https://mfarre.github.io/mtb-indoor-bern/) · [Get started](docs/simulator.md#build-and-run) · [Development log](DEVELOPMENT_LOG.md)
+
 A personal mountain-bike simulator for Windows, built in Bern for rainy-day training. It connects a smart trainer to local trails, with configurable MTB gears and independent front and rear Bluetooth braking.
 
 I use it to prepare for the Eiger Bike-Challenge and explore braking with my daughter. The project is taking shape as I build it and find things worth trying.
