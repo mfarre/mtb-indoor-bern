@@ -53,6 +53,11 @@ records.json.tmp
 !src/MTBIndoorBern/Scene/courses/eiger-20/world.json
 !src/MTBIndoorBern/Scene/courses/eiger-20/aerial.jpg
 
+# Published Dentenberg runtime geometry and open geodata; original recordings stay excluded
+!src/MTBIndoorBern/Scene/courses/al-dente/route.json
+!src/MTBIndoorBern/Scene/courses/al-dente/world.json
+!src/MTBIndoorBern/Scene/courses/al-dente/aerial.jpg
+
 # Private real-ride recordings and exports
 **/activities/*
 !tools/activities/

@@ -9,7 +9,7 @@ The woodland kit tested around El Tony now also supplies nearby trees and underg
 | Uetliberg | Late-autumn beech with visible branches and retained leaf patches, scattered conifers, low understory and leaf litter. Existing mapped woodland boundaries are retained. |
 | Gurten outside El Tony | Irregular summer broadleaf crowns, leafy saplings, ferns and ground litter. Jump decks, neighbouring trail passes, buildings and branding keepouts remain clear. |
 | Eiger | Summer conifers in wooded sections, with broadleaf variation lower down. Open gravel sections gain low meadow clumps and sparse pale flower heads. Open alpine views remain open. |
-| Dentenberg | Existing autumn woodland and video-informed ground styling, without replacing that work with summer foliage. |
+| [Dentenberg](DENTENBERG.md) | Existing autumn woodland with bundled CC0 ground materials in the public course; the optional private video texture remains local. |
 
 The implementation reuses the pilot's branched broadleaf trees, leaf sprays, saplings and fern shapes. Uetliberg reuses the autumn beech kit from Dentenberg. The summer spruce kit uses tapered trunks, irregular branches and tilted needle sprays. Species and dimensions are visual estimates, **not a tree survey**. No new reference photographs or source videos are included in the repository.
 

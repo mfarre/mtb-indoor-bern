@@ -30,7 +30,7 @@ The balanced Click/keyboard brake cannot cause a front-lock or brake-grab fall b
 
 ## Practice and personal records
 
-**Practise the descent · Dentenberg · forest descent** places you 55 m before the sector starts. It needs the [local Al Dente course assets](simulator.md#courses-and-data), but no sensors, and sends no KICKR commands. Practice uses the same braking and grip as a real ride, with automatic propulsion on flat sections and rises.
+**Practise the descent · Dentenberg · forest descent** places you 55 m before the sector starts. It uses the [included Dentenberg course](DENTENBERG.md), needs no sensors and sends no KICKR commands. Practice uses the same braking and grip as a real ride, with automatic propulsion on flat sections and rises.
 
 **Explore in demo** is an automatic tour at ×1, ×2, ×4 or ×8. It does not score a time or apply corner falls. Lever-triggered skids, front-lock and brake-grab falls still work, using normal riding speed rather than the tour multiplier. Use practice or a real ride to test corner braking.
 
@@ -42,7 +42,7 @@ If a Click disconnects, its held brake input releases and the ride continues wit
 
 ## Verification
 
-Built-in tests cover Click A decoding and release, braking on a −20% slope, gravity starts at 0 W, continuous corner grip, GPS jitter, progressive and abrupt braking, recovery, timing and record persistence. Run `build.ps1 -SelfTest` with the local course data to repeat them. Press/release detection has also been checked with a real right Click 2.
+Built-in tests cover Click A decoding and release, braking on a −20% slope, gravity starts at 0 W, continuous corner grip, GPS jitter, progressive and abrupt braking, recovery, timing and record persistence. Run `build.ps1 -SelfTest` with the included course data to repeat them. Press/release detection has also been checked with a real right Click 2.
 
 The [trail-feel notes](trail-feel.md#verification-and-limits) describe current geometry, camera and handling checks. Earlier zone-based runout timings in historical reports describe the older grip model.
 

@@ -37,7 +37,7 @@ On Windows, install the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotn
 
 Select a course and choose **Explore in demo**. Pause, seek using the elevation profile, resume or speed up to ×8. Demo does not control the trainer.
 
-The public courses are [Gurten](docs/GURTEN.md), [Uetliberg](docs/simulator.md#courses-and-data) and [Eiger Bike Challenge 20 km](docs/EIGER.md). Dentenberg / Al Dente is in the local installation; its personal route and recordings are not distributed.
+All four courses are included: [Dentenberg / Al Dente](docs/DENTENBERG.md), [Gurten](docs/GURTEN.md), [Uetliberg](docs/simulator.md#courses-and-data) and [Eiger Bike Challenge 20 km](docs/EIGER.md). Dentenberg uses processed course data and public ground materials; the owner's original FIT and video remain private.
 
 The local setup uses a Wahoo KICKR CORE, Zwift Click controls and a Garmin HRM-Dual. See the [connection guide](docs/simulator.md#first-connection) for supported inputs and test status. The simulator follows a fixed route; it is an evolving training project, not a validated model of outdoor bike handling.
 

@@ -43,7 +43,7 @@ The implementation is separated into [woodland rendering and materials](../src/M
 
 ## Private references and public materials
 
-The local video-derived `textures/forest-floor.jpg` and existing foliage asset remain separate from the new public material directory. The update does not overwrite the private crop or publish raw footage, extracted frames, FIT files or personal route coordinates.
+The local video-derived `textures/forest-floor.jpg` remains private. The [public Dentenberg course](DENTENBERG.md) includes processed route geometry and uses the public ground materials below; it needs no camera crop. Raw footage, extracted frames and original FIT files are not distributed. The existing beech foliage asset is generated artwork and is already included.
 
 When the local video texture is available, it takes precedence and supplies both colour and a subtle matching bump effect. The renderer does not place an unrelated stock normal map over that photograph. When it is absent, the public colour, normal and roughness maps provide a matching material set. The ground material tiles at approximately 2.1 m. If optional material files cannot load, the existing generated floor remains available; a missing stock texture must not prevent opening the course.
 

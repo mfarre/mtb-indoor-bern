@@ -20,7 +20,7 @@ The shared continuous riding line and independent head/cockpit camera already ap
 
 - [Uetliberg and the remaining Gurten forest](course-vegetation.md) use detailed nearby trees, saplings, ferns and litter from the tested woodland kits.
 - Eiger retains summer alpine views, with improved existing mapped trees, low meadow clumps and near-ground grass detail that fades into the aerial imagery.
-- [Boll-Utzigen](boll-utzigen.md) uses public map outlines and contemporary station photographs for the timber canopy, platforms, tracks, shelter and signs. The personal Dentenberg route remains local.
+- [Boll-Utzigen](boll-utzigen.md) uses public map outlines and contemporary station photographs for the timber canopy, platforms, tracks, shelter and signs. The [processed Dentenberg course](DENTENBERG.md) is now included; the original recording remains local.
 
 These are procedural, photo-informed recreations, not photogrammetry or surveyed tree/station models. Distant terrain and generic buildings remain simplified.
 

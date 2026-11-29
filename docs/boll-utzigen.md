@@ -2,7 +2,7 @@
 
 [Simulator](simulator.md) · [Rendering sources](render-assets.md) · [Development log](../DEVELOPMENT_LOG.md)
 
-Dentenberg's local start now has a recognizable modern station setting: a long timber canopy, paired metre-gauge tracks, staggered outside platforms, a glass waiting shelter, orange seats, blue station signs, overhead wires and an asphalt forecourt. While riding west from the start, the station is on the left. The existing route, elevations, camera path and trainer load are unchanged.
+The start of the [included Dentenberg course](DENTENBERG.md) has a recognizable modern station setting: a long timber canopy, paired metre-gauge tracks, staggered outside platforms, a glass waiting shelter, orange seats, blue station signs, overhead wires and an asphalt forecourt. While riding west from the start, the station is on the left. The existing route, elevations, camera path and trainer load are unchanged.
 
 ![Dentenberg start: previous release and recreated Boll-Utzigen station](images/boll-utzigen-comparison.gif)
 
@@ -16,7 +16,7 @@ The canopy follows the contemporary station, rather than the former roadside sta
 
 Public coordinates come from [OpenStreetMap's north platform](https://www.openstreetmap.org/way/889444204), [south platform](https://www.openstreetmap.org/way/708896392) and adjoining RBS track geometry. The layout was checked against [swisstopo SWISSIMAGE](https://map.geo.admin.ch/#/map?lang=en&center=2608172,1200005&z=11&bgLayer=ch.swisstopo.swissimage). OpenStreetMap data © OpenStreetMap contributors, under the [ODbL](https://www.openstreetmap.org/copyright). Reference access: **29 November 2026**. The imagery acquisition date was not independently established.
 
-The scenery activates only for a Dentenberg course starting near the publicly mapped station access. It is not placed on the repository's unrelated placeholder route. No personal GPS recording is included in these station files.
+The scenery activates only for a Dentenberg course starting near the publicly mapped station access. The public course package starts there and includes the processed riding geometry. The owner's original GPS recording is not included.
 
 ## Scope and limitations
 
@@ -24,7 +24,7 @@ This is an illustrative procedural landmark, not a survey or photogrammetric rec
 
 Generic tree and building extrusions overlapping the station corridor are suppressed, including the solid block previously used for a small shelter. Nearby mapped houses remain. The model covers a short station segment and does not simulate trains, operational signals, barriers or the complete rail underpass. RBS naming identifies the real location and does not imply sponsorship.
 
-Only code-generated geometry and textures are distributed. Reference photographs and aerial imagery used for this landmark review are not copied into the repository. Rails, sleepers, roof elements and repeated furniture are merged by material to keep the additional draw-call count bounded.
+The station geometry and materials are generated in code. Reference photographs are not copied into the repository; the course's SWISSIMAGE orthophoto is included with attribution. Rails, sleepers, roof elements and repeated furniture are merged by material to keep the additional draw-call count bounded.
 
 Run the geometry and placement checks with:
 

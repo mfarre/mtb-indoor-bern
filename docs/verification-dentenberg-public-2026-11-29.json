@@ -1,0 +1,134 @@
+{
+  "date": "2026-11-29",
+  "baseline": "e1494b5069453b8edf963b91452f55193c13e9de",
+  "scope": "Publish the existing processed Dentenberg course without the original FIT/video or private video-derived texture.",
+  "sourceGeometry": {
+    "processedPoints": 2449,
+    "numericRouteAndWorldDataUnchanged": true,
+    "appearanceSegmentsUnchanged": 11,
+    "localSourceFilesUnchanged": 7,
+    "independentReview": "PASS"
+  },
+  "publicBuild": "PASS",
+  "publicSelfTest": "PASS: Dentenberg, Uetliberg, Gurten, Eiger Bike Challenge 20 km; real-ride energy/recording, private checkpoints, failed-save recovery and TCX export; shared bike physics and custom gearing; terrain filtering and calibrated torque ramp; guided calibration success, cancellation and failure cases (fake trainer); profile migration, validation and persistence; route geometry; BLE packet/state recovery and independent Click slots (offline); demo speed, pause/resume, seeking and finish; sector validation, preview, start, reset and teleport guards; braking, grip and personal records.",
+  "sourceSceneFilesMatchedToBuild": 88,
+  "originalRecordingsAndPrivateGroundTextureExcluded": true,
+  "currentCourseMetadataScan": "PASS",
+  "captures": [
+    {
+      "id": "dentenberg-public-start",
+      "mode": "ready",
+      "frames": 50,
+      "errors": [],
+      "distance": 0,
+      "width": 1440,
+      "height": 900,
+      "woodland": {
+        "nearTrees": 96,
+        "nearShrubs": 78,
+        "nearFerns": 17,
+        "totalTrees": 2519,
+        "chunkCount": 91,
+        "limits": {
+          "chunkSize": 64,
+          "treeRadius": 94,
+          "treeBudget": 96,
+          "shrubRadius": 65,
+          "shrubBudget": 110,
+          "fernRadius": 36,
+          "fernBudget": 64,
+          "lateralLimit": 25
+        },
+        "groundSource": "cc0-autumn",
+        "assetsLoaded": 3,
+        "assetFallbacks": [],
+        "prewarmStatus": "complete"
+      }
+    },
+    {
+      "id": "dentenberg-public-demo",
+      "mode": "demo",
+      "frames": 38,
+      "errors": [],
+      "distance": 4318.635738265528,
+      "width": 1440,
+      "height": 900,
+      "woodland": {
+        "nearTrees": 96,
+        "nearShrubs": 76,
+        "nearFerns": 23,
+        "totalTrees": 2519,
+        "chunkCount": 91,
+        "limits": {
+          "chunkSize": 64,
+          "treeRadius": 94,
+          "treeBudget": 96,
+          "shrubRadius": 65,
+          "shrubBudget": 110,
+          "fernRadius": 36,
+          "fernBudget": 64,
+          "lateralLimit": 25
+        },
+        "groundSource": "cc0-autumn",
+        "assetsLoaded": 3,
+        "assetFallbacks": [],
+        "prewarmStatus": "complete"
+      }
+    }
+  ],
+  "audit": {
+    "status": "review-required",
+    "identity": "ed2b31588629a39803c21792f3e891c45cb1ab38633f6e82c8a44291fa84e2e9",
+    "criticalIssues": 0,
+    "reviewNotes": [
+      {
+        "code": "source-not-checked",
+        "message": "Original samples were not supplied; source-noise checks were not run."
+      },
+      {
+        "code": "original-not-verified",
+        "message": "A preserved original GPX and its matching SHA256 have not been verified."
+      },
+      {
+        "code": "inferred-turnarounds",
+        "message": "Inspect near-reversal locations and approach/exit lines; do not interpret them as surveyed bends."
+      },
+      {
+        "code": "tight-turn-at-audit-speed",
+        "message": "The fixed audit speed is too high for some tight turns; inspect moving capture at a realistic speed before changing geometry."
+      }
+    ],
+    "visualReview": "pending"
+  },
+  "files": [
+    {
+      "file": "route.json",
+      "bytes": 184480,
+      "sha256": "60cb4419741f78f0dca7edfd67be09db9d5610124e5fd131f8bdece2891884a6"
+    },
+    {
+      "file": "world.json",
+      "bytes": 4006634,
+      "sha256": "7d67f528b53f4c60e8191f66df0081588fcef66e8f950ba3eff5bf0f271552d0"
+    },
+    {
+      "file": "aerial.jpg",
+      "bytes": 3522842,
+      "sha256": "915394c6259d1e7643ea8632e877e0c91e0c1d36f24afa9635be89cfe52dd02f"
+    },
+    {
+      "file": "appearance.json",
+      "bytes": 2352,
+      "sha256": "dfc8ff3e34e85c4faa6cca8028b89bfd6439882323a9b5987740ecc6406008dd"
+    }
+  ],
+  "screenshot": {
+    "file": "docs/images/dentenberg-public-demo.png",
+    "sha256": "605a2d2c64d6b00c401574d3af9065d108ed80d4dc1154e9c32733352ce85603"
+  },
+  "limitations": [
+    "No new physical-device test or whole-course visual approval.",
+    "The public ground material differs from the private recording-derived texture.",
+    "Processed geographic coordinates are published; original recording/session data are not."
+  ]
+}

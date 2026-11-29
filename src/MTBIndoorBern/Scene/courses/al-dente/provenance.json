@@ -1,0 +1,65 @@
+{
+  "published": "2026-11-29",
+  "course": "Dentenberg / Al Dente",
+  "lengthM": 12237.26,
+  "ascentM": 292,
+  "processedPointCount": 2449,
+  "routeSource": "Owner-authorised processed geometry of the course already used in the simulator.",
+  "routeMethod": "Retain every existing processed distance, coordinate, elevation and gradient value; replace identifying source metadata. Runtime continuous route geometry and trainer smoothing are unchanged.",
+  "geographicData": "The processed route and its geographic origin are public so the course can be reconstructed. Removing recording metadata does not anonymise the route.",
+  "excluded": [
+    "Original FIT/GPX files",
+    "Original action-camera video",
+    "Video-derived forest-floor image",
+    "Recording timestamps and sensor telemetry",
+    "Device identifiers and local file paths",
+    "Personal settings, activities and records"
+  ],
+  "appearanceMethod": "Preserve gameplay surface/width/forest segments. Remove recording date, camera alignment and source-frame metadata. Omit the optional private texture reference so bundled CC0 woodland material and procedural fallback are used.",
+  "imagery": {
+    "source": "SWISSIMAGE © swisstopo",
+    "zoom": 17,
+    "pixels": [
+      4864,
+      3840
+    ],
+    "terms": "https://www.swisstopo.admin.ch/en/terms-of-use-free-geodata-and-geoservices"
+  },
+  "terrain": {
+    "source": "Terrain © swisstopo",
+    "terms": "https://www.swisstopo.admin.ch/en/terms-of-use-free-geodata-and-geoservices"
+  },
+  "mapping": {
+    "source": "© OpenStreetMap contributors",
+    "license": "ODbL 1.0",
+    "url": "https://www.openstreetmap.org/copyright"
+  },
+  "groundMaterial": {
+    "source": "Forest Floor / eye-candy.xyz / Poly Haven",
+    "license": "CC0 1.0",
+    "manifest": "../../assets/dentenberg/sources.json"
+  },
+  "limitations": "A processed indoor course with interpreted vegetation and surface widths, not a surveyed outdoor navigation product.",
+  "files": [
+    {
+      "file": "route.json",
+      "bytes": 184480,
+      "sha256": "60cb4419741f78f0dca7edfd67be09db9d5610124e5fd131f8bdece2891884a6"
+    },
+    {
+      "file": "world.json",
+      "bytes": 4006634,
+      "sha256": "7d67f528b53f4c60e8191f66df0081588fcef66e8f950ba3eff5bf0f271552d0"
+    },
+    {
+      "file": "aerial.jpg",
+      "bytes": 3522842,
+      "sha256": "915394c6259d1e7643ea8632e877e0c91e0c1d36f24afa9635be89cfe52dd02f"
+    },
+    {
+      "file": "appearance.json",
+      "bytes": 2352,
+      "sha256": "dfc8ff3e34e85c4faa6cca8028b89bfd6439882323a9b5987740ecc6406008dd"
+    }
+  ]
+}

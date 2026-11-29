@@ -28,7 +28,7 @@ Nearby trees and undergrowth now use the [extended woodland kit](course-vegetati
 
 | Course | Length | Availability and source |
 | --- | --- | --- |
-| Dentenberg / Al Dente | 12.24 km | Local assets, prepared from a recorded FIT and video references |
+| [Dentenberg / Al Dente](DENTENBERG.md) | 12.24 km | Included; processed recorded route, open geodata and public woodland materials |
 | Uetliberg | 25.75 km | Included; planned GPX through Zurich, Triemli, Uto Kulm and Ringlikon |
 | Gurten | 6.53 km | Included; mapped climb from Il Brunello in Kehrsatz and Gurtentrail descent to Wabern |
 | Eiger Bike Challenge 20 km | 19.48 km | Included; organisers' published GPX around Grindelwald, with three training starts |
@@ -39,7 +39,7 @@ Nearby trees and undergrowth now use the [extended woodland kit](course-vegetati
 
 **Gurten:** [course assets](../src/MTBIndoorBern/Scene/courses/gurten/) use public map data and photographs. The route ends in Wabern and includes a short walking connector at the trail entrance. The [Gurten guide](GURTEN.md) explains the approximate jumps and berms. Their [camera contact effect](trail-feel.md#jump-shape-and-contact) adds no KICKR load; riding physics remains ground-following.
 
-**Dentenberg:** supply `route.json`, `world.json`, `aerial.jpg` and the video-derived ground texture in `Scene/courses/al-dente/` to enable the course. Those assets and the original FIT remain local. [Track Lab](track-lab.md) supports review of the recordings used to prepare its appearance.
+**Dentenberg:** [course assets](../src/MTBIndoorBern/Scene/courses/al-dente/) include the processed route, terrain, orthophoto and appearance annotations. The bundled CC0 woodland material replaces the need for a private video texture. The original FIT, video, ride timestamps and sensor telemetry are not distributed. The [Dentenberg guide](DENTENBERG.md) explains the package and its sources.
 
 **Eiger Bike Challenge 20 km:** [course assets](../src/MTBIndoorBern/Scene/courses/eiger-20/) use the organisers' GPX with Alpine terrain and summer scenery. Choose the full route or one of three starting sectors and continue to the finish. See the [Eiger guide](EIGER.md) for sources and splits.
 
@@ -184,7 +184,7 @@ The [activity guide](activities-strava.md) documents TCX checks and upload limit
 
 ## Sources and credits
 
-- Aerial imagery and elevation: **© swisstopo**, [SWISSIMAGE](https://www.swisstopo.admin.ch/en/orthoimage-swissimage-10) and [map services](https://docs.geo.admin.ch/visualize-data/xyz.html). Local Dentenberg uses a WMTS zoom-17 mosaic at 4864×3840; included Uetliberg uses zoom 16 at 4352×5120; included Gurten uses zoom 17 at 4352×4096. These mosaics do not retain the full native 10 cm resolution.
+- Aerial imagery and elevation: **© swisstopo**, [SWISSIMAGE](https://www.swisstopo.admin.ch/en/orthoimage-swissimage-10) and [map services](https://docs.geo.admin.ch/visualize-data/xyz.html). Included Dentenberg uses a WMTS zoom-17 mosaic at 4864×3840; Uetliberg uses zoom 16 at 4352×5120; Gurten uses zoom 17 at 4352×4096. These mosaics do not retain the full native 10 cm resolution.
 - Woodland and building map data: **© [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)**.
 - Gurtentrail references: [trailnet](https://www.trailnet.ch/de/trails/gurten-trail), [Gurtenpark](https://www.gurtenpark.ch/de-ch/freizeit/downhill-trail), [TRIEBHAUS signage](https://www.triebhaus.ch/projekte/gurtentrail) and [official opening photographs](https://www.trailnet.ch/de/aktuell/recap---opening-gurtentrail-2-0). The [El Tony logo](https://www.eltonymate.com/site/templates/images/El-Tony-Mate-Logo.png) depicts real trail signage and does not imply sponsorship of this app.
 - Three.js: MIT license included at [`Scene/vendor/LICENSE`](../src/MTBIndoorBern/Scene/vendor/LICENSE).

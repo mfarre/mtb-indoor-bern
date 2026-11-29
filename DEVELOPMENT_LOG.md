@@ -4,6 +4,16 @@
 
 This log records completed project milestones, their evidence and their limitations, newest first. Each entry describes the state at that date; the [current guides](docs/README.md) describe the latest behavior. Earlier entries and dated verification reports keep their original results. Planning work is identified explicitly when it has not been implemented or tested.
 
+## 29 November 2026 · Dentenberg is playable from the public repository
+
+**All four courses now ship with the simulator.** Dentenberg includes its processed 12.24 km riding line, terrain, mapped surroundings and SWISSIMAGE orthophoto. A fresh public build can load the course, start from Boll-Utzigen and explore the Al Dente woodland without the owner's original FIT or video. The existing 2,449 route points, gradients and terrain geometry are preserved.
+
+The public woodland uses the bundled CC0 Forest Floor material. The private video-derived texture, original recordings, ride timestamps, telemetry, device identifiers and local source-file paths are excluded. Recording-specific metadata was removed from the current appearance file. A provenance manifest records the distributed assets and their sources; the processed geographic route itself is public with the owner's authorization. Historical entries above/below retain the availability and tests recorded at their dates.
+
+![Dentenberg demo using the public asset package](docs/images/dentenberg-public-demo.png)
+
+The fresh Windows build and full public self-test passed with Dentenberg, Uetliberg, Gurten and Eiger. Welcome/demo captures reported no errors and confirmed the public woodland maps loaded. All 88 source scene files matched the published build; independent review confirmed unchanged riding geometry and absence of original recordings/private ground texture. The course audit has no critical issues; its existing tight-turn and original-source review notes remain, since this packages the established course rather than re-importing the original recording. [Course guide](docs/DENTENBERG.md) · [Verification](docs/verification-dentenberg-public-2026-11-29.json).
+
 ## 29 November 2026 · A concise project homepage
 
 The [public homepage](https://mfarre.github.io/mtb-indoor-bern/) introduces the project with short English copy, actual Gurten footage, simulator captures, the printed brake prototype and Track Lab. It links directly to [simulator setup](docs/simulator.md#build-and-run), [brake assembly and calibration](docs/bluetooth-brakes.md) and the [recording workflow](docs/data-acquisition.md). The responsive static page uses the existing GitHub Pages site and keeps the browser brake tester available.

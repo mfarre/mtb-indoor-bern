@@ -15,7 +15,7 @@
 - [Bike profile, gearing and guided calibration](bike-calibration.md)
 - [Activities, calories and manual Strava export](activities-strava.md)
 - [Braking, grip, practice and personal records](downhill.md)
-- [Gurten](GURTEN.md), [Eiger Bike Challenge 20 km](EIGER.md) and [Uetliberg](simulator.md#courses-and-data)
+- [Dentenberg / Al Dente](DENTENBERG.md), [Gurten](GURTEN.md), [Eiger Bike Challenge 20 km](EIGER.md) and [Uetliberg](simulator.md#courses-and-data)
 - [Dentenberg woodland](dentenberg-visuals.md) and [El Tony rendering and sound](el-tony-pilot.md)
 - [Curves, camera motion, jumps and falls](trail-feel.md)
 
