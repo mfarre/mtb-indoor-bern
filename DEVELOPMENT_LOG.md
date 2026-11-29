@@ -4,6 +4,16 @@
 
 This log records completed project milestones, their evidence and their limitations, newest first. Each entry describes the state at that date; the [current guides](docs/README.md) describe the latest behavior. Earlier entries and dated verification reports keep their original results. Planning work is identified explicitly when it has not been implemented or tested.
 
+## 29 November 2026 · Gradient colours make the climbs easier to read
+
+The elevation profile now colours each section by local gradient, inspired by the profiles shown in [Incyclist](https://www.incyclist.com/#features). Downhill is blue, nearly flat is grey, and climbs progress through green, yellow, orange and red to violet for 15% or steeper ramps. A compact legend explains the bands. Colours come from the continuous riding model; source elevations, trainer load and ride physics are unchanged.
+
+![Uetliberg demo with the coloured elevation profile](docs/images/elevation-profile-uetliberg.png)
+
+Sector markers, the current position and click/keyboard seeking remain visible and functional. The travelled portion uses a brighter outline that preserves the gradient colours. The cached profile includes both endpoints and covers the whole course. [Profile guide and Eiger screenshot](docs/simulator.md#gradient-colours-on-the-elevation-profile).
+
+Verification checked all colour boundaries and every display column on Eiger, Uetliberg, Gurten and the local Dentenberg course against the production sampler. The existing seeking regression passed. The Windows app loaded the Eiger welcome screen and an Uetliberg demo without reported errors; both screenshots above are actual app captures without connected Bluetooth devices. This is a Scene-only update using the existing native executable. [Verification record](docs/verification-elevation-profile-2026-11-29.json).
+
 ## 29 November 2026 · Eiger and Uetliberg review, fuller vegetation and Boll-Utzigen
 
 **Eiger and Uetliberg now have a further moving review of their difficult turns.** One nearly duplicate Eiger sample created a false 21 cm turn radius; the bounded geometry correction restores about 96 cm without changing source points or elevation anchors. Scenery corrections remove a terrain fin between nearby Eiger passes, folded inner road edges and an opposing branch that appeared as a suspended slab. The finish camera also retains its heading when the look-ahead vector reaches zero. Gurten and Dentenberg's riding geometry and road meshes remain unchanged.

@@ -1,0 +1,86 @@
+{
+  "thresholds": "PASS",
+  "courses": [
+    {
+      "course": "eiger-20",
+      "buildMs": 6,
+      "columns": 1300,
+      "bands": 240,
+      "endpoints": "PASS",
+      "continuousGradientMatches": "PASS",
+      "sourceUnchanged": true
+    },
+    {
+      "course": "uetliberg",
+      "buildMs": 3,
+      "columns": 1300,
+      "bands": 352,
+      "endpoints": "PASS",
+      "continuousGradientMatches": "PASS",
+      "sourceUnchanged": true
+    },
+    {
+      "course": "gurten",
+      "buildMs": 3,
+      "columns": 1300,
+      "bands": 207,
+      "endpoints": "PASS",
+      "continuousGradientMatches": "PASS",
+      "sourceUnchanged": true
+    },
+    {
+      "course": "al-dente",
+      "buildMs": 3,
+      "columns": 1300,
+      "bands": 204,
+      "endpoints": "PASS",
+      "continuousGradientMatches": "PASS",
+      "sourceUnchanged": true
+    }
+  ],
+  "seekRegression": "PASS",
+  "physicalDeviceTest": false,
+  "date": "2026-11-29",
+  "baseline": "4efb407e0c9c313c04a77b06bdda9d9ecd11cb20",
+  "scope": "Scene-only elevation-profile colour update. Native executable and ride physics unchanged.",
+  "installation": {
+    "updatedFilesPerTree": 4,
+    "settingsRecordsActivitiesAndPrivateCourseFilesUnchanged": 15,
+    "nativeExecutableUnchanged": true,
+    "files": {
+      "elevation-profile.js": "3d165cf53259072642bb4cea1d7db2893fee7e2edc1151713fee470a0c6b0d1a",
+      "scene.js": "d548c3b2e6677ee663266d818acec55d90b5905abbe97abbd5e5f27f49f9a170",
+      "index.html": "b2116602c8bb11c210a12548c8126a4b814bd1f2f21444e3a8e762d993cf6548",
+      "ride-hud.css": "be11efb8f102c10fa4de7d3db7fb27c630a80dd016589c1e34a0a2e8748cd0cc"
+    }
+  },
+  "captures": [
+    {
+      "image": "docs/images/elevation-profile-eiger.png",
+      "sha256": "6e13f5de530e17ae1af4563dafd03809a1de64c49e74cfd556f92aae739ce1af",
+      "mode": "ready",
+      "frames": 55,
+      "errors": [],
+      "distance": 0,
+      "immersive": false,
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "image": "docs/images/elevation-profile-uetliberg.png",
+      "sha256": "4235ef3c5c6a5b0dc2f28da5bef6472a1cefabd8f3a5fdd5ef3126a288b5807b",
+      "mode": "demo",
+      "frames": 29,
+      "errors": [],
+      "distance": 11870.094117863418,
+      "immersive": false,
+      "width": 1440,
+      "height": 900
+    }
+  ],
+  "limitations": [
+    "Screenshots demonstrate actual Windows HUD rendering; they are not performance benchmarks.",
+    "No new physical-device test; demo capture does not search for or control Bluetooth devices.",
+    "Threshold colours refer to local gradient, not smoothed/scaled KICKR load."
+  ]
+}

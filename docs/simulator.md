@@ -126,6 +126,16 @@ Mouse shifting applies only to a click on the 3D scene. Buttons, menus, the map,
 
 The left stream ignores mirrored right-side `+`, `A` and `B` events, so a single physical press cannot shift twice through both connections. Right `B` remains available as a one-controller fallback.
 
+## Gradient colours on the elevation profile
+
+The profile shows local course gradient with a compact legend: blue below −1%, grey from −1% to below 1%, then green (1–4%), yellow (4–7%), orange (7–10%), red (10–15%) and violet (15%+). Upper boundaries belong to the next band. Colours use the same continuous route sampler as the ride; they describe the local slope, not the smoothed or scaled KICKR load.
+
+![Eiger course selection with gradient colours and sector boundaries](images/elevation-profile-eiger.png)
+
+The white vertical line marks the current position, and a brighter outline shows the part travelled from the chosen start. Numbered sector boundaries remain visible. Demo seeking, including while paused, keeps the same distance mapping. Focus view hides the profile as before; choose **Show details** to restore it.
+
+The visual idea was inspired by the coloured profiles shown on [Incyclist's features page](https://www.incyclist.com/#features). This is an independent implementation with the thresholds above; no Incyclist code or images are included.
+
 ## Calories and saved activities
 
 **EST. KCAL** estimates exercise calories from measured power at an assumed 24% cycling efficiency. Pauses, missing data, resting metabolism, demo and practice do not add calories.

@@ -3,6 +3,7 @@ import {ForestRenderer} from './forest.js';
 import {setupTrail,updateTrail} from './trail-ui.js';
 import {addTrailMarkers} from './trail-markers.js';
 import {setupProfileSeek,updateProfileSeek} from './profile-seek.js';
+import {buildElevationProfile,drawElevationProfile,setupGradeLegend} from './elevation-profile.js';
 import {setupBikeSettings,updateBikeSettings} from './bike-settings.js';
 import {setupCourseSectors,updateCourseSectors,drawSectorProfile} from './course-sectors.js';
 import {setupMouseShifting} from './ride-input.js';
@@ -46,6 +47,7 @@ const toolbar=setupRideToolbar(action=>{clearBrake();send(action);},document,cle
 $('bike-settings').onclick=()=>bikeSettings.open();
 bridge?.addEventListener('message',event=>{if(event.data?.type==='open-profile')bikeSettings.open();else if(event.data?.type==='bike-profile'||event.data?.type==='calibration')updateBikeSettings(event.data);});
 setupProfileSeek($('profile'),send,()=>state,()=>course);
+setupGradeLegend($('profile-legend'));
 bridge?.addEventListener('message',event=>{
  if(event.data?.type==='state'){
   if(!timeline.push(event.data,performance.now()))return;
@@ -105,7 +107,7 @@ function refreshBrakeHud(){
 function pointAt(d){
  const ps=course.points;d=THREE.MathUtils.clamp(d,0,course.length);let l=0,r=ps.length-1;while(r-l>1){const m=(l+r)>>1;if(ps[m].d<=d)l=m;else r=m;}const a=ps[l],b=ps[r],t=(d-a.d)/(b.d-a.d);return new THREE.Vector3(THREE.MathUtils.lerp(a.x,b.x,t),THREE.MathUtils.lerp(a.y,b.y,t),THREE.MathUtils.lerp(a.z,b.z,t));
 }
-let mapBounds,profileBounds;
+let mapBounds,elevationProfile;
 function drawMap(){
  const canvas=$('map'),c=canvas.getContext('2d'),w=canvas.width,h=canvas.height;c.clearRect(0,0,w,h);
  const b=mapBounds,scale=Math.min((w-45)/(b.maxX-b.minX),(h-35)/(b.maxZ-b.minZ));const x=v=>w/2+(v-(b.minX+b.maxX)/2)*scale,z=v=>h/2+(v-(b.minZ+b.maxZ)/2)*scale;
@@ -115,10 +117,11 @@ function drawMap(){
  const p=pointAt(state.distance);c.beginPath();c.fillStyle='#d1ef912d';c.arc(x(p.x),z(p.z),15,0,Math.PI*2);c.fill();c.beginPath();c.fillStyle='#d7f6a0';c.arc(x(p.x),z(p.z),6,0,Math.PI*2);c.fill();c.strokeStyle='#15271d';c.lineWidth=3;c.stroke();c.fillStyle='#bdc9b2';c.font='16px Segoe UI';c.fillText('N ↑',w-45,20);
 }
 function drawProfile(){
- const canvas=$('profile'),c=canvas.getContext('2d'),w=canvas.width,h=canvas.height;c.clearRect(0,0,w,h);
- const x=d=>d/course.length*w,y=alt=>h-7-(alt-profileBounds.min)/(profileBounds.max-profileBounds.min)*(h-18);
- c.beginPath();c.moveTo(0,h);for(let i=0;i<course.points.length;i+=4){const p=course.points[i];c.lineTo(x(p.d),y(p.alt));}c.lineTo(w,h);c.closePath();c.fillStyle='#99b87530';c.fill();c.strokeStyle='#adc78d';c.lineWidth=2;c.stroke();
- const px=x(state.distance),sx=x(state.startDistance??0);c.save();c.beginPath();c.rect(sx,0,Math.max(0,px-sx),h);c.clip();c.fillStyle='#b7db8350';c.fill();c.restore();drawSectorProfile(c,w,h,course.length,info.sectors,state.startSector);c.strokeStyle='#d7f69b';c.lineWidth=3;c.beginPath();c.moveTo(px,4);c.lineTo(px,h);c.stroke();
+ const canvas=$('profile'),c=canvas.getContext('2d'),w=canvas.width,h=canvas.height;
+ drawElevationProfile(c,elevationProfile,w,h,state.distance,state.startDistance??0);
+ drawSectorProfile(c,w,h,course.length,info.sectors,state.startSector);
+ const px=Math.max(0,Math.min(1,state.distance/course.length))*w;
+ c.strokeStyle='#ffffff';c.lineWidth=3;c.beginPath();c.moveTo(px,4);c.lineTo(px,h);c.stroke();
 }
 
 function animate(now){
@@ -148,8 +151,9 @@ try{
  for(const c of catalog){const option=document.createElement('option');option.value=c.id;option.textContent=c.name;$('course-choice').append(option);}$('course-choice').value=info.id;setupCourseSectors(info,send);
  [course,world]=await Promise.all([fetch(`./${info.folder}/route.json`).then(r=>{if(!r.ok)throw Error('Route data not found');return r.json();}),fetch(`./${info.folder}/world.json`).then(r=>{if(!r.ok)throw Error('Terrain data not found');return r.json();})]);
  $('world').setAttribute('aria-label','3D course: '+info.name);document.querySelectorAll('.profile-axis span').forEach((el,i)=>el.textContent=i===0?'0':format(course.length/1000*i/4,i===4?2:1)+' km');$('course-name').textContent=info.name;$('course-description').textContent=info.description;$('map-title').textContent=info.name.toUpperCase()+' / RIDE 01';$('course-km').textContent=format(course.length/1000,2);$('total-km').textContent='/ '+format(course.length/1000,2)+' km';$('course-ascent').textContent=format(course.ascent);
- const xs=course.points.map(p=>p.x),zs=course.points.map(p=>p.z),alts=course.points.map(p=>p.alt);mapBounds={minX:Math.min(...xs),maxX:Math.max(...xs),minZ:Math.min(...zs),maxZ:Math.max(...zs)};profileBounds={min:Math.min(...alts)-10,max:Math.max(...alts)+10};
+ const xs=course.points.map(p=>p.x),zs=course.points.map(p=>p.z);mapBounds={minX:Math.min(...xs),maxX:Math.max(...xs),minZ:Math.min(...zs),maxZ:Math.max(...zs)};
  for(let i=0;i<course.points.length-1;i++){const a=course.points[i],b=course.points[i+1];gradeError=Math.max(gradeError,Math.abs(a.grade-(b.y-a.y)/Math.hypot(b.x-a.x,b.z-a.z)*100));}if(gradeError>.002)throw Error('The gradient does not match the course geometry.');
  course=prepareRoute(course);
+ elevationProfile=buildElevationProfile(course,$('profile').width);
  engine=new ForestRenderer($('world'),course,world,info);engine.setElTonyPilotEnabled(new URLSearchParams(location.search).get('pilot')!=='off');await engine.initialize();$('course-highlight').hidden=!engine.gurtenFeatures?.branding;$('loading').style.display='none';refreshHud();lastStats=performance.now();send('ready');requestAnimationFrame(animate);
 }catch(e){fail(e);}
