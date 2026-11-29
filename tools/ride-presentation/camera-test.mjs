@@ -17,6 +17,14 @@ close(physicalSpeedMps({demo:true,practice:true,demoSpeed:8,speed:36}),10);
 for(const value of [NaN,Infinity,-3])assert.equal(physicalSpeedMps({speed:value}),0);
 
 const straight=turn(),positiveTurn=turn(.025),negativeTurn=turn(-.025);
+// Clamped look-ahead at the finish has zero length. Preserve the final route
+// tangent rather than treating atan2(0,0) as an instruction to look north.
+for(const direction of [1,-1]){
+ const route=turn(direction*.025),end=riderCameraTargets(route,route.length,{speed:8});
+ const before=riderCameraTargets(route,route.length-.0001,{speed:8});
+ close(end.heading,end.bodyHeading);
+ assert.ok(Math.abs(Math.atan2(Math.sin(end.heading-before.heading),Math.cos(end.heading-before.heading)))<.0001,'the finish cannot introduce a last-frame yaw kick');
+}
 const baseline=riderCameraTargets(straight,80,{speed:10});
 close(baseline.heading,0);close(baseline.roll,0);close(baseline.bikeYaw,0);close(baseline.eyeBob,0);
 assert.ok(baseline.fov>67&&baseline.fov<70);

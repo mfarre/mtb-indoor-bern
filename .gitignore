@@ -58,3 +58,4 @@ records.json.tmp
 !tools/activities/
 !tools/activities/**
 *.tcx
+!docs/images/course-scenery-reviewed-sections.mp4

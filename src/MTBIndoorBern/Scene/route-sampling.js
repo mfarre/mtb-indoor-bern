@@ -1,6 +1,6 @@
 // Deterministic parity with RouteGeometry.cs. The recorded distance axis stays
 // unchanged so sectors, photos and built features retain their original anchors.
-export const ROUTE_GEOMETRY_VERSION=3;
+export const ROUTE_GEOMETRY_VERSION=4;
 const cache=new WeakMap(),norm=(x,z)=>Math.sqrt(x*x+z*z);
 function segment(ds,d){let lo=0,hi=ds.length-1;while(hi-lo>1){const mid=Math.floor((lo+hi)/2);if(ds[mid]<=d)lo=mid;else hi=mid;}return lo;}
 function grid(source,length,step){const values=new Set(source);for(let d=0;d<length;d+=step)values.add(d);values.add(length);const result=[];for(const value of [...values].sort((a,b)=>a-b))if(!result.length||value-result.at(-1)>1e-6)result.push(value);result[result.length-1]=length;return result;}
@@ -24,7 +24,10 @@ function horizontalPath(source,hints=null){
  if(hints!==null&&(typeof hints!=='object'||Array.isArray(hints)||hints.version!==1||('compoundTurns'in hints&&!Array.isArray(hints.compoundTurns))||turns.length>16))throw Error('Invalid course geometry hints.');
  for(const h of turns){if(!h||!['from','to','radius','maxDeviation'].every(k=>Number.isFinite(h[k]))||h.from<=0||h.to>=source.at(-1).d||h.to<=h.from||h.to-h.from>200||h.from<=lastTo||h.radius<.5||h.radius>50||h.maxDeviation<=0||h.maxDeviation>10||typeof h.reason!=='string'||!h.reason.trim()||!source.some(p=>p.d===h.from)||!source.some(p=>p.d===h.to))throw Error('Invalid course compound-turn hint.');anchors.add(h.from);anchors.add(h.to);lastTo=h.to;}
  const vertices=[];
- for(const point of source){const next={d:point.d,p:[point.x,point.z]};while(vertices.length>=2){if(anchors.has(vertices.at(-1).d))break;const a=vertices.at(-2).p,b=vertices.at(-1).p,u=sub(b,a),v=sub(next.p,b);if(Math.abs(cross(u,v))>1e-7*Math.max(1,len(sub(next.p,a)))||dot(u,v)<0)break;vertices.pop();}vertices.push(next);}
+ // Millimetre-rounded straight samples beside a retained GPX corner must not
+ // squeeze its fillet. Preserve all source/elevation anchors; collapse only
+ // horizontal redundancy with a <25 cm leg, <=2 mm error and <0.02 rad turn.
+ for(const point of source){const next={d:point.d,p:[point.x,point.z]};while(vertices.length>=2){if(anchors.has(vertices.at(-1).d))break;const a=vertices.at(-2).p,b=vertices.at(-1).p,u=sub(b,a),v=sub(next.p,b),area=Math.abs(cross(u,v)),chord=len(sub(next.p,a)),forward=dot(u,v),redundant=Math.min(len(u),len(v))<.25&&area<=.002*chord&&Math.abs(Math.atan2(cross(u,v),forward))<.02;if((area>1e-7*Math.max(1,chord)&&!redundant)||forward<0)break;vertices.pop();}vertices.push(next);}
  const count=vertices.length,original=vertices.slice(),sourceDs=original.map(p=>p.d);
  const raw=d=>{const i=segment(sourceDs,d),t=(d-original[i].d)/(original[i+1].d-original[i].d);return add(original[i].p,mul(sub(original[i+1].p,original[i].p),t));};
  for(let i=2;i<count-2;i++){

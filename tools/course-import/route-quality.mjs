@@ -130,7 +130,9 @@ export async function writeCourseAudit({courseDirectory,reportDirectory,workDire
  const manifest=workDirectory?await optionalJson(path.join(workDirectory,'manifest.json')):null;
  let sourceEvidence={status:'missing'};
  if(workDirectory&&manifest){try{const original=await fs.readFile(path.join(workDirectory,'original.gpx'));const actual=hash(original);sourceEvidence={status:actual===manifest.inputSha256?'verified':'mismatch',sha256:actual,expectedSha256:manifest.inputSha256};}catch(error){if(error.code!=='ENOENT')throw error;}}
- const modelHashes={};for(const name of ['route-sampling.js','rider-camera.js','gurten-features.js'])modelHashes[name]=hash(await fs.readFile(new URL(`../../src/MTBIndoorBern/Scene/${name}`,import.meta.url)));
+ // Visible road footprints and switchback terrain can change without altering
+ // the riding centreline. Such changes also invalidate an earlier video review.
+ const modelHashes={};for(const name of ['route-sampling.js','rider-camera.js','gurten-features.js','road-ribbon.js','alpine-ground.js'])modelHashes[name]=hash(await fs.readFile(new URL(`../../src/MTBIndoorBern/Scene/${name}`,import.meta.url)));
  for(const name of ['fetch_gpx.py','build_course.mjs','route-quality.mjs'])modelHashes[`import/${name}`]=hash(await fs.readFile(new URL(name,import.meta.url)));
  const report=auditCourse(course,{rawInput,features,speedMps,modelHashes,sourceEvidence});
  if(sourceEvidence.status==='mismatch'){report.issues.push({severity:'critical',code:'original-hash-mismatch',message:'Preserved GPX differs from its import manifest.'});report.status='blocked';}

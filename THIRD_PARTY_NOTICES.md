@@ -18,6 +18,7 @@ Included resources retain their original licences and attribution. The Dentenber
 | `Scene/assets/dentenberg/forest_floor_*_1k.jpg` | [Forest Floor](https://polyhaven.com/a/forest_floor), eye-candy.xyz / Poly Haven | [CC0 1.0](https://polyhaven.com/license); diffuse, OpenGL normal and roughness material maps |
 | Terrain in `world.json` | swisstopo elevation data | swisstopo Open Government Data terms, with attribution |
 | Forests, buildings and derived mapping in `world.json` | © OpenStreetMap contributors | Open Database License (ODbL) 1.0 for data derived from OpenStreetMap |
+| Public station/track coordinates in `Scene/boll-station-profile.js` | © OpenStreetMap contributors; [Boll-Utzigen sources and reconstruction scope](docs/boll-utzigen.md) | ODbL 1.0 applies to the map-derived data; reference photographs are not redistributed |
 | WebView2 | Microsoft.Web.WebView2 1.0.4314.35 | Microsoft terms; restored from NuGet |
 
 References:

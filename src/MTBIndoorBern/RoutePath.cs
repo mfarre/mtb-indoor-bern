@@ -67,7 +67,14 @@ internal sealed class RoutePath
             {
                 if (anchors.Contains(vertices[^1].D)) break;
                 var a = vertices[^2].P; var b = vertices[^1].P; var u = b - a; var v = next.P - b;
-                if (Math.Abs(V.Cross(u, v)) > 1e-7 * Math.Max(1, (next.P - a).Length) || V.Dot(u, v) < 0) break;
+                // A retained GPX corner can lie centimetres before a regular
+                // sample. Millimetre coordinate rounding must not make that
+                // redundant straight sample squeeze the preceding turn radius.
+                // Only a sub-25 cm leg within 2 mm and 0.02 rad qualifies;
+                // source/elevation anchors remain in RouteGeometry unchanged.
+                double cross = V.Cross(u, v), area = Math.Abs(cross), chord = (next.P - a).Length, forward = V.Dot(u, v);
+                bool redundant = Math.Min(u.Length, v.Length) < .25 && area <= .002 * chord && Math.Abs(Math.Atan2(cross, forward)) < .02;
+                if ((area > 1e-7 * Math.Max(1, chord) && !redundant) || forward < 0) break;
                 vertices.RemoveAt(vertices.Count - 1);
             }
             vertices.Add(next);

@@ -68,6 +68,17 @@ internal static class RouteGeometryTests
             for (int i = 0; i < actual.Length; i++) Near(actual[i], expected[i], 1e-8, "host/browser golden fixture parity");
         }
         }
+        var shortLegJson = cases.First(c => c.TryGetProperty("name", out var name) && name.GetString() == "eiger-rounded-short-leg").GetProperty("course").GetRawText();
+        foreach (int mirror in new[] { 1, -1 })
+        {
+            var input = JsonSerializer.Deserialize<Course>(shortLegJson, new JsonSerializerOptions { PropertyNameCaseInsensitive = true })!;
+            foreach (var p in input.Points) p.X *= mirror;
+            var saved = JsonSerializer.Serialize(input.Points); double maximum = 0;
+            for (double d = 30; d < 50; d += .001) maximum = Math.Max(maximum, Math.Abs(input.FrameAt(d).SignedCurvature));
+            Check(maximum > .5 && maximum < 1.05, "real Eiger corner retains its turn without a false21cm radius from a redundant11cm leg");
+            foreach (var p in input.Points) { Near(input.At(p.D).Y, p.Y, 1e-8, "short-leg correction preserves height anchors"); Near(input.At(p.D).Alt, p.Alt, 1e-8, "short-leg correction preserves altitude anchors"); }
+            Check(saved == JsonSerializer.Serialize(input.Points), "short-leg correction never edits source coordinates or chainage");
+        }
         var compoundJson = cases.First(c => c.GetProperty("course").TryGetProperty("geometryHints", out _)).GetProperty("course").GetRawText();
         Course Compound() => JsonSerializer.Deserialize<Course>(compoundJson, new JsonSerializerOptions { PropertyNameCaseInsensitive = true })!;
         var compound = Compound(); var unmodified = Compound(); unmodified.GeometryHints = null;

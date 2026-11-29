@@ -8,6 +8,8 @@ I use it to prepare for the Eiger Bike-Challenge and explore braking with my dau
 
 *Gurten, from the current renderer. [38-second preview of Dentenberg and Gurten](docs/images/trail-feel-reviewed-sections.mp4).*
 
+The latest scenery pass extends the [woodland kit to Uetliberg, Eiger and Gurten](docs/course-vegetation.md), with a [recreated Boll-Utzigen station start](docs/boll-utzigen.md) for Dentenberg. [Course and camera review](docs/course-scenery-review.md).
+
 ## Three parts
 
 | Part | What it does | Guide |

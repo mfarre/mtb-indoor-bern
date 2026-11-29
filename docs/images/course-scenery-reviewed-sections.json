@@ -1,0 +1,49 @@
+{
+  "method": "Production renderer frames resampled to12fps for the montage; not a real-time performance measurement. Silent.",
+  "seconds": 28.0,
+  "width": 960,
+  "height": 596,
+  "sections": [
+    {
+      "course": "al-dente",
+      "label": "DENTENBERG / BOLL-UTZIGEN",
+      "startMeters": 0,
+      "speedMps": 3,
+      "captureFps": 10,
+      "travelMode": "chainage",
+      "clipStartSeconds": 0,
+      "clipSeconds": 6
+    },
+    {
+      "course": "uetliberg",
+      "label": "UETLIBERG / AUTUMN WOODLAND",
+      "startMeters": 11850,
+      "speedMps": 5,
+      "captureFps": 10,
+      "travelMode": "chainage",
+      "clipStartSeconds": 0,
+      "clipSeconds": 6
+    },
+    {
+      "course": "eiger-20",
+      "label": "EIGER / SUMMER MEADOWS",
+      "startMeters": 8800,
+      "speedMps": 6,
+      "captureFps": 10,
+      "travelMode": "chainage",
+      "clipStartSeconds": 0,
+      "clipSeconds": 6
+    },
+    {
+      "course": "eiger-20",
+      "label": "EIGER / SUPPORTED SWITCHBACK",
+      "startMeters": 9363,
+      "speedMps": 1.5,
+      "captureFps": 12,
+      "travelMode": "physical",
+      "clipStartSeconds": 8,
+      "clipSeconds": 10
+    }
+  ],
+  "sha256": "6bf06d258c235b0622675ea8c1e5afebc91473ffcde86f5d91a2117c9ce3d1ed"
+}

@@ -22,6 +22,8 @@ The interface is in English. Dated screenshots may predate newer controls.
 - Local workout recording, estimated calories and TCX export for manual upload to Strava.
 - Demo exploration at ×1, ×2, ×4 or ×8 without trainer control.
 
+Nearby trees and undergrowth now use the [extended woodland kit](course-vegetation.md) on Uetliberg, Eiger and Gurten. Dentenberg starts beside a [recreated Boll-Utzigen station](boll-utzigen.md). [Course and camera review](course-scenery-review.md) records the tested sections and remaining approximation limits.
+
 ## Courses and data
 
 | Course | Length | Availability and source |

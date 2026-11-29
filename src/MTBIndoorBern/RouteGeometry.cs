@@ -7,7 +7,7 @@ internal sealed record RouteFrame(RoutePoint Point, double TangentX, double Tang
 // renumbered: photos, sector starts and constructed jumps retain their anchors.
 internal sealed class RouteGeometry
 {
-    public const int Version = 3;
+    public const int Version = 4;
     private readonly RoutePath path;
     private readonly Axis height, altitude;
     private readonly double[] arc, arcDistances;

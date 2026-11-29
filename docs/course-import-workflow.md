@@ -20,7 +20,7 @@ The generic builder uses its existing 5 m sampling and approximately 40 m altitu
 - Geometry version, module hashes, actual displacement and inferred-turnaround decisions. A modeled turnaround is an interpretation, not a survey claim.
 - Finite/increasing chainage, continuous position/tangent joins, rendering density, elevation anchors and grade consistency.
 - Route and camera yaw at a stated physical speed, with chainages to inspect in moving captures.
-- A review identity tying all evidence to this source, route, feature set, production code and diagnostic speed.
+- A review identity tying all evidence to this source, route, feature set, production curve/camera code, road-ribbon and alpine-ground modules, and diagnostic speed. A renderer-only change invalidates earlier video approval even when motion metrics are unchanged.
 
 Do not flatten a legitimate hairpin to make a metric look better. A high yaw rate at 28.8 km/h can simply mean the corner needs a slower approach. Alternating turns can be a real S-bend. Invalid coordinates, degenerate route geometry and discontinuous joins are failures; uncertain source data and tight continuous turns are review items.
 
@@ -56,3 +56,13 @@ The script does not watch the captures or approve publication. Publish the cours
 The November 2026 ride-quality work exposed problems that static previews did not reveal: clipped dense smoothing could introduce countersteering around sparse GPS vertices; forced camera following could produce unnatural jump movement; a fixed per-frame contact tolerance changed behaviour with frame rate. The shared sampler, physical-distance audit, camera/contact regression tests and review template keep those findings available to every later import.
 
 Useful offline checks are `tools/course-import/route-quality.test.mjs`, `src/MTBIndoorBern/Scene/route-sampling.test.mjs`, `tools/ride-presentation/camera-test.mjs` and `tools/ride-presentation/contact-test.mjs`. Full build/self-tests and a moving visual review remain part of release validation.
+
+The Eiger/Uetliberg follow-up adds three checks to every future review:
+
+- A retained GPX corner can sit centimetres from a regular resampling point. Millimetre coordinate rounding can make the latter look like a second corner and force an implausibly small riding radius. Geometry version 4 collapses only horizontal redundancy with a leg shorter than 25 cm, at most 2 mm of lateral error and less than 0.02 radians of deflection; all original source and elevation anchors remain intact. Eiger's km 16.135 case is mirrored in Windows and browser regression fixtures. Inspect the actual path and preserve genuine short turns.
+- A road ribbon can fold through itself when its half-width exceeds the corner radius, even when the riding line and camera are continuous. Check projected triangle orientation and moving views through both directions of a tight turn. The renderer now tapers the inner shoulder before and after that bend on the reviewed Eiger and Uetliberg courses, retaining the centreline and outer shoulder. Other courses keep their previous road footprint until separately reviewed. `tools/ride-presentation/ribbon-test.mjs` covers real Eiger/Uetliberg cases and unchanged control sections.
+- Choosing terrain elevation from the single nearest road branch can create a wall between switchbacks at different heights. Eiger uses a continuous blend of road-to-terrain height corrections with a continuous clearance envelope. `tools/eiger-import/ground-test.mjs` checks the former seam and actual 2 m ground triangles against the road. This is a presentation correction; it must not edit the course profile or trainer load.
+
+Retain rejected captures as private working evidence. A zero-error geometry audit or a successful triangle test does not replace watching the corrected turn, including its approach, apex and exit.
+
+A nearby raised road slab can also be a legitimate incoming switchback arm, rather than an unwanted duplicate. Identify its source chainage before hiding anything. In the reviewed Eiger example, the two map-inferred road widths overlapped and their flat shoulders floated above the slope. The bounded presentation correction keeps both arms visible, narrows only their facing footprints where necessary, and fades the shoulders into the existing ground. The riding centreline and elevation remain unchanged. `tools/eiger-import/road-support-test.mjs` checks the actual generated road mesh, including both opposing edges and every centre row in that example.

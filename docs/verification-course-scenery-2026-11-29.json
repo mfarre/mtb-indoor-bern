@@ -1,0 +1,1377 @@
+{
+  "date": "2026-11-29",
+  "baselineCommit": "14a6e55590ce977ca0c6f0c8e7fbf262e12bd816",
+  "previousRendererCommit": "ee1449270bb9a2652571579b276b195238147bcb",
+  "scope": "Eiger and Uetliberg selected route/camera reviews, remaining-course vegetation, and Boll-Utzigen station at the local Dentenberg start.",
+  "nativeBuildsAndSelfTests": {
+    "public": {
+      "result": "PASS",
+      "reportSha256": "f2cb6625f8904c32e8870409ad3e7876f58ead329b72a68cd5c12025d2d36a1d",
+      "summary": "PASS: Uetliberg, Gurten, Eiger Bike Challenge 20 km; real-ride energy/recording, private checkpoints, failed-save recovery and TCX export; shared bike physics and custom gearing; terrain filtering and calibrated torque ramp; guided calibration success, cancellation and failure cases (fake trainer); profile migration, validation and persistence; route geometry; BLE packet/state recovery and independent Click slots (offline); demo speed, pause/resume, seeking and finish; sector validation, preview, start, reset and teleport guards; braking, grip and personal records."
+    },
+    "personal": {
+      "result": "PASS",
+      "reportSha256": "ba404a1c4a8462fc3c4a13a54ae0f221b13b80cefa1390864dabe3e9b9556f74",
+      "summary": "PASS: Dentenberg, Uetliberg, Gurten, Eiger Bike Challenge 20 km; real-ride energy/recording, private checkpoints, failed-save recovery and TCX export; shared bike physics and custom gearing; terrain filtering and calibrated torque ramp; guided calibration success, cancellation and failure cases (fake trainer); profile migration, validation and persistence; route geometry; BLE packet/state recovery and independent Click slots (offline); demo speed, pause/resume, seeking and finish; sector validation, preview, start, reset and teleport guards; braking, grip and personal records."
+    }
+  },
+  "browserChecks": [
+    {
+      "test": "src/MTBIndoorBern/Scene/route-sampling.test.mjs",
+      "sha256": "441c20d23b8b81c95ac63fd775c2e660c33031def09333f7bd58a8e174cd110a",
+      "exitCode": 0
+    },
+    {
+      "test": "tools/ride-presentation/vegetation-test.mjs",
+      "sha256": "916de714e2b153f8839ef25624903f5c57662e43daaaf33d57a0438ef87ad629",
+      "exitCode": 0
+    },
+    {
+      "test": "tools/ride-presentation/boll-station-test.mjs",
+      "sha256": "2c2aab521aba75a1f6866b6359988037f732d276d2a5bbb106700c07ed57fe65",
+      "exitCode": 0
+    },
+    {
+      "test": "tools/eiger-import/ground-test.mjs",
+      "sha256": "6d5ed177638785832a17cc81d99df9a2d8755b96f22c814412d1cd0e243bf5ec",
+      "exitCode": 0
+    },
+    {
+      "test": "tools/eiger-import/road-support-test.mjs",
+      "sha256": "0f1f61057072d61eea8f6712d98f3c14a6f1a37f42bb9162ccfd5b5eb1e8b8c6",
+      "exitCode": 0
+    },
+    {
+      "test": "tools/ride-presentation/ribbon-test.mjs",
+      "sha256": "833f898436bad501fce9b95616c8b685a8187c7f527b82ce459d72dce4828ea3",
+      "exitCode": 0
+    },
+    {
+      "test": "tools/ride-presentation/camera-test.mjs",
+      "sha256": "02de918e1fca97bbf2ddd7a8a7b27e3298181d4d6e66707c78ffadbb4c4d1ed2",
+      "exitCode": 0
+    },
+    {
+      "test": "tools/ride-presentation/contact-test.mjs",
+      "sha256": "73a310313eef6745a7b00a84cd12a7c57f26ad8844b5aa1e6cd62b0f8d962f47",
+      "exitCode": 0
+    },
+    {
+      "test": "tools/ride-presentation/brake-test.mjs",
+      "sha256": "565e9af191047d9a7357b802550c5080b9e98f1eedc88219a3e9cb9e9b44a68d",
+      "exitCode": 0
+    },
+    {
+      "test": "tools/ride-presentation/test.mjs",
+      "sha256": "c89b3f6a560a7d41ea6361dbf35f217975d0eba2b6d6b42e040446d917cf7dbf",
+      "exitCode": 0
+    },
+    {
+      "test": "tools/ride-presentation/controls-test.mjs",
+      "sha256": "fcf55c250efd15b845b595fcfc32afcb230b6f627d56d84a8965f54d79a5f10a",
+      "exitCode": 0
+    },
+    {
+      "test": "tools/gurten/verify-pilot.mjs",
+      "sha256": "43193b3ac39b7c60a1999402b55668ee9cec7702a08b5e8eaa5073ada27a6e0c",
+      "exitCode": 0
+    },
+    {
+      "test": "tools/gurten/verify-features.mjs",
+      "sha256": "83dc9ae765531bf4876901e140cc005576b755c223300fba6b3247f522a6d402",
+      "exitCode": 0
+    },
+    {
+      "test": "tools/gurten/verify-terrain.mjs",
+      "sha256": "ccf72f21bb891b7f880b9cc157fec90207891c608f7a5763953bbe6fa0f5c0cd",
+      "exitCode": 0
+    },
+    {
+      "test": "tools/dentenberg/verify-woodland.mjs",
+      "sha256": "8b7681f454e1186df837d0654f6006defdf26d13e75c4bc551bd39474095ec2a",
+      "exitCode": 0
+    },
+    {
+      "test": "tools/render-comparison/pacing.test.mjs",
+      "sha256": "8aed09110117b7032391dec66640c26cd0fc461909709a3ffe08882983e8a168",
+      "exitCode": 0
+    },
+    {
+      "test": "tools/course-import/route-quality.test.mjs",
+      "sha256": "5f7b08e67b32f7e58c08b573d80cd87969eba0fd1a09be6abe89ab286c6caf60",
+      "exitCode": 0
+    },
+    {
+      "test": "src/MTBIndoorBern/Scene/ride-toolbar.test.mjs",
+      "sha256": "63cf7b5fdc22cca93b0892674a45785af828e5a97468a0356d64f8279642f477",
+      "exitCode": 0
+    },
+    {
+      "test": "tools/ride-input/test.mjs",
+      "sha256": "4a8cf524c895cfac7669df999c327b4bfaa619bd001ba0457ed69917ab71ba01",
+      "exitCode": 0
+    },
+    {
+      "test": "tools/ride-input/brake-test.mjs",
+      "sha256": "c4f07be6976d008b93cffd6d994066cb1b5f4d6c0460dd9324a58df39cc7d572",
+      "exitCode": 0
+    },
+    {
+      "test": "tools/ride-audio/test.mjs",
+      "sha256": "9cdab1eaefe7cd76512e5fb8643ab3800f9ff9b32e103f9352e288cc6e1a7d29",
+      "exitCode": 0
+    },
+    {
+      "test": "tools/activities/test.mjs",
+      "sha256": "8c002205f974922c6c8476fc52d1360eca380c05d09425d46cfd4e25ff31348d",
+      "exitCode": 0
+    }
+  ],
+  "sourceSceneSha256": {
+    "activities-ui.js": "2b3f9407786c00cb5537b515700a4d32cd7206860eca2cd6c77bcb6f19a00050",
+    "activities.css": "2d09215bf9da31efa4dbfc27397e20e3e3b6d71dc20491c2e04d340bd3efb362",
+    "alpine-ground.js": "48aec1a625b333e38b014f2ea188d90040fcfc4dd9d7aa521019126515d79587",
+    "assets/dentenberg/forest_floor_diff_1k.jpg": "f12e5adea1741f9eb7a528bfc621f8267885b9530b74c3a8afdb823899bdbf0b",
+    "assets/dentenberg/forest_floor_nor_gl_1k.jpg": "681f3de8c756c4d19bcda33039f953295498f38b1425ce9d56b37d6f97f6e518",
+    "assets/dentenberg/forest_floor_rough_1k.jpg": "ece0b331f08c03f3edcd8ab6815b74a5ae20768beef64cd4f96a5b2fa26e116e",
+    "assets/dentenberg/LICENSE.md": "03dc222c1501f107727dd9099d160ba7de39f33ad9ed24218367c1b8ec1bad67",
+    "assets/dentenberg/sources.json": "4cf18ae158b92480e6e4b875eb58c0bb862ecf96f1ff621097dfe3f7294a41b3",
+    "assets/el-tony/aerial_ground_rock_diff_1k.jpg": "c14761998b32630dd193b0fbfd31c8c6f5a144a701b84f87f9d7c33596cc554f",
+    "assets/el-tony/aerial_ground_rock_nor_gl_1k.jpg": "f2eb54b43510bb96391c690e40a7fb78f5c5d9dbbb0f00fd26e4cd9aff2aa4d9",
+    "assets/el-tony/aerial_ground_rock_rough_1k.jpg": "411d1fda581c4d824c8510c6a31eaad7c35dd3b6ea94f0227fe2c03dc0cc39cb",
+    "assets/el-tony/brown_mud_leaves_01_diff_1k.jpg": "c598c555f13cd5328409fd5e2a45496a26e319e52299e3959042f1449c2f1b06",
+    "assets/el-tony/brown_mud_leaves_01_nor_gl_1k.jpg": "8dd5166ddcc293cefd331d491ce6b9162bc9202ddd999ac1e4141697560d38e0",
+    "assets/el-tony/brown_mud_leaves_01_rough_1k.jpg": "9f84b7e7b5fdd2ff9798645fdec243b994fced05e543692761994b793211b5d0",
+    "assets/el-tony/sources.json": "7a475b6eb21d39d7096ff0b082f18df492e94ec61ba228037f83dc43158b51ee",
+    "bike-settings.css": "aa34b71e7104296d8c75b42ff5d1cfb0ee8703950a0b2cbf35f865522e222e18",
+    "bike-settings.js": "ee9de2da8d1712e33d7e285dc8ba2fb16a0f214b38e152dbdbb05be87ab63845",
+    "boll-station-profile.js": "ac3be566af255b0feab215de269e9723a06cf78db1bf4477757faa5b12a1a94c",
+    "boll-station.js": "b23d78bb1e40714adc822ae2764cda93a64d1bccd46783a2fd921e22fa37eb50",
+    "brake-presentation.js": "9934f6e7bdeb71668b2eb5a1a6a10d7bc129117a7a777d6029083bf19aadd04e",
+    "course-details.js": "52205f5218b0cec92fbd215597e639842e2f70beae37a6edb888fe6665991457",
+    "course-sectors.js": "aa47d03520463bb95e19cbdadcf57ac3680f3d7c8f7fc6f2f85a218468b58cbd",
+    "course-vegetation-profile.js": "6fb07904648a6420d5ecdce166d328f52e25623f1af84170f22cd669805dceef",
+    "course-vegetation.js": "ef33b8bf1be64cdf67b880a0bea701f9a8524e4762e952d7b7ab25d4b5449dea",
+    "courses/al-dente/appearance.json": "80f027480a0bb5558b6e512c5be39b65f552dc593097bbff4137c7458b248222",
+    "courses/al-dente/handling.json": "aaa399dc1235e44d3bf96572eb295878cc31999ef8959dc64f5d8317f1137d57",
+    "courses/al-dente/textures/beech-branch.png": "8b2eefb09f67bb8dbe618f35427c09b01028667114581047f3c4e2f38092bde7",
+    "courses/eiger-20/aerial.jpg": "8cb64fb00f5fb738108b36892a12f5021fd32b92235e930b930d0c7d8b324bae",
+    "courses/eiger-20/appearance.json": "6960520854bfb601829ad16fd694d16819e32c6bf20a1f7978da25561992d2e7",
+    "courses/eiger-20/elevation-verification.json": "e345b30becf888df0a79f0be1e5baa065888bf1a3b343af16fe4ae0779e0aa08",
+    "courses/eiger-20/handling.json": "56006e5c2074a743c308ddad9b9a21e8e23cf87a8b3469a307d4e6a4b3b178b5",
+    "courses/eiger-20/provenance.json": "0d2f401c779dc4e8196366db32b663c3a6d741e284364252851d85e135f530b3",
+    "courses/eiger-20/route.json": "c03ec6fe8bebc88828e91aa195752f5540573140db5c942689a36bc600f50c02",
+    "courses/eiger-20/sectors.json": "3f883fc2a12f4ece9d7308da6d9fe6c1bf0fbb95f5ccdfc67451a90d7cf699e2",
+    "courses/eiger-20/world.json": "46c5dc4e78d1e4360035fa813fe56019eeff781d4f947d2216e88b24801706e8",
+    "courses/gurten/aerial.jpg": "6a5bc5e38949fc072278b5504faad992b411ba8ba2670558ffe027609be07c82",
+    "courses/gurten/appearance.json": "cfae43e46b6f1c31ba6a82a63edd9898fd5bcf988077dc75353f4cf44586f35e",
+    "courses/gurten/features.json": "ccbf6ac43bdeec65037c7b9089850e0418561f6531508c0ea73013d5f3e02561",
+    "courses/gurten/handling.json": "43bb2af5b75fb82d1cdae84f96e5cdd6e1ae25147a2ec1bc44b0373e39511b89",
+    "courses/gurten/provenance.json": "aa76f26837990d6a407f06f2a40acfd825d52155bf2a813fc31767cbac06babb",
+    "courses/gurten/route.json": "90c1533257dbf1b05d7a6c35f1424f6ec0b4740f581842d9a77dde637d0dee18",
+    "courses/gurten/textures/el-tony-logo.png": "0c884380cdc6efb3f916f3599d1dafdab55b27d1daa8bcb6b5092d0fd80e7b8a",
+    "courses/gurten/world.json": "d6ff6b47a573382a9a3ecf4b012d59b506fd7916e7d022588593ae1b2fc5cc19",
+    "courses/uetliberg/aerial.jpg": "9577f024562c471f586636164cb8887b557fdd753342392d19a06b38a44fe2a7",
+    "courses/uetliberg/appearance.json": "c21ae3c673f38187179d6dc3492385c57b0bd14ce331c71483badb85e5b0c6db",
+    "courses/uetliberg/handling.json": "79220b4e1661ae2eb2338cdebc295e463b6403c84735637a0eae889414c7fc4c",
+    "courses/uetliberg/provenance.json": "57a4e4b836b1e0facc018b011684cb90e0cf9a85cc9fb2e6a192df2864b98d06",
+    "courses/uetliberg/route.json": "12ed4fb65f40ad53c8b27b1209b2a6aa83a94548e697c63cc388f92aa9884222",
+    "courses/uetliberg/world.json": "d9ffd9caa74214e8083c52b81786dbf97965ce53be506dc12495119985b9e976",
+    "courses.json": "41cab78635d07876a97bddb35eec51f2ddd820d842cd441c8f92185e294fb162",
+    "dentenberg-profile.js": "eb49cef6f855a77ed9fe4c6d6741c9da5289ab14c9c26b1a5ebdc2dd9da5fda7",
+    "dentenberg-woodland.js": "e66cf12aedd6747162b4f1c8389859e41dfbbf32d8a46211e70ff61599582cb0",
+    "eiger-race.js": "f28d8d77f58332adc2a8355fe0b987de1140fec7196991371ec61e73620ba828",
+    "el-tony-pilot.js": "a8a868f03c8cc0362c544390ff88b17ae9dcaf4042fe9e83653aec7ff65b7859",
+    "el-tony-profile.js": "f0832fee92e04e9170db2d8777a4cfbca700c479b843908eafa7419e2ccfc74e",
+    "forest.js": "64eed031938b7997bc10fb972628ab5579f902a92c3da3ea18031987656ffbe6",
+    "gurten-features.js": "2a8942585c887a52a3c4699efdd4a19f15fd6d46dba855f2828dfb34137db7b1",
+    "index.html": "aab158137fb0cc3ab543d23349965ab5e441e7a3982081fbdc6b8ebc9a253eee",
+    "mtb.css": "ddc9a651e5db2da015be721bdae0b31ca72309352e1029845f4cb22a88fcc3b0",
+    "presentation-controls.js": "b3363800a05465f834cedf0c8907f4ac7b803789fee0ff279a866a68f7d4875b",
+    "profile-seek.js": "c898ad9039f5b7e38f0c645247550dadf80cbd425f2a513f170e01da99e85385",
+    "ride-audio-state.js": "62b63c93359ba2f50513dc0fa052da6431abf75d42381578563f851220b9ab0a",
+    "ride-audio-synthesis.js": "e029fac399f7f3fc9c11a4b5a745081509e9c9d0580a31c4985e48c5b4a89da2",
+    "ride-audio.js": "b7c1a3471ab3256d98ff84870e63c9e94ace17a9ef841148c118ba8251d7999c",
+    "ride-hud.css": "b21aa2e9a7fea25ef601b2768c7dd9390e4fc34a4c717ce2aa0f3f18cad494d9",
+    "ride-input.js": "3568410fbed5f0c6a36bec697a970bb546023c8ec51ad888a28b5fd08f5d69f7",
+    "ride-presentation.js": "b228cea7d919f831ed1af3f594219e8e3cc7bcf6024e94266b9386350c851279",
+    "ride-toolbar.js": "bb8b4e865637a4dfe385ff1a1b116b126987e56d28f74a67e3674295764a7b8b",
+    "ride-toolbar.test.mjs": "63cf7b5fdc22cca93b0892674a45785af828e5a97468a0356d64f8279642f477",
+    "rider-camera.js": "4ab19038cae30588b34b5cd248eccf6f073062e24ca6750e9fc5e32df5e1d7b5",
+    "road-ribbon.js": "02c33bfa8255d184f4fe8dba602ca127f2d8a2ced133e6851ba6cea08a91fbb4",
+    "route-parity-fixture.json": "7eaf41422f47ecfb116354a53a9852d577f2f9444f84338a43120f38daa26314",
+    "route-sampling.js": "637eef36f86b27de41d302c5cee8f2ed6677e41b3d9e1897bd4ca5f830ebea02",
+    "route-sampling.test.mjs": "441c20d23b8b81c95ac63fd775c2e660c33031def09333f7bd58a8e174cd110a",
+    "scene.js": "a223625b7304f8a53c231742d624088753dbe06ad44a1fa3ec2472fbc4959421",
+    "style.css": "a590260bb32e96c231a2f30ee1f3bff59def4433c2c6b7cb3aaae10ac62de376",
+    "trail-flow.js": "c0446a215b31a884b9425b47e6c2bafd3cfa1c63f14d6f4089e470219d2371ab",
+    "trail-markers.js": "537422380a8bc560f16e7280239aee06524a10a33b91269d50b26a5e3e507946",
+    "trail-ui.js": "2ec843dd2cea83511fdcd89ee1552a22eb802544bab6b515149939088509991a",
+    "trail.css": "8a804e3012f3ad1c96264bff01192e845e267b9fc79104f2923dff5ecfb7afdf",
+    "vendor/LICENSE": "5d5dad8147523d59bc15cca838ae0bdaae7075230ec49132c551a1d18e7b3412",
+    "vendor/three.core.js": "613e370f76638fdef83926642bf256dc9615684922de1ce1f63a8583e5d78578",
+    "vendor/three.module.js": "104f56145899722094556490d787aae0617cc2fc3382f31df02d724ea1aee341"
+  },
+  "candidateParity": {
+    "public-candidate": {
+      "matchedPublicFiles": 83,
+      "missing": [],
+      "different": [],
+      "allPublicContentMatches": true
+    },
+    "personal-candidate": {
+      "matchedPublicFiles": 83,
+      "missing": [],
+      "different": [],
+      "allPublicContentMatches": true
+    }
+  },
+  "geometry": {
+    "verifiedUtc": "2026-11-29T06:56:36.592Z",
+    "beforeVersion": 3,
+    "afterVersion": 4,
+    "courses": [
+      {
+        "id": "eiger-20",
+        "samples": 77912,
+        "changed": 86,
+        "maximumDisplacementM": 0.300067579359932,
+        "maxHeightDifferenceM": 0.010500367113763787,
+        "maximumAnchorHeightError": 0,
+        "maximumOutsideCorrectionError": 3.637978807091713e-12,
+        "firstChanged": 16127,
+        "lastChanged": 16148.75,
+        "before": {
+          "peakCurvaturePerM": 4.717781455744919,
+          "minimumRadiusM": 0.21196403635490232,
+          "maxYawDegPerSecondAtMps": {
+            "8": 2040.047294784525,
+            "2.5": 664.2059661861593
+          }
+        },
+        "after": {
+          "peakCurvaturePerM": 1.0393669263020409,
+          "minimumRadiusM": 0.9621241302702365,
+          "maxYawDegPerSecondAtMps": {
+            "8": 429.2711591915959,
+            "2.5": 146.73147280839422
+          }
+        }
+      },
+      {
+        "id": "uetliberg",
+        "samples": 103020,
+        "changed": 0,
+        "maximumDisplacementM": 0,
+        "maxHeightDifferenceM": 0,
+        "maximumAnchorHeightError": 0,
+        "maximumOutsideCorrectionError": 0,
+        "firstChanged": null,
+        "lastChanged": null
+      },
+      {
+        "id": "gurten",
+        "samples": 26108,
+        "changed": 0,
+        "maximumDisplacementM": 0,
+        "maxHeightDifferenceM": 0,
+        "maximumAnchorHeightError": 0,
+        "maximumOutsideCorrectionError": 0,
+        "firstChanged": null,
+        "lastChanged": null
+      },
+      {
+        "id": "al-dente",
+        "samples": 48950,
+        "changed": 0,
+        "maximumDisplacementM": 0,
+        "maxHeightDifferenceM": 0,
+        "maximumAnchorHeightError": 0,
+        "maximumOutsideCorrectionError": 0
+      }
+    ],
+    "sourceHashes": {
+      "src/MTBIndoorBern/RouteGeometry.cs": "ec4b3d215dff017c90dd70f0edd72832c67383573863ddda086d770dff7d1c80",
+      "src/MTBIndoorBern/RoutePath.cs": "8324321636e71224bc7dbab4afb2b77e2f7f9ad7159272d880555f8fb7b56a87",
+      "src/MTBIndoorBern/RouteGeometryTests.cs": "c1a3d2c839f8bcb48a7b60bc1192a4d4cdb1fe2c62849189b07f5bbb1609a71c",
+      "src/MTBIndoorBern/Scene/route-sampling.js": "637eef36f86b27de41d302c5cee8f2ed6677e41b3d9e1897bd4ca5f830ebea02",
+      "src/MTBIndoorBern/Scene/route-sampling.test.mjs": "441c20d23b8b81c95ac63fd775c2e660c33031def09333f7bd58a8e174cd110a",
+      "src/MTBIndoorBern/Scene/route-parity-fixture.json": "7eaf41422f47ecfb116354a53a9852d577f2f9444f84338a43120f38daa26314",
+      "src/MTBIndoorBern/Scene/rider-camera.js": "4ab19038cae30588b34b5cd248eccf6f073062e24ca6750e9fc5e32df5e1d7b5",
+      "tools/ride-presentation/camera-test.mjs": "02de918e1fca97bbf2ddd7a8a7b27e3298181d4d6e66707c78ffadbb4c4d1ed2"
+    },
+    "notes": [
+      "Sub-25cm redundant straight horizontal samples must be within2mm and0.02rad; no source coordinates or altitude anchors edited.",
+      "All0.25m samples of Uetliberg, Gurten and private Dentenberg remain unchanged, including local physical advancement.",
+      "Eiger correction affects the sampled16.13–16.15km neighbourhood only. Moving captures remain a separate required review."
+    ]
+  },
+  "terrain": {
+    "scope": "Eiger only; Dentenberg and other tracks retain existing field unless a separate local hook applies",
+    "previousHalfMetreStepM": 6.59327224390745,
+    "newHalfMetreStepM": 0.3064569411233151,
+    "maximumOneMillimetreStepM": 0.0024569763950239576,
+    "terrainTrianglesChecked": 4219,
+    "maximumGroundAboveRouteM": -0.06781628752162305,
+    "effect": "Continuous road-minus-DEM residual field and continuously relaxing clearance envelope; no ride profile or physics edits"
+  },
+  "roadRibbon": {
+    "verifiedUtc": "2026-11-29T07:28:25.507Z",
+    "method": "Production cross-section helper with exact runtime widths, pilot edges and added jump samples; projected triangle orientation; source centerline unchanged.",
+    "courses": [
+      {
+        "id": "eiger-20",
+        "shoulderSupportRanges": [
+          {
+            "from": 9355,
+            "to": 9400.994170264701
+          },
+          {
+            "from": 13411.17264610256,
+            "to": 13435.627613821682
+          },
+          {
+            "from": 13438.802666162677,
+            "to": 13463.970077517006
+          },
+          {
+            "from": 16152.956506373372,
+            "to": 16156.199995713514
+          },
+          {
+            "from": 16165.43372413923,
+            "to": 16168.569192208322
+          }
+        ],
+        "totalRows": 26351,
+        "changedRows": 295,
+        "controlRanges": [
+          {
+            "from": 8800,
+            "to": 8880,
+            "changedRows": 0,
+            "supportedRows": 0
+          }
+        ],
+        "turns": [
+          {
+            "from": 9355,
+            "to": 9400,
+            "before": {
+              "inverted": 166,
+              "triangles": 1080
+            },
+            "after": {
+              "inverted": 0,
+              "triangles": 1080
+            }
+          },
+          {
+            "from": 13420,
+            "to": 13455,
+            "before": {
+              "inverted": 220,
+              "triangles": 1192
+            },
+            "after": {
+              "inverted": 0,
+              "triangles": 1192
+            }
+          },
+          {
+            "from": 16120,
+            "to": 16180,
+            "before": {
+              "inverted": 64,
+              "triangles": 1072
+            },
+            "after": {
+              "inverted": 0,
+              "triangles": 1072
+            }
+          }
+        ],
+        "affectedRanges": [
+          {
+            "from": 9366.829406438253,
+            "to": 9389.05383633393
+          },
+          {
+            "from": 13416.001967510381,
+            "to": 13451.03361586296
+          },
+          {
+            "from": 16128.212402635565,
+            "to": 16135.817678870144
+          }
+        ]
+      },
+      {
+        "id": "uetliberg",
+        "shoulderSupportRanges": [],
+        "totalRows": 31689,
+        "changedRows": 107,
+        "controlRanges": [
+          {
+            "from": 11850,
+            "to": 11890,
+            "changedRows": 0,
+            "supportedRows": 0
+          }
+        ],
+        "turns": [
+          {
+            "from": 11315,
+            "to": 11350,
+            "before": {
+              "inverted": 108,
+              "triangles": 976
+            },
+            "after": {
+              "inverted": 0,
+              "triangles": 976
+            }
+          },
+          {
+            "from": 7420,
+            "to": 7470,
+            "before": {
+              "inverted": 66,
+              "triangles": 688
+            },
+            "after": {
+              "inverted": 0,
+              "triangles": 688
+            }
+          }
+        ],
+        "affectedRanges": [
+          {
+            "from": 7440.269522530709,
+            "to": 7449.662546251492
+          },
+          {
+            "from": 11325,
+            "to": 11326.368849266031
+          },
+          {
+            "from": 11326.803273899048,
+            "to": 11332.41334506427
+          },
+          {
+            "from": 11333.214908329495,
+            "to": 11333.558435443163
+          }
+        ]
+      },
+      {
+        "id": "gurten",
+        "shoulderSupportRanges": [],
+        "totalRows": 10012,
+        "changedRows": 0,
+        "controlRanges": [
+          {
+            "from": 4500,
+            "to": 4548,
+            "changedRows": 0,
+            "supportedRows": 0
+          }
+        ],
+        "turns": [
+          {
+            "from": 4970,
+            "to": 5310,
+            "before": {
+              "inverted": 30,
+              "triangles": 5384
+            },
+            "after": {
+              "inverted": 30,
+              "triangles": 5384
+            }
+          },
+          {
+            "from": 5850,
+            "to": 5895,
+            "before": {
+              "inverted": 0,
+              "triangles": 848
+            },
+            "after": {
+              "inverted": 0,
+              "triangles": 848
+            }
+          }
+        ],
+        "affectedRanges": []
+      },
+      {
+        "id": "al-dente",
+        "shoulderSupportRanges": [],
+        "totalRows": 17118,
+        "changedRows": 0,
+        "controlRanges": [
+          {
+            "from": 0,
+            "to": 80,
+            "changedRows": 0,
+            "supportedRows": 0
+          }
+        ],
+        "turns": []
+      }
+    ],
+    "sourceSha256": {
+      "src/MTBIndoorBern/Scene/road-ribbon.js": "02c33bfa8255d184f4fe8dba602ca127f2d8a2ced133e6851ba6cea08a91fbb4",
+      "src/MTBIndoorBern/Scene/course-details.js": "52205f5218b0cec92fbd215597e639842e2f70beae37a6edb888fe6665991457",
+      "tools/ride-presentation/ribbon-test.mjs": "833f898436bad501fce9b95616c8b685a8187c7f527b82ce459d72dce4828ea3",
+      "tools/eiger-import/road-support-test.mjs": "0f1f61057072d61eea8f6712d98f3c14a6f1a37f42bb9162ccfd5b5eb1e8b8c6"
+    },
+    "limits": [
+      "No source route/physics/visibility-mask/camera changes in this correction.",
+      "Nonlocal route ribbons can remain visible behind the rider or on the opposite branch; these require moving review.",
+      "Changed row envelopes are not a claim of surveyed trail width."
+    ]
+  },
+  "vegetationPlacement": {
+    "ok": true,
+    "courses": [
+      {
+        "id": "uetliberg",
+        "total": {
+          "trees": 3745,
+          "shrubs": 3381,
+          "ferns": 3386,
+          "meadow": 0,
+          "litter": 6764
+        },
+        "samples": [
+          {
+            "distance": 11000,
+            "trees": 72,
+            "shrubs": 84,
+            "ferns": 94,
+            "meadow": 0,
+            "litter": 96
+          },
+          {
+            "distance": 11330,
+            "trees": 72,
+            "shrubs": 67,
+            "ferns": 43,
+            "meadow": 0,
+            "litter": 60
+          },
+          {
+            "distance": 11850,
+            "trees": 72,
+            "shrubs": 84,
+            "ferns": 104,
+            "meadow": 0,
+            "litter": 96
+          },
+          {
+            "distance": 13500,
+            "trees": 72,
+            "shrubs": 65,
+            "ferns": 44,
+            "meadow": 0,
+            "litter": 64
+          },
+          {
+            "distance": 15000,
+            "trees": 0,
+            "shrubs": 0,
+            "ferns": 0,
+            "meadow": 0,
+            "litter": 0
+          }
+        ]
+      },
+      {
+        "id": "eiger-20",
+        "total": {
+          "trees": 688,
+          "shrubs": 1022,
+          "ferns": 1023,
+          "meadow": 7152,
+          "litter": 2049
+        },
+        "samples": [
+          {
+            "distance": 7800,
+            "trees": 24,
+            "shrubs": 28,
+            "ferns": 22,
+            "meadow": 75,
+            "litter": 32
+          },
+          {
+            "distance": 8800,
+            "trees": 14,
+            "shrubs": 0,
+            "ferns": 0,
+            "meadow": 170,
+            "litter": 0
+          },
+          {
+            "distance": 10000,
+            "trees": 0,
+            "shrubs": 0,
+            "ferns": 0,
+            "meadow": 171,
+            "litter": 0
+          },
+          {
+            "distance": 15500,
+            "trees": 0,
+            "shrubs": 0,
+            "ferns": 0,
+            "meadow": 0,
+            "litter": 0
+          },
+          {
+            "distance": 18000,
+            "trees": 62,
+            "shrubs": 71,
+            "ferns": 45,
+            "meadow": 0,
+            "litter": 65
+          }
+        ]
+      },
+      {
+        "id": "gurten",
+        "total": {
+          "trees": 778,
+          "shrubs": 1132,
+          "ferns": 1187,
+          "meadow": 0,
+          "litter": 2379
+        },
+        "samples": [
+          {
+            "distance": 1800,
+            "trees": 52,
+            "shrubs": 54,
+            "ferns": 43,
+            "meadow": 0,
+            "litter": 63
+          },
+          {
+            "distance": 4500,
+            "trees": 72,
+            "shrubs": 84,
+            "ferns": 52,
+            "meadow": 0,
+            "litter": 64
+          },
+          {
+            "distance": 5083,
+            "trees": 42,
+            "shrubs": 5,
+            "ferns": 0,
+            "meadow": 0,
+            "litter": 0
+          },
+          {
+            "distance": 5400,
+            "trees": 64,
+            "shrubs": 71,
+            "ferns": 50,
+            "meadow": 0,
+            "litter": 71
+          },
+          {
+            "distance": 5873,
+            "trees": 72,
+            "shrubs": 84,
+            "ferns": 77,
+            "meadow": 0,
+            "litter": 96
+          }
+        ]
+      }
+    ]
+  },
+  "importAudits": [
+    {
+      "id": "eiger-20",
+      "status": "review-required",
+      "criticalIssues": 0,
+      "auditIdentity": "033c55491145736d328de73ce6c75da1eec4f8ae3e6b3073527609f935353624",
+      "modelVersion": 4,
+      "moduleSha256": {
+        "route-sampling.js": "637eef36f86b27de41d302c5cee8f2ed6677e41b3d9e1897bd4ca5f830ebea02",
+        "rider-camera.js": "4ab19038cae30588b34b5cd248eccf6f073062e24ca6750e9fc5e32df5e1d7b5",
+        "gurten-features.js": "2a8942585c887a52a3c4699efdd4a19f15fd6d46dba855f2828dfb34137db7b1",
+        "road-ribbon.js": "02c33bfa8255d184f4fe8dba602ca127f2d8a2ced133e6851ba6cea08a91fbb4",
+        "alpine-ground.js": "48aec1a625b333e38b014f2ea188d90040fcfc4dd9d7aa521019126515d79587",
+        "import/fetch_gpx.py": "4481a5b7192112f6b0558f67be405503768aca388f8505d24175a4f443700607",
+        "import/build_course.mjs": "94bd9bd166189204c3e9e21ddeca6a2b3ed59f248d1c37d1b5d2a687d124bb22",
+        "import/route-quality.mjs": "070e9278a313161b79a141454895f5e04d8ab3da92712d4bbadfcae9a3b9db74"
+      },
+      "joinContinuity": {
+        "largestGapM": 3e-06,
+        "largestYawDeg": 0.05729
+      },
+      "elevation": {
+        "maxAnchorAltitudeErrorM": 0,
+        "maxAnchorHeightErrorM": 0,
+        "maxImportedGradeMismatchPercent": 5e-05,
+        "oppositeImportedGrades": 0
+      },
+      "motion": {
+        "maxRouteYawDegPerSecond": 808.327742,
+        "maxCameraYawDegPerSecond": 160.428183
+      },
+      "visualReview": "stale",
+      "wholeCourseApproval": "pending",
+      "reviewNote": "Previous whole-course audit identity changed; selected moving captures are reviewed separately by the root release review."
+    },
+    {
+      "id": "uetliberg",
+      "status": "review-required",
+      "criticalIssues": 0,
+      "auditIdentity": "e1c4102c338f820b1c4e8ed26880e58bf297ee5ed234153daa2acc659b0d14d8",
+      "modelVersion": 4,
+      "moduleSha256": {
+        "route-sampling.js": "637eef36f86b27de41d302c5cee8f2ed6677e41b3d9e1897bd4ca5f830ebea02",
+        "rider-camera.js": "4ab19038cae30588b34b5cd248eccf6f073062e24ca6750e9fc5e32df5e1d7b5",
+        "gurten-features.js": "2a8942585c887a52a3c4699efdd4a19f15fd6d46dba855f2828dfb34137db7b1",
+        "road-ribbon.js": "02c33bfa8255d184f4fe8dba602ca127f2d8a2ced133e6851ba6cea08a91fbb4",
+        "alpine-ground.js": "48aec1a625b333e38b014f2ea188d90040fcfc4dd9d7aa521019126515d79587",
+        "import/fetch_gpx.py": "4481a5b7192112f6b0558f67be405503768aca388f8505d24175a4f443700607",
+        "import/build_course.mjs": "94bd9bd166189204c3e9e21ddeca6a2b3ed59f248d1c37d1b5d2a687d124bb22",
+        "import/route-quality.mjs": "070e9278a313161b79a141454895f5e04d8ab3da92712d4bbadfcae9a3b9db74"
+      },
+      "joinContinuity": {
+        "largestGapM": 3e-06,
+        "largestYawDeg": 0.05726
+      },
+      "elevation": {
+        "maxAnchorAltitudeErrorM": 0,
+        "maxAnchorHeightErrorM": 0,
+        "maxImportedGradeMismatchPercent": 5e-05,
+        "oppositeImportedGrades": 0
+      },
+      "motion": {
+        "maxRouteYawDegPerSecond": 573.139564,
+        "maxCameraYawDegPerSecond": 160.428183
+      },
+      "visualReview": "stale",
+      "wholeCourseApproval": "pending",
+      "reviewNote": "Previous whole-course audit identity changed; selected moving captures are reviewed separately by the root release review."
+    }
+  ],
+  "rendererReviewIdentity": {
+    "modules": [
+      "road-ribbon.js",
+      "alpine-ground.js"
+    ],
+    "test": "Real CLI runs against isolated source copy; each module is independently changed after recording manual approval. Both changes produce a new identity and stale approval while route and motion metrics remain identical.",
+    "result": "PASS"
+  },
+  "selectedCaptures": [
+    {
+      "id": "boll-after-v2",
+      "spec": {
+        "StartMeters": 0,
+        "SpeedMps": 3,
+        "Seconds": 8,
+        "Fps": 10,
+        "CourseId": "al-dente",
+        "Mode": "capture",
+        "Width": 960,
+        "Height": 540,
+        "WarmupSeconds": 5,
+        "TravelMode": "chainage"
+      },
+      "completedFrames": 80,
+      "lastRouteDistanceM": 23.7,
+      "review": "accepted selected sequence",
+      "observation": "Matching-position station comparison; final apron fills the rejected pavement gaps."
+    },
+    {
+      "id": "boll-departure-reviewed-v2",
+      "spec": {
+        "StartMeters": 0,
+        "SpeedMps": 4,
+        "Seconds": 20,
+        "Fps": 12,
+        "CourseId": "al-dente",
+        "Mode": "capture",
+        "Width": 960,
+        "Height": 540,
+        "WarmupSeconds": 5,
+        "TravelMode": "physical"
+      },
+      "completedFrames": 240,
+      "lastRouteDistanceM": 79.63074538757306,
+      "review": "accepted selected sequence",
+      "observation": "Physical travel from the station with visible riding line and continuous apron."
+    },
+    {
+      "id": "boll-exit-final",
+      "spec": {
+        "StartMeters": 100,
+        "SpeedMps": 4,
+        "Seconds": 20,
+        "Fps": 12,
+        "CourseId": "al-dente",
+        "Mode": "capture",
+        "Width": 960,
+        "Height": 540,
+        "WarmupSeconds": 5,
+        "TravelMode": "physical"
+      },
+      "completedFrames": 240,
+      "lastRouteDistanceM": 179.6939609943978,
+      "review": "accepted selected sequence",
+      "observation": "Station exit and transition back to ordinary terrain remain continuous."
+    },
+    {
+      "id": "zurich-forest-after",
+      "spec": {
+        "StartMeters": 11850,
+        "SpeedMps": 5,
+        "Seconds": 8,
+        "Fps": 10,
+        "CourseId": "uetliberg",
+        "Mode": "capture",
+        "Width": 960,
+        "Height": 540,
+        "WarmupSeconds": 5,
+        "TravelMode": "chainage"
+      },
+      "completedFrames": 80,
+      "lastRouteDistanceM": 11889.5,
+      "review": "accepted selected sequence",
+      "observation": "Autumn crowns and undergrowth; readable riding line."
+    },
+    {
+      "id": "gurten-forest-after",
+      "spec": {
+        "StartMeters": 4500,
+        "SpeedMps": 6,
+        "Seconds": 8,
+        "Fps": 10,
+        "CourseId": "gurten",
+        "Mode": "capture",
+        "Width": 960,
+        "Height": 540,
+        "WarmupSeconds": 5,
+        "TravelMode": "chainage"
+      },
+      "completedFrames": 80,
+      "lastRouteDistanceM": 4547.4,
+      "review": "accepted selected sequence",
+      "observation": "Summer broadleaf trees and ferns outside the preserved El Tony pilot."
+    },
+    {
+      "id": "eiger-forest-after",
+      "spec": {
+        "StartMeters": 8800,
+        "SpeedMps": 6,
+        "Seconds": 8,
+        "Fps": 10,
+        "CourseId": "eiger-20",
+        "Mode": "capture",
+        "Width": 960,
+        "Height": 540,
+        "WarmupSeconds": 5,
+        "TravelMode": "chainage"
+      },
+      "completedFrames": 80,
+      "lastRouteDistanceM": 8847.4,
+      "review": "accepted selected sequence",
+      "observation": "Open alpine meadow, mapped conifers and summer grass. Folder name is historical; this is not dense forest."
+    },
+    {
+      "id": "eiger-alpine-control-reviewed",
+      "spec": {
+        "StartMeters": 8800,
+        "SpeedMps": 8,
+        "Seconds": 10,
+        "Fps": 12,
+        "CourseId": "eiger-20",
+        "Mode": "capture",
+        "Width": 960,
+        "Height": 540,
+        "WarmupSeconds": 0,
+        "TravelMode": "physical"
+      },
+      "completedFrames": 120,
+      "lastRouteDistanceM": 8881.798550635287,
+      "review": "accepted selected sequence",
+      "observation": "Physical-speed alpine control; open landscape preserved."
+    },
+    {
+      "id": "eiger-turnaround-upper-supported",
+      "spec": {
+        "StartMeters": 9363,
+        "SpeedMps": 1.5,
+        "Seconds": 20,
+        "Fps": 12,
+        "CourseId": "eiger-20",
+        "Mode": "capture",
+        "Width": 960,
+        "Height": 540,
+        "WarmupSeconds": 0,
+        "TravelMode": "physical"
+      },
+      "completedFrames": 240,
+      "lastRouteDistanceM": 9392.99832990052,
+      "review": "accepted selected sequence",
+      "observation": "Final terrain-supported opposing arm; no floating deck, folded inner strip or terrain fin in reviewed frames."
+    },
+    {
+      "id": "eiger-turnaround-lower-supported",
+      "spec": {
+        "StartMeters": 13422,
+        "SpeedMps": 1.4,
+        "Seconds": 22,
+        "Fps": 12,
+        "CourseId": "eiger-20",
+        "Mode": "capture",
+        "Width": 960,
+        "Height": 540,
+        "WarmupSeconds": 0,
+        "TravelMode": "physical"
+      },
+      "completedFrames": 264,
+      "lastRouteDistanceM": 13452.359520905973,
+      "review": "accepted selected sequence",
+      "observation": "Riding line remains continuous. Another returning branch still has coarse angular edging in frame 0191; retained as a visual limitation."
+    },
+    {
+      "id": "eiger-tight-supported",
+      "spec": {
+        "StartMeters": 16120,
+        "SpeedMps": 2.5,
+        "Seconds": 20,
+        "Fps": 12,
+        "CourseId": "eiger-20",
+        "Mode": "capture",
+        "Width": 960,
+        "Height": 540,
+        "WarmupSeconds": 0,
+        "TravelMode": "physical"
+      },
+      "completedFrames": 240,
+      "lastRouteDistanceM": 16171.457167437911,
+      "review": "accepted selected sequence",
+      "observation": "Corrected dense-sample corner and final ground/road join reviewed in motion."
+    },
+    {
+      "id": "uetliberg-summit-turn-final",
+      "spec": {
+        "StartMeters": 11316,
+        "SpeedMps": 1.4,
+        "Seconds": 22,
+        "Fps": 12,
+        "CourseId": "uetliberg",
+        "Mode": "capture",
+        "Width": 960,
+        "Height": 540,
+        "WarmupSeconds": 0,
+        "TravelMode": "physical"
+      },
+      "completedFrames": 264,
+      "lastRouteDistanceM": 11346.887074784461,
+      "review": "accepted selected sequence",
+      "observation": "Final inner join with continuous camera turn and visible road."
+    },
+    {
+      "id": "uetliberg-junction-final",
+      "spec": {
+        "StartMeters": 7428,
+        "SpeedMps": 2.5,
+        "Seconds": 15,
+        "Fps": 12,
+        "CourseId": "uetliberg",
+        "Mode": "capture",
+        "Width": 960,
+        "Height": 540,
+        "WarmupSeconds": 0,
+        "TravelMode": "physical"
+      },
+      "completedFrames": 180,
+      "lastRouteDistanceM": 7467.301869261819,
+      "review": "accepted selected sequence",
+      "observation": "Asphalt settlement junction, not a forest segment; final road join reviewed."
+    },
+    {
+      "id": "uetliberg-descent-reviewed",
+      "spec": {
+        "StartMeters": 11830,
+        "SpeedMps": 7,
+        "Seconds": 12,
+        "Fps": 12,
+        "CourseId": "uetliberg",
+        "Mode": "capture",
+        "Width": 960,
+        "Height": 540,
+        "WarmupSeconds": 0,
+        "TravelMode": "physical"
+      },
+      "completedFrames": 144,
+      "lastRouteDistanceM": 11915.127506603605,
+      "review": "accepted selected sequence",
+      "observation": "Forest descent with consistent heading/lean and readable trail."
+    }
+  ],
+  "captureIdentityNote": "All accepted captures use the production renderer. Unchanged control captures precede the last Eiger-only opposing-shoulder correction; final mesh regressions verify those control ranges unchanged. They are not represented as exact final-source snapshots. Capture export rates are not performance measurements.",
+  "benchmarks": [
+    {
+      "id": "zurich-before",
+      "spec": {
+        "StartMeters": 11850,
+        "SpeedMps": 5,
+        "Seconds": 15,
+        "Fps": 30,
+        "CourseId": "uetliberg",
+        "Mode": "benchmark",
+        "Width": 960,
+        "Height": 540,
+        "WarmupSeconds": 5,
+        "TravelMode": "chainage"
+      },
+      "measurement": {
+        "frames": 451,
+        "seconds": 15.000399999999997,
+        "fps": 29.99920002133277,
+        "targetFps": 30,
+        "frameIntervalMs": {
+          "p50": 33.29999999999927,
+          "p95": 33.400000000001455,
+          "p99": 33.5,
+          "max": 33.599999999998545
+        },
+        "cpuSubmissionMs": {
+          "p50": 3.4000000001396984,
+          "p95": 29.199999999953434,
+          "p99": 30.600000000093132,
+          "max": 31.600000000093132
+        },
+        "stallsOver66ms": 0,
+        "canvas": [
+          960,
+          540
+        ],
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 660 (0x000011C0) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      }
+    },
+    {
+      "id": "zurich-after",
+      "spec": {
+        "StartMeters": 11850,
+        "SpeedMps": 5,
+        "Seconds": 15,
+        "Fps": 30,
+        "CourseId": "uetliberg",
+        "Mode": "benchmark",
+        "Width": 960,
+        "Height": 540,
+        "WarmupSeconds": 5,
+        "TravelMode": "chainage"
+      },
+      "measurement": {
+        "frames": 449,
+        "seconds": 15.0003,
+        "fps": 29.86606934527976,
+        "targetFps": 30,
+        "frameIntervalMs": {
+          "p50": 33.30000000000291,
+          "p95": 33.5,
+          "p99": 33.70000000000073,
+          "max": 99.89999999999782
+        },
+        "cpuSubmissionMs": {
+          "p50": 4.300000000279397,
+          "p95": 30.700000000186265,
+          "p99": 32.299999999813735,
+          "max": 110.29999999981374
+        },
+        "stallsOver66ms": 1,
+        "canvas": [
+          960,
+          540
+        ],
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 660 (0x000011C0) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      }
+    },
+    {
+      "id": "eiger-before",
+      "spec": {
+        "StartMeters": 8800,
+        "SpeedMps": 6,
+        "Seconds": 15,
+        "Fps": 30,
+        "CourseId": "eiger-20",
+        "Mode": "benchmark",
+        "Width": 960,
+        "Height": 540,
+        "WarmupSeconds": 5,
+        "TravelMode": "chainage"
+      },
+      "measurement": {
+        "frames": 451,
+        "seconds": 15.0001,
+        "fps": 29.999800001333323,
+        "targetFps": 30,
+        "frameIntervalMs": {
+          "p50": 33.29999999999927,
+          "p95": 33.400000000001455,
+          "p99": 33.599999999998545,
+          "max": 50.10000000000218
+        },
+        "cpuSubmissionMs": {
+          "p50": 5.800000000046566,
+          "p95": 23.699999999953434,
+          "p99": 24.9000000001397,
+          "max": 28
+        },
+        "stallsOver66ms": 0,
+        "canvas": [
+          960,
+          540
+        ],
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 660 (0x000011C0) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      }
+    },
+    {
+      "id": "eiger-after-final",
+      "spec": {
+        "StartMeters": 8800,
+        "SpeedMps": 6,
+        "Seconds": 15,
+        "Fps": 30,
+        "CourseId": "eiger-20",
+        "Mode": "benchmark",
+        "Width": 960,
+        "Height": 540,
+        "WarmupSeconds": 5,
+        "TravelMode": "chainage"
+      },
+      "measurement": {
+        "frames": 451,
+        "seconds": 15.000399999999997,
+        "fps": 29.99920002133277,
+        "targetFps": 30,
+        "frameIntervalMs": {
+          "p50": 33.30000000000291,
+          "p95": 33.400000000001455,
+          "p99": 33.5,
+          "max": 33.5
+        },
+        "cpuSubmissionMs": {
+          "p50": 7.699999999720603,
+          "p95": 25.5,
+          "p99": 26.200000000186265,
+          "max": 35.1999999997206
+        },
+        "stallsOver66ms": 0,
+        "canvas": [
+          960,
+          540
+        ],
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 660 (0x000011C0) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      }
+    },
+    {
+      "id": "boll-before",
+      "spec": {
+        "StartMeters": 0,
+        "SpeedMps": 3,
+        "Seconds": 15,
+        "Fps": 30,
+        "CourseId": "al-dente",
+        "Mode": "benchmark",
+        "Width": 960,
+        "Height": 540,
+        "WarmupSeconds": 5,
+        "TravelMode": "chainage"
+      },
+      "measurement": {
+        "frames": 451,
+        "seconds": 15.000399999999999,
+        "fps": 29.999200021332765,
+        "targetFps": 30,
+        "frameIntervalMs": {
+          "p50": 33.30000000000109,
+          "p95": 33.400000000001455,
+          "p99": 33.5,
+          "max": 33.5
+        },
+        "cpuSubmissionMs": {
+          "p50": 2.300000000046566,
+          "p95": 6.800000000046566,
+          "p99": 16,
+          "max": 22.0999999998603
+        },
+        "stallsOver66ms": 0,
+        "canvas": [
+          960,
+          540
+        ],
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 660 (0x000011C0) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      }
+    },
+    {
+      "id": "boll-after",
+      "spec": {
+        "StartMeters": 0,
+        "SpeedMps": 3,
+        "Seconds": 15,
+        "Fps": 30,
+        "CourseId": "al-dente",
+        "Mode": "benchmark",
+        "Width": 960,
+        "Height": 540,
+        "WarmupSeconds": 5,
+        "TravelMode": "chainage"
+      },
+      "measurement": {
+        "frames": 451,
+        "seconds": 15.000300000000001,
+        "fps": 29.999400011999757,
+        "targetFps": 30,
+        "frameIntervalMs": {
+          "p50": 33.29999999999927,
+          "p95": 33.5,
+          "p99": 33.5,
+          "max": 33.60000000000218
+        },
+        "cpuSubmissionMs": {
+          "p50": 3.8999999999068677,
+          "p95": 14.399999999906868,
+          "p99": 15,
+          "max": 25
+        },
+        "stallsOver66ms": 0,
+        "canvas": [
+          960,
+          540
+        ],
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 660 (0x000011C0) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      }
+    }
+  ],
+  "benchmarkLimits": "960x540, pixel ratio 1, GTX 660, 30 fps target, 5 s warm-up and 15 s measurement; renderer only, without HUD, Bluetooth or live audio. CPU submission is not GPU execution time. Uetliberg after has one interval over 66.7 ms. An earlier Eiger candidate also had one; the final Eiger run has zero. No full-app or 60 fps guarantee.",
+  "media": [
+    {
+      "file": "docs/images/boll-utzigen-comparison.gif",
+      "bytes": 2007615,
+      "sha256": "e8ab1c03ad0e5775f42a496e3693d113837f861175b0560072489e7e58c4ab19"
+    },
+    {
+      "file": "docs/images/boll-utzigen-comparison.png",
+      "bytes": 253481,
+      "sha256": "d65a36bc74d5464fe38393b730394bf97b528cb55ceb70390f8ee0c11f376809"
+    },
+    {
+      "file": "docs/images/uetliberg-vegetation-comparison.gif",
+      "bytes": 4376830,
+      "sha256": "75f3b82dcea7f45f67af440c21823c3cd8e181bd1540c6fb03206c755b2a4ef1"
+    },
+    {
+      "file": "docs/images/uetliberg-vegetation-comparison.png",
+      "bytes": 591960,
+      "sha256": "72c15659996493bae07ee7e6a740421aad788cf2bd04f565de6bcfebe6436e6c"
+    },
+    {
+      "file": "docs/images/eiger-summer-vegetation-comparison.png",
+      "bytes": 318044,
+      "sha256": "2277e8d50450af972e76631860ddff8a60795708b18e5029c55c7ff8a145e866"
+    },
+    {
+      "file": "docs/images/gurten-vegetation-rollout.png",
+      "bytes": 586015,
+      "sha256": "c554bf19017d91663f6f981a9281b86e969a27fbe43e126b3e02dba1820d4282"
+    },
+    {
+      "file": "docs/images/course-scenery-reviewed-sections.mp4",
+      "bytes": 8704186,
+      "sha256": "6bf06d258c235b0622675ea8c1e5afebc91473ffcde86f5d91a2117c9ce3d1ed"
+    },
+    {
+      "file": "docs/images/course-scenery-reviewed-sections.json",
+      "bytes": 1298,
+      "sha256": "34c9ca2e3d7ab0ef2c1e0ff920166ccabe753791dae6d88ce60a0df734e9a461"
+    }
+  ],
+  "montage": {
+    "method": "Production renderer frames resampled to12fps for the montage; not a real-time performance measurement. Silent.",
+    "seconds": 28.0,
+    "width": 960,
+    "height": 596,
+    "sections": [
+      {
+        "course": "al-dente",
+        "label": "DENTENBERG / BOLL-UTZIGEN",
+        "startMeters": 0,
+        "speedMps": 3,
+        "captureFps": 10,
+        "travelMode": "chainage",
+        "clipStartSeconds": 0,
+        "clipSeconds": 6
+      },
+      {
+        "course": "uetliberg",
+        "label": "UETLIBERG / AUTUMN WOODLAND",
+        "startMeters": 11850,
+        "speedMps": 5,
+        "captureFps": 10,
+        "travelMode": "chainage",
+        "clipStartSeconds": 0,
+        "clipSeconds": 6
+      },
+      {
+        "course": "eiger-20",
+        "label": "EIGER / SUMMER MEADOWS",
+        "startMeters": 8800,
+        "speedMps": 6,
+        "captureFps": 10,
+        "travelMode": "chainage",
+        "clipStartSeconds": 0,
+        "clipSeconds": 6
+      },
+      {
+        "course": "eiger-20",
+        "label": "EIGER / SUPPORTED SWITCHBACK",
+        "startMeters": 9363,
+        "speedMps": 1.5,
+        "captureFps": 12,
+        "travelMode": "physical",
+        "clipStartSeconds": 8,
+        "clipSeconds": 10
+      }
+    ],
+    "sha256": "6bf06d258c235b0622675ea8c1e5afebc91473ffcde86f5d91a2117c9ce3d1ed"
+  },
+  "installation": {
+    "updatedFileCounts": {
+      "App": 25,
+      "source": 61
+    },
+    "protectedFilesUnchanged": 15,
+    "appExeSha256": "3519f6d7294407c0602c5c38a58faf1865d491940c84649a7c8024b647897c71",
+    "activitiesPreserved": true,
+    "smoke": {
+      "frames": 126,
+      "errors": [],
+      "mode": "ready",
+      "renderVersion": "course-vegetation-2026-11-29",
+      "routePoints": 1307
+    },
+    "physicalResistanceTest": false
+  },
+  "limitations": [
+    "Selected sections only; whole-course visual approval remains pending/stale in the import audit.",
+    "The lower Eiger returning branch retains coarse angular edges; this remains stylized reconstructed scenery.",
+    "Source elevation anchors are unchanged. Terrain, station dimensions and vegetation placement are not surveyed models.",
+    "No new physical trainer, Click, heart-rate or brake-device test.",
+    "Private source routes, recordings, settings, device identities and activities are not published."
+  ]
+}

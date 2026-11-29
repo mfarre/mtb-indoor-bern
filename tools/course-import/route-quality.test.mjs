@@ -83,6 +83,31 @@ try{
  assert.equal(updated.visualReview.status,'stale');
  assert.equal(updated.model.sampledMaximumDisplacementM,corrected.model.sampledMaximumDisplacementM,'a reason-only change does not alter the curve');
  assert.match(await fs.readFile(path.join(correctedReview,'route-review.md'),'utf8'),/25–45 m, requested radius 3 m/);
+ // Exercise the real CLI against an isolated source copy. Changing only the
+ // renderer's road or ground module must invalidate approved moving evidence,
+ // even though the sampled centreline and its motion metrics are identical.
+ const modelCopy=path.join(root,'model-copy'),repository=new URL('../../',import.meta.url);
+ const copyFiles=['tools/course-import/route-quality.mjs','tools/course-import/fetch_gpx.py','tools/course-import/build_course.mjs',
+  ...['route-sampling.js','rider-camera.js','gurten-features.js','road-ribbon.js','alpine-ground.js','vendor/three.module.js','vendor/three.core.js'].map(name=>'src/MTBIndoorBern/Scene/'+name)];
+ for(const name of copyFiles){const target=path.join(modelCopy,name);await fs.mkdir(path.dirname(target),{recursive:true});await fs.copyFile(new URL(name,repository),target);}
+ for(const moduleName of ['road-ribbon.js','alpine-ground.js']){
+  const directory=path.join(root,'renderer-review-'+moduleName),modulePath=path.join(modelCopy,'src/MTBIndoorBern/Scene',moduleName),originalModule=await fs.readFile(modulePath);
+  const runCopiedAudit=async()=>{
+   const run=spawnSync(process.execPath,[path.join(modelCopy,'tools/course-import/route-quality.mjs'),courseDirectory,'--out',directory],{encoding:'utf8'});
+   assert.equal(run.status,0,run.stderr);return JSON.parse(await fs.readFile(path.join(directory,'route-quality.json'),'utf8'));
+  };
+  const baseline=await runCopiedAudit();
+  assert.equal(baseline.model.moduleSha256[moduleName],createHash('sha256').update(originalModule).digest('hex'));
+  await fs.writeFile(path.join(directory,'review-evidence.json'),JSON.stringify({auditIdentity:baseline.auditIdentity,decision:'approved',reviewer:'Fixture reviewer',captures:['switchback.mp4']}));
+  assert.equal((await runCopiedAudit()).visualReview.status,'approved-manually');
+  await fs.appendFile(modulePath,'\n// Changed renderer source identity for review-staleness regression.\n');
+  const modified=await runCopiedAudit();
+  assert.notEqual(modified.model.moduleSha256[moduleName],baseline.model.moduleSha256[moduleName]);
+  assert.notEqual(modified.auditIdentity,baseline.auditIdentity,'renderer-only changes belong to the reviewed identity');
+  assert.equal(modified.visualReview.status,'stale','approved video evidence must not survive a renderer-module change');
+  assert.equal(modified.routeSha256,baseline.routeSha256);assert.deepEqual(modified.motion,baseline.motion,'unchanged centreline metrics cannot keep changed rendering approved');
+  await fs.writeFile(modulePath,originalModule);
+ }
  // Run the actual generic builder with a tiny synthetic cache. Terrain is
  // intentionally absent: this fixture tests the audit hook, not geodata quality.
  const buildWork=path.join(root,'builder-work'),buildOut=path.join(root,'builder-output');

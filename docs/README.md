@@ -60,3 +60,9 @@ Each report records the tests performed on its date. The current guides describe
 - [Original brake concept image](brake-concept-render.md)
 
 </details>
+
+## Course scenery and review
+
+- [Vegetation across the courses](course-vegetation.md)
+- [Boll-Utzigen station at the Dentenberg start](boll-utzigen.md)
+- [Eiger and Uetliberg motion review](course-scenery-review.md)

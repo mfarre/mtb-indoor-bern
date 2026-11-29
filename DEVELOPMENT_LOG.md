@@ -4,6 +4,22 @@
 
 This log records completed project milestones, their evidence and their limitations, newest first. Each entry describes the state at that date; the [current guides](docs/README.md) describe the latest behavior. Earlier entries and dated verification reports keep their original results. Planning work is identified explicitly when it has not been implemented or tested.
 
+## 29 November 2026 · Eiger and Uetliberg review, fuller vegetation and Boll-Utzigen
+
+**Eiger and Uetliberg now have a further moving review of their difficult turns.** One nearly duplicate Eiger sample created a false 21 cm turn radius; the bounded geometry correction restores about 96 cm without changing source points or elevation anchors. Scenery corrections remove a terrain fin between nearby Eiger passes, folded inner road edges and an opposing branch that appeared as a suspended slab. The finish camera also retains its heading when the look-ahead vector reaches zero. Gurten and Dentenberg's riding geometry and road meshes remain unchanged.
+
+**The Gurten pilot's vegetation treatment now extends to the remaining courses.** Uetliberg gets autumn trees, ferns and leaf litter; Gurten's other wooded sections get summer undergrowth; Eiger keeps its open summer meadows, with improved mapped conifers and nearby grass detail. The original El Tony pilot and Dentenberg woodland remain intact. [Vegetation comparisons and scope](docs/course-vegetation.md).
+
+**Dentenberg now begins beside a recognisable Boll-Utzigen station.** Public mapping and contemporary station photographs informed the timber canopy, paired tracks, platforms, shelter, orange seats and blue signs. The forecourt fits the existing riding height and fades back into the surrounding terrain. Dimensions remain approximate; the personal route stays local.
+
+![Boll-Utzigen: previous release and recreated station](docs/images/boll-utzigen-comparison.gif)
+
+*[Station references and limits](docs/boll-utzigen.md) · [28-second moving review](docs/images/course-scenery-reviewed-sections.mp4) · [Eiger/Uetliberg corrections and benchmark table](docs/course-scenery-review.md). Comparisons use matching route positions; exported GIF/video frame rates are not performance measurements.*
+
+**Verification:** thirteen selected final sequences inspected; both Windows builds and native self-tests passed; all 22 JavaScript checks passed. Renderer-only measurements on the GTX 660 stayed near the 30 fps target, with one long interval in the Uetliberg run. The installed app loaded without reported errors, and all 15 protected settings/records/private-course files and existing activities were preserved. The [verification record](docs/verification-course-scenery-2026-11-29.json) retains hashes, capture specifications and results. The GPX workflow now also invalidates old visual approval when the road-join or alpine-ground implementation changes.
+
+This is a review of selected sections, not whole-course visual approval or a new physical-device test. A returning branch at the lower Eiger turnaround still shows some coarse angular edging; scenery remains procedural and needs an on-bike assessment of feel.
+
 ## 29 November 2026 · A clearer project overview and current brake documentation
 
 The README is shorter and introduces the simulator, Track Lab and Bluetooth brakes in one place. It shows the current Gurten animation, an aligned recording in Track Lab and a photo of the printed Maneta v02 levers. Setup, hardware references and test details stay in the linked guides.

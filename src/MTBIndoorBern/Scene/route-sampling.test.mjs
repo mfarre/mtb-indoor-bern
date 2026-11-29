@@ -43,6 +43,14 @@ for(const invalid of [{length:20,points:[point(0),point(0)]},{length:20,points:[
 const fixture=JSON.parse(await readFile(new URL('route-parity-fixture.json',import.meta.url),'utf8')),sampler=createRouteSampler(fixture.course);
 for(const testCase of [fixture,...(fixture.additionalCases??[])]){const sampler=createRouteSampler(testCase.course);for(const item of testCase.samples){const f=sampler.frame(item.distance),actual=[f.point.x,f.point.y,f.point.z,f.point.alt,f.point.grade,f.tangent.x,f.tangent.y,f.tangent.z,f.curvature,f.horizontalScale,f.spatialScale,sampler.advance(item.distance,3.25)];actual.forEach((v,i)=>near(v,item.values[i],1e-8));}}
 const compoundCourse=fixture.additionalCases.find(c=>c.course.geometryHints).course,compoundSnapshot=JSON.stringify(compoundCourse),compound=createRouteSampler(compoundCourse),unmodified=createRouteSampler({...compoundCourse,geometryHints:null});
+const eigerShort=fixture.additionalCases.find(c=>c.name==='eiger-rounded-short-leg').course;
+for(const mirror of [1,-1]){
+ const input={...eigerShort,points:eigerShort.points.map(p=>({...p,x:p.x*mirror}))},saved=JSON.stringify(input),route=createRouteSampler(input);
+ let peak=0;for(let d=30;d<50;d+=.001)peak=Math.max(peak,Math.abs(route.frame(d).curvature));
+ assert.ok(peak>.5&&peak<1.05,'the real Eiger corner retains its turn without a false21cm radius from a redundant11cm leg');
+ for(const p of input.points){near(route.sample(p.d).y,p.y);near(route.sample(p.d).alt,p.alt);}
+ assert.equal(JSON.stringify(input),saved,'short-leg correction never edits source coordinates, heights or chainage');
+}
 let compoundPeak=0,oldPeak=0;
 for(let d=25;d<45;d+=.005){compoundPeak=Math.max(compoundPeak,Math.abs(compound.frame(d).curvature));oldPeak=Math.max(oldPeak,Math.abs(unmodified.frame(d).curvature));}
 assert.ok(oldPeak>.7,'fixture represents the actual crowded Gurten bend');near(compoundPeak,1/3,1e-9);

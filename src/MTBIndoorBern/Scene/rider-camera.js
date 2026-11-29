@@ -35,7 +35,10 @@ export function riderCameraTargets(sampler,distance,{speed=0,moving=true,stable=
  // Tight bends shorten the preview instead of magnifying the local tangent.
  const previewMetres=clamp((2.3+Math.min(velocity,15)*.28)/(1+Math.abs(curvature)*3.5),1.25,6);
  const preview=sampler.sample(advance(previewMetres));
- const previewHeading=Math.atan2(preview.x-frame.point.x,preview.z-frame.point.z);
+ const previewX=preview.x-frame.point.x,previewZ=preview.z-frame.point.z;
+ // At the finish the look-ahead point coincides with the bike. atan2(0,0)
+ // would invent a last-frame glance toward world north instead of the trail.
+ const previewHeading=Math.hypot(previewX,previewZ)>1e-6?Math.atan2(previewX,previewZ):bodyHeading;
  const headHeading=bodyHeading+clamp(angle(previewHeading-bodyHeading),-.35,.35);
  const bodyBank=moving?clamp(Math.atan(curvature*velocity*velocity/9.81),-.23,.23):0;
  const headRoll=bodyBank*(stable?.12:.24);

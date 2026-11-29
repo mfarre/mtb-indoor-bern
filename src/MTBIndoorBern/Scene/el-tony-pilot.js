@@ -9,7 +9,7 @@ function paintedTexture(size,paint){
  const texture=new T.CanvasTexture(canvas);texture.colorSpace=T.SRGBColorSpace;
  texture.anisotropy=4;return texture;
 }
-function leafSprigTexture(){
+export function leafSprigTexture(){
  const r=pilotRandom(908);
  return paintedTexture(512,(c,s)=>{
   // Separate leafy twigs and visible negative space, instead of a solid crown disc.
@@ -26,7 +26,7 @@ function leafSprigTexture(){
   }
  });
 }
-function fernTexture(){
+export function fernTexture(){
  return paintedTexture(256,(c,s)=>{
   const r=pilotRandom(44);
   for(let f=0;f<7;f++){
@@ -71,7 +71,7 @@ export function createPilotTreeGeometry(variant){
  }
  return {wood:mergeGeometries(wood),leaves:mergeGeometries(leaves)};
 }
-function createUnderstoryGeometry(){
+export function createUnderstoryGeometry(){
  const r=pilotRandom(682),wood=[],leaves=[];
  for(let b=0;b<4;b++){const a=b*2.399,tip=new T.Vector3(Math.cos(a)*.20,.60+r()*.24,Math.sin(a)*.20);wood.push(limb([new T.Vector3(0,0,0),new T.Vector3(tip.x*.3,.36,tip.z*.3),tip],.013,5,4));}
  for(let k=0;k<38;k++){const angle=k*2.399,rad=.12+r()*.19,y=.25+r()*.65,plane=new T.PlaneGeometry(.36+r()*.14,.30+r()*.13);plane.rotateX(-.55+(r()-.5)*1.7);plane.rotateY(r()*6.28);plane.translate(Math.cos(angle)*rad,y,Math.sin(angle)*rad);leaves.push(plane);}
