@@ -4,6 +4,22 @@
 
 This log records completed project milestones, their evidence and their limitations, newest first. Each entry describes the state at that date; the [current guides](docs/README.md) describe the latest behavior. Earlier entries and dated verification reports keep their original results. Planning work is identified explicitly when it has not been implemented or tested.
 
+## 11 December 2026 · Gentler Eiger resistance and finishing a paused workout
+
+A training report prompted a full Eiger profile review. The early valley and crest exist in the official GPX; the evidence does not justify flattening them. Trainer commands now add a separate **2 Nm/s automatic rise limit**, with bounded ordinary reductions and prompt release for easier gears, low cadence and zero targets. Intentional harder shifts retain a finite calibrated response allowance. Long climbs still reach the original force-model target, and the geographical profile, displayed slope and guided calibration sequence remain unchanged.
+
+Four synthetic fixed-gear traversals cover the entire Eiger course using its surface classifications. At a steady 65 rpm, maximum automatic command rise falls **36.48 → 13.61 W/s** against the comparison's 5.36 Nm/s configuration. These are offline model results, not a measurement of physical trainer response or a replay of a personal workout. The [bike guide](docs/bike-calibration.md) also documents a custom **57T** extra climbing gear: roughly 10.5% less rollout than the previous 51T, while retaining the existing twelve ratios. The app's default cassette is unchanged.
+
+The scenery review smooths **43 estimated road-width boundaries**: the largest adjacent-row width step falls from **2.029 m to 0.0793 m**. Road, terrain clearance, plants and race furniture share the same width. Captured Eiger turnarounds also revealed that duplicate-pass hiding could cut off the next connected arm. Eiger now retains the immediate 100 m chainage neighbourhood, applying the same visibility decision to road and supporting earth. Coordinates and elevations remain intact. The [Eiger review](docs/eiger-ride-review.md) records source findings, captures, checks and remaining approximations; the [GPX import workflow](docs/course-import-workflow.md) keeps these lessons for future courses.
+
+![Eiger return arm before and after the visibility correction](docs/images/eiger-switchback-comparison.gif)
+
+**Pause → Finish ride** now completes an unfinished real workout without requiring the course finish. It releases trainer control, preserves the recording ID and totals, and opens the same summary used at the finish line. **Save TCX** exports the recorded power, cadence and available heart rate with virtual distance, without outdoor GPS coordinates. Pause/resume continues the existing workout; a lost sensor signal never finalizes it automatically. [Activity and Strava guide](docs/activities-strava.md).
+
+![Workout summary after ending a paused ride; synthetic test data](docs/images/workout-summary-2026-12-11.jpg)
+
+Validation includes Windows builds and offline self-tests for both distributions, the full-course Eiger response regression, geometry/support checks, and 15 activity UI regressions. A labelled synthetic browser fixture exercised real/demo pause, completion, summary selection, export failure/retry and successful-export acknowledgement. Private activity files, device settings and workout exports remain outside Git. Physical trainer validation and an actual Strava import are not claimed. [Verification record](docs/verification-eiger-workouts-2026-12-11.json).
+
 ## 29 November 2026 · Grounded trails and research on speed perception
 
 ### Closing the gap beneath the trail

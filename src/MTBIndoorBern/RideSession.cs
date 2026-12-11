@@ -58,6 +58,7 @@ internal sealed class RideSession
     public bool Running => Mode is "ride" or "demo";
     public bool Live => Mode == "ride";
     public bool Busy { get; private set; }
+    public bool CanFinish => !Busy && Mode == "paused" && !IsDemo && !Practice && activityRecorder is { IsComplete: false, ActiveSeconds: > 0 };
     public bool IsDemo { get; private set; }
     public int DemoSpeed { get; private set; } = 1;
     public bool Practice { get; private set; }
@@ -171,7 +172,7 @@ internal sealed class RideSession
             if (Running) return;
             if (!demo && (!Fresh || trainer.Control?.SupportsPower!=true||!trainer.Cadence.HasValue))
                 throw new InvalidOperationException("Waiting for KICKR power and cadence. Pedal for a few seconds, then start again.");
-            if (Distance >= course.Length || IsDemo != demo) ResetProgress();
+            if (Mode == "finished" || Distance >= course.Length || IsDemo != demo) ResetProgress();
             IsDemo = demo;
             if (!demo) Practice = false;
             if (!demo)
@@ -196,7 +197,9 @@ internal sealed class RideSession
         }
         catch (Exception e)
         {
-            await ReleaseControlAsync(); Mode = "paused"; Message = e.Message; log(e.Message);
+            await ReleaseControlAsync();
+            if (Mode != "finished" || activityRecorder?.IsComplete != true) Mode = "paused";
+            Message = e.Message; log(e.Message);
         }
         finally { Busy = false; operations.Release(); }
     }
@@ -206,12 +209,33 @@ internal sealed class RideSession
         await operations.WaitAsync(); Busy = true;
         try
         {
-            Mode = Distance >= course.Length ? "finished" : "paused"; Velocity = 0;
+            Mode = Mode == "finished" || Distance >= course.Length ? "finished" : "paused"; Velocity = 0;
             activityRecorder?.Pause();
             if (Mode == "finished") FinishActivity(); else PublishActivity();
             Descent.Invalidate(); ResetBrakeInputs();
             Message = reason ?? "Ride paused · resistance released";
             string? failure = await ReleaseControlAsync();
+            if (failure is not null) Message += " · " + failure;
+            log(Message);
+        }
+        finally { Busy = false; operations.Release(); }
+    }
+
+    public async Task FinishAsync()
+    {
+        await operations.WaitAsync();
+        try
+        {
+            // A signal loss only pauses. Completion always needs this explicit
+            // paused-ride action, or the existing course-finish boundary.
+            if (!CanFinish) return;
+            Busy = true;
+            Velocity = 0; activityRecorder!.Pause();
+            Descent.Invalidate(); ResetBrakeInputs();
+            string? failure = await ReleaseControlAsync();
+            Mode = "finished";
+            FinishActivity();
+            Message = "Workout finished · review your statistics and save a TCX file";
             if (failure is not null) Message += " · " + failure;
             log(Message);
         }
@@ -321,6 +345,8 @@ internal sealed class RideSession
             presentationEpoch, stateSequence = ++stateSequence, shiftSequence, hostTimeMs = Environment.TickCount64,
             calories = EstimatedCalories, workKj = WorkKj, energyMeasuredSeconds = EnergyMeasuredSeconds,
             activityId = !IsDemo && !Practice && activityRecorder?.ActiveSeconds > 0 ? activityRecorder.Id : null,
+            canFinish = CanFinish,
+            activityComplete = !IsDemo && !Practice && activityRecorder?.IsComplete == true,
             presentation = (preferences?.Data.Presentation ?? new PresentationPreferences()).Snapshot(),
             surface = Trail.SurfaceAt(Distance), audio = new { coasting, brake = audioBrake, synthetic = IsDemo },
             climbed = Climbed, grade = p.Grade, altitude = p.Alt, gear = Gear, weight = RiderKg, difficulty = Difficulty, busy = Busy,
@@ -490,6 +516,46 @@ internal sealed class RideSession
         archiveRide.PauseAsync().GetAwaiter().GetResult();
         if (archiveRide.CurrentActivity?.IsComplete != true || archiveRide.EstimatedCalories is null)
             throw new Exception("Course finish retains the completed calorie summary");
+
+        var earlyFinish = new RideSession(course, trainer, heart, _ => { });
+        earlyFinish.activityRecorder = new("test", "Synthetic early finish", activityStart, 100);
+        earlyFinish.activityRecorder.Record(activityStart.AddSeconds(1), 1, 106, 200, 80, 120, true);
+        earlyFinish.activityRecorder.Record(activityStart.AddSeconds(2), 1, 112, 220, 82, 121, true);
+        earlyFinish.Mode = "ride"; earlyFinish.Distance = 112; earlyFinish.Elapsed = 2; earlyFinish.Climbed = 3;
+        var completed = new List<RideActivity>();
+        earlyFinish.ActivityChanged += activity => { if (activity.IsComplete) completed.Add(activity); };
+        earlyFinish.FinishAsync().GetAwaiter().GetResult();
+        if (earlyFinish.CurrentActivity?.IsComplete != false || earlyFinish.Mode != "ride")
+            throw new Exception("Finish action cannot end an unpaused real ride");
+        earlyFinish.PauseAsync("Synthetic signal loss").GetAwaiter().GetResult();
+        var pausedView = JsonSerializer.SerializeToElement(earlyFinish.Snapshot());
+        if (!earlyFinish.CanFinish || completed.Count != 0 || earlyFinish.CurrentActivity?.IsComplete != false ||
+            !pausedView.GetProperty("canFinish").GetBoolean() || pausedView.GetProperty("activityComplete").GetBoolean())
+            throw new Exception("A lost signal pauses without ending the workout and leaves an explicit finish action");
+        string? earlyId = earlyFinish.CurrentActivity?.Id;
+        Task.WhenAll(earlyFinish.FinishAsync(), earlyFinish.FinishAsync()).GetAwaiter().GetResult();
+        earlyFinish.ResumeAsync().GetAwaiter().GetResult();
+        earlyFinish.PauseAsync().GetAwaiter().GetResult();
+        earlyFinish.FinishActivity();
+        var ended = earlyFinish.CurrentActivity;
+        var finishedView = JsonSerializer.SerializeToElement(earlyFinish.Snapshot());
+        if (completed.Count != 1 || ended?.Id != earlyId || ended?.IsComplete != true || earlyFinish.Mode != "finished" || earlyFinish.CanFinish ||
+            earlyFinish.Distance != 112 || earlyFinish.Elapsed != 2 || earlyFinish.Climbed != 3 || earlyFinish.Velocity != 0 ||
+            ended.ActiveSeconds != 2 || ended.DistanceMeters != 12 || ended.MechanicalWorkJoules != 420 || trainer.Control is not null ||
+            !finishedView.GetProperty("activityComplete").GetBoolean() || finishedView.GetProperty("canFinish").GetBoolean())
+            throw new Exception("Explicit early finish is final and idempotent, retaining measured totals and releasing trainer control");
+        if (!ActivityExport.CanExport(ended) || ActivityExport.ToTcxBytes(ended).Length == 0)
+            throw new Exception("An early-finished measured workout must be ready for TCX export");
+        earlyFinish.StartAsync(false).GetAwaiter().GetResult();
+        if (earlyFinish.Mode != "finished" || earlyFinish.CurrentActivity?.Id != earlyId)
+            throw new Exception("Starting without a trainer must not reopen or erase the completed workout");
+        earlyFinish.StartAsync(true).GetAwaiter().GetResult();
+        if (earlyFinish.Distance != 0 || earlyFinish.Elapsed != 0 || earlyFinish.CurrentActivity is not null || completed.Count != 1)
+            throw new Exception("A new ride after an early finish must reset progress without saving a duplicate workout");
+        earlyFinish.PauseAsync().GetAwaiter().GetResult();
+        earlyFinish.FinishAsync().GetAwaiter().GetResult();
+        if (earlyFinish.Mode != "paused" || earlyFinish.CanFinish || earlyFinish.CurrentActivity is not null)
+            throw new Exception("Paused demo cannot create or finish a real workout");
 
         var profileStore = new PreferencesStore(Path.Combine(Path.GetTempPath(), "MtbRideProfile-" + Guid.NewGuid().ToString("N") + ".json"), false);
         profileStore.Data.RiderKg = 83; profileStore.Data.Difficulty = .6; profileStore.Data.Chainring = 28;

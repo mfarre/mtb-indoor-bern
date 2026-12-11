@@ -30,4 +30,4 @@ assert.ok(edges[1].x-edges[0].x>.4,'opposing road footprints leave a visible gro
 const before=renderer.roadMesh.geometry.index.count;
 renderer.updateRoadVisibility(9381.899417016451,false);
 assert.ok(renderer.roadMesh.geometry.drawRange.count>0&&renderer.roadMesh.geometry.drawRange.count<=before);
-console.log(JSON.stringify({result:'PASS',centreRows:points.length,edges,footprintGapM:edges[1].x-edges[0].x,scope:'Eiger opposing arms only; source profile and visibility policy unchanged'}));
+console.log(JSON.stringify({result:'PASS',centreRows:points.length,edges,footprintGapM:edges[1].x-edges[0].x,scope:'Eiger opposing arms only; source profile unchanged, connected nearby arms retained'}));

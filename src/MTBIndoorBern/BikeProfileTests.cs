@@ -27,6 +27,14 @@ internal static class BikeProfileTests
         Near(BikeDynamics.Development(1, 32, bike), 2.3 * 32 / 51, 1e-10, "Gear rollout");
         Near(BikeDynamics.Ratio(100, 32, custom), 32.0 / 11, 1e-10, "Dynamic gear upper bound");
         Near(BikeDynamics.Ratio(-1, 32, custom), 32.0 / 52, 1e-10, "Dynamic gear lower bound");
+        var oneEasier = bike.Copy(); oneEasier.Sprockets = [57, .. bike.Sprockets];
+        Check(oneEasier.TryValidate(out _) && oneEasier.Sprockets.Length == bike.Sprockets.Length + 1,
+            "One additional climbing gear is a valid custom cassette");
+        for (int gear = 1; gear <= bike.Sprockets.Length; gear++)
+            Near(BikeDynamics.Ratio(gear + 1, 32, oneEasier), BikeDynamics.Ratio(gear, 32, bike), 1e-12,
+                "Adding one easier gear preserves every existing ratio exactly");
+        Near(BikeDynamics.Ratio(1, 32, oneEasier) / BikeDynamics.Ratio(1, 32, bike), 51.0 / 57, 1e-12,
+            "The extra 57T gear is one approximately 10.5 percent easier step");
         // Independent road-load reference: 89 kg, 10%, 70 rpm, 32x51, no wind.
         Near(BikeDynamics.TargetPower(10, 1, 1, 70, 75, 32, bike), 167.6248, .05, "Steady climbing power reference");
         Near(BikeDynamics.TargetTorque(10, 1, 1, 70, 75, 32, bike), 22.867, .02, "Steady climbing torque reference");

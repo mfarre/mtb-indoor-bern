@@ -3,6 +3,7 @@ import {createPilotTreeGeometry,createUnderstoryGeometry,leafSprigTexture,fernTe
 import {createAutumnBeechGeometry,beechAtlas,needles} from './dentenberg-woodland.js';
 import {indexWoodland,collectNearby,woodlandSeed} from './dentenberg-profile.js';
 import {COURSE_VEGETATION_IDS,COURSE_VEGETATION_LIMITS as LIMITS,vegetationZone,vegetationTreeStyle,vegetationRandom,vegetationLightWeight,meadowGroundWeight,buildingKeepout,plantCandidateAccepted} from './course-vegetation-profile.js';
+import {surveySurfaceAt as surface} from './course-surface.js';
 
 function merge(parts){const positions=[],normals=[],uv=[];for(const source of parts){const g=source.index?source.toNonIndexed():source;positions.push(...g.attributes.position.array);normals.push(...g.attributes.normal.array);uv.push(...g.attributes.uv.array);if(g!==source)g.dispose();source.dispose();}const geometry=new T.BufferGeometry();geometry.setAttribute('position',new T.Float32BufferAttribute(positions,3));geometry.setAttribute('normal',new T.Float32BufferAttribute(normals,3));geometry.setAttribute('uv',new T.Float32BufferAttribute(uv,2));geometry.computeBoundingSphere();return geometry;}
 function crossed(){const a=new T.PlaneGeometry(1,1);a.translate(0,.5,0);const b=a.clone();b.rotateY(Math.PI/2);return merge([a,b]);}
@@ -20,7 +21,6 @@ function meadowTexture(){const r=vegetationRandom(871);return painted(256,(c,s)=
 function meadowGroundTexture(){const r=vegetationRandom(881);const map=painted(512,(c,s)=>{c.fillStyle='#76834c';c.fillRect(0,0,s,s);for(let i=0;i<42000;i++){const x=r()*s,y=r()*s;c.strokeStyle=['#7c8d50','#8c995a','#627442','#a2aa6b','#59693c','#7f8a54'][i%6];c.globalAlpha=.25+r()*.5;c.lineWidth=.5+r()*1.4;c.beginPath();c.moveTo(x,y);c.lineTo(x+(r()-.5)*5,y-1-r()*8);c.stroke();}c.globalAlpha=1;});map.wrapS=map.wrapT=T.RepeatWrapping;return map;}
 function pooled(geometry,material,budget,group,shadow=false){const mesh=new T.InstancedMesh(geometry,material,budget);mesh.count=0;mesh.frustumCulled=false;mesh.castShadow=shadow;mesh.receiveShadow=true;group.add(mesh);return mesh;}
 function place(mesh,items,transform){const o=new T.Object3D();for(let i=0;i<items.length;i++){const v=items[i];o.position.set(v.x,v.y,v.z);o.rotation.set(0,v.yaw??0,0);o.scale.setScalar(1);transform(o,v);o.updateMatrix();mesh.setMatrixAt(i,o.matrix);}mesh.count=items.length;mesh.instanceMatrix.needsUpdate=true;}
-function surface(engine,d){return engine.survey.segments.find(s=>d>=s.from&&d<s.to)??engine.survey.segments.at(-1);}
 function pointAt(engine,d,offset){const p=engine.at(d),a=engine.at(d-.5),b=engine.at(d+.5),l=Math.hypot(b.x-a.x,b.z-a.z)||1;p.x-=(b.z-a.z)/l*offset;p.z+=(b.x-a.x)/l*offset;p.y=engine.localGround(p.x,p.z);return p;}
 export function prepareCourseVegetation(engine){
  if(!COURSE_VEGETATION_IDS.includes(engine.info.id)||!engine.survey||engine.courseVegetationEnabled===false)return;

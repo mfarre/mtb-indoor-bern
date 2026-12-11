@@ -15,6 +15,8 @@ Open the settings cog and choose **Bike & calibration**. Opening this screen pau
 
 Press **Save profile**. The settings apply to the game and persist when the app reopens. Changing weights, wheel circumference, gearing, assistance, gradient percentage or the physical-gear note makes the previous calibration result inapplicable. Changing only the profile name or course does not invalidate it.
 
+To add just one easier virtual gear to the default cassette, use `57, 51, 45, 39, 33, 28, 24, 21, 18, 16, 14, 12, 10`. The new gear 1 has about 10.5% less rollout than the previous 51T lowest gear; the previous twelve ratios remain, shifted to positions 2–13. This is a custom virtual option, not a claim about a physical 57T cassette. It does not change the app's default gearing or other saved profiles. Save it through the existing custom-cassette field; a previous guided calibration becomes inapplicable after the gearing change.
+
 ![Bicycle profile settings](images/bike-profile.png)
 
 ## Guided response test
@@ -25,7 +27,9 @@ Press **Save profile**. The settings apply to the game and persist when the app 
 4. Follow the instructions: **70 → 110 → 70 W** at approximately 70 rpm, transition to **80–90 rpm**, then **110 → 70 W** at approximately 85 rpm. The sequence takes about two minutes, plus the initial wait.
 5. If every stage has enough stable data and the KICKR confirms the final load release, the result is saved automatically. The screen shows **Calibration current** when the same profile and trainer are connected.
 
-The test measures settling time and tracking of the 70–110 W targets. It adjusts the torque increase rate between **3 and 6 Nm/s**, with commands at least one second apart. Without a valid result, the game uses **5 Nm/s**. In a normal ride, terrain-driven torque reductions are limited to twice the increase rate. Shifting to an easier gear, low-cadence assistance and zero targets reduce load promptly; stopping or pausing still releases trainer control. The response test itself retains its original sequence and load-release behavior.
+The test measures settling time and tracking of the 70–110 W targets. It adjusts the configured torque increase rate between **3 and 6 Nm/s**, with commands at least one second apart. Without a valid result, that configured rate is **5 Nm/s**. Ordinary riding adds a separate comfort limit: automatic torque increases are capped at **2 Nm/s**, or a slower configured rate, and ordinary terrain reductions at twice that rate. At a steady 65 rpm, the rise cap is approximately **13.6 W/s**. A long delayed update cannot accumulate a sudden catch-up increase.
+
+An intentional harder shift may use the configured response only for the extra torque attributable to that shift. Its allowance is cleared after settling, an easier shift, a substantial cadence change, a profile/surface change or a reset. Shifting to an easier gear, low-cadence assistance and zero targets reduce load promptly; stopping or pausing still releases trainer control. Sustained climbs eventually reach their original target. The guided response test itself retains its original sequence and load-release behavior. [Eiger audit and response checks](eiger-ride-review.md).
 
 **Stop and release load**, Esc, closing the screen or losing focus cancels the test. It also stops if fresh telemetry is missing, the trainer disconnects or cadence drops too low. A cancelled test or poor target tracking does not create a new result. Any previously valid result is retained. **Delete this calibration** explicitly restores the standard response.
 

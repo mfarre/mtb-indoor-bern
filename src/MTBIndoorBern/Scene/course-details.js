@@ -5,12 +5,13 @@ import {configureCourseVegetationGround} from './course-vegetation.js';
 import {createAlpineGround} from './alpine-ground.js';
 import {prepareCourseRoadJoins,roadCrossSection,createRoadJoinLimits} from './road-ribbon.js';
 import {buildTrailSupport,isRoadPassVisible} from './trail-support.js';
+import {surveySurfaceAt as surfaceAt} from './course-surface.js';
+export {surfaceAt};
 const rng=(seed=61)=>()=>((seed=(1664525*seed+1013904223)>>>0)/4294967296);
 function texture(paint){const c=document.createElement('canvas');c.width=c.height=512;paint(c.getContext('2d'),512);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=8;return t;}
 function aggregate(kind){const r=rng(kind==='asphalt'?44:97);return texture((c,s)=>{c.fillStyle=kind==='asphalt'?'#555955':'#827e6d';c.fillRect(0,0,s,s);for(let i=0;i<45000;i++){const v=r()*65+35;c.fillStyle=kind==='asphalt'?`rgba(${v},${v+3},${v+2},.35)`:`rgba(${v+45},${v+40},${v+25},.6)`;const w=kind==='asphalt'?.4+r()*1.5:1+r()*4;c.fillRect(r()*s,r()*s,w,w*.65);}if(kind==='asphalt'){c.strokeStyle='#323735';c.lineWidth=.8;for(let i=0;i<4;i++){c.beginPath();let x=r()*s;c.moveTo(x,0);for(let y=0;y<s;y+=20){x+=(r()-.5)*12;c.lineTo(x,y);}c.stroke();}}});}
 function genericLeafFloor(){const r=rng(771);return texture((c,s)=>{c.fillStyle='#625444';c.fillRect(0,0,s,s);for(let i=0;i<26000;i++){c.fillStyle=`rgba(${35+r()*60},${30+r()*45},${22+r()*30},.3)`;c.fillRect(r()*s,r()*s,1+r()*3,1+r()*3);}for(let i=0;i<2000;i++){c.save();c.translate(r()*s,r()*s);c.rotate(r()*Math.PI*2);c.fillStyle=['#7c6245','#a68c61','#9a784c','#b39e76','#675640'][i%5];c.beginPath();c.ellipse(0,0,2+r()*5,1+r()*2,0,0,Math.PI*2);c.fill();c.restore();}});}
 function summerForestFloor(){const r=rng(347);return texture((c,s)=>{c.fillStyle='#615d43';c.fillRect(0,0,s,s);for(let i=0;i<29000;i++){c.fillStyle=`rgba(${38+r()*50},${43+r()*50},${24+r()*34},.4)`;c.fillRect(r()*s,r()*s,1+r()*3,1+r()*3);}for(let i=0;i<1600;i++){const x=r()*s,y=r()*s;c.strokeStyle=i%4?'#94866b':'#68714a';c.lineWidth=.5;c.beginPath();c.moveTo(x,y);c.lineTo(x+(r()-.5)*9,y+(r()-.5)*9);c.stroke();}});}
-export function surfaceAt(renderer,d){const segs=renderer.survey?.segments;return segs?.find(s=>d>=s.from&&d<s.to)??segs?.at(-1)??{surface:'gravel',width:2.8,forest:false};}
 function groundTriangleSurface(height){
  const grid=new Map(),vertex=(ix,iz)=>{const key=ix+','+iz;if(!grid.has(key))grid.set(key,height(ix*2,iz*2)-.025);return grid.get(key);};
  return(x,z)=>{const fx=x/2,fz=z/2,ix=Math.floor(fx),iz=Math.floor(fz),a=fx-ix,b=fz-iz;return a+b<=1?vertex(ix,iz)*(1-a-b)+vertex(ix+1,iz)*a+vertex(ix,iz+1)*b:vertex(ix+1,iz+1)*(a+b-1)+vertex(ix+1,iz)*(1-b)+vertex(ix,iz+1)*(1-a);};
@@ -51,7 +52,7 @@ export function buildSurveyRoad(renderer){
  const order=['asphalt','gravel','leaves','earth'];
  const roadKind=d=>{const kind=order.indexOf(surfaceAt(renderer,d).surface);return kind===3&&renderer.pilotAt?.(d)?4:kind;};
  const roadMaterials=order.map(k=>renderer.surveyMaterials[k]);if(renderer.elTonyPilot)roadMaterials.push(renderer.elTonyPilot.materials.earth);
- const mesh=ribbon(renderer,q=>{const s=surfaceAt(renderer,q.d);const w=(renderer.featureWidth?.(q.d,s.width)??s.width)*(1+(s.surface==='earth'?0:s.forest?.07:.015)*Math.sin(q.d*.13));return [-1,-.82,0,.82,1].map(side=>({off:side*w/2+(Math.abs(side)===1?pilotEdgeOffset(q.d,side,!!renderer.elTonyPilot):0),lift:.062,color:s.surface==='leaves'?(renderer.dentenbergWoodland?'#ffffff':'#a09b8c'):s.surface==='earth'?(renderer.pilotAt?.(q.d)&&Math.abs(side)===1?'#b7ad96':'#ffffff'):'#dedbd0'}));},roadMaterials,true);
+ const mesh=ribbon(renderer,q=>{const s=surfaceAt(renderer,q.d);const w=(renderer.featureWidth?.(q.d,s.width)??s.width)*(1+(s.roadEdgeVariation??(s.surface==='earth'?0:s.forest?.07:.015))*Math.sin(q.d*.13));return [-1,-.82,0,.82,1].map(side=>({off:side*w/2+(Math.abs(side)===1?pilotEdgeOffset(q.d,side,!!renderer.elTonyPilot):0),lift:.062,color:s.surface==='leaves'?(renderer.dentenbergWoodland?'#ffffff':'#a09b8c'):s.surface==='earth'?(renderer.pilotAt?.(q.d)&&Math.abs(side)===1?'#b7ad96':'#ffffff'):'#dedbd0'}));},roadMaterials,true);
  renderer.roadMesh=mesh;
  // Use the final road vertices, including narrowed switchback shoulders, as
  // exact anchors for the earthen support. Do not reconstruct a second road.
@@ -63,7 +64,7 @@ export function buildSurveyRoad(renderer){
  const original=mesh.geometry.index.array.slice(),visible=new original.constructor(original.length);
  renderer.updateRoadVisibility=(distance,overview=false)=>{const rider=renderer.at(distance);let n=0,group=-1,groupStart=0;mesh.geometry.clearGroups();
   for(let i=1;i<ps.length;i++){const a=ps[i-1],b=ps[i],d=(a.d+b.d)/2,near=Math.hypot((a.x+b.x)/2-rider.x,(a.z+b.z)/2-rider.z);
-   if(!isRoadPassVisible({distance,riderX:rider.x,riderZ:rider.z,a,b,overview}))continue;
+   if(!isRoadPassVisible({distance,riderX:rider.x,riderZ:rider.z,a,b,overview,courseId:renderer.info?.id}))continue;
    const kind=roadKind(d);if(kind!==group){if(n>groupStart)mesh.geometry.addGroup(groupStart,n-groupStart,group);group=kind;groupStart=n;}
    visible.set(original.subarray((i-1)*24,i*24),n);n+=24;
   }
@@ -95,7 +96,7 @@ function buildSurveyGround(renderer){
   if(baseIndices[kind].length)g.addGroup(kindStarts[kind],baseIndices[kind].length,kind);
   let start=-1,count=0;
   const flush=()=>{if(count)g.addGroup(start,count,kind);start=-1;count=0;};
-  for(const s of byKind[kind]){if(!isRoadPassVisible({distance,riderX:rider.x,riderZ:rider.z,a:ps[s.index],b:ps[s.index+1],overview})){flush();continue;}if(start<0)start=s.drawStart;count+=s.count;}
+  for(const s of byKind[kind]){if(!isRoadPassVisible({distance,riderX:rider.x,riderZ:rider.z,a:ps[s.index],b:ps[s.index+1],overview,courseId:renderer.info?.id})){flush();continue;}if(start<0)start=s.drawStart;count+=s.count;}
   flush();
  }};
  renderer.trailSupport={geometry:support,baseVertex,groundSurface:ground,segments:supportSegments};

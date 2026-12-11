@@ -4,7 +4,7 @@
 
 The simulator displays **EST. KCAL** during real trainer rides and keeps a local activity recording. Open the settings cog and choose **Activities** to review a ride, save a TCX file and open Strava's file uploader. Uploading remains a deliberate action on Strava; the simulator does not connect to your Strava account or publish automatically.
 
-![Activities and Strava export, using a labelled synthetic test recording](images/activities-strava.png)
+![Workout summary after finishing a paused ride, using labelled synthetic test data](images/workout-summary-2026-12-11.jpg)
 
 *The screenshot uses synthetic test data. It shows a local export, not a published Strava activity.*
 
@@ -27,8 +27,8 @@ Strava may show a different calorie total because it supports third-party values
 
 ## Save a ride to Strava
 
-1. Ride with the trainer connected. Open **Activities** when you want to review the recording.
-2. Select the saved ride and choose **1 · Save TCX**. Save the file somewhere you can find it.
+1. Ride with the trainer connected. To end before the course finish, choose **Pause**, then **Finish ride**. The workout summary opens automatically, just as it does when you complete the course. It shows active time, virtual distance, estimated calories, average power and measured work.
+2. Choose **1 · Save TCX**. Save the file somewhere you can find it. You can also review previous recordings through **Settings → Activities**.
 3. Choose **2 · Open Strava ↗**, or visit [Strava's file uploader](https://www.strava.com/upload/select).
 4. Sign in to Strava if necessary, select the TCX file, mark the ride as indoor, and review its title, details and visibility before saving it there.
 
@@ -37,6 +37,8 @@ Strava documents manual uploads of TCX, FIT and GPX workout files up to 25 MB. T
 The local **Save TCX** confirmation means the file was saved on this PC. Opening the Strava page does not mean the activity has been uploaded. This feature needs no Strava API client ID or secret. A separate automatic integration would require a registered application and OAuth authorization; Strava's current [developer getting-started guide](https://developers.strava.com/docs/getting-started/) also states that creating an API application requires a subscription.
 
 Export the final version of a ride once. A resumed ride keeps its original identity and start time; uploading an earlier checkpoint and then its completed version can produce a duplicate warning in Strava. Re-exporting does not update an existing Strava activity automatically.
+
+**Pause** leaves the current workout open: choose **Resume ride** to continue the same recording, or **Finish ride** to end it and keep its totals. A lost Bluetooth signal only pauses the ride; it does not finish or discard the workout. Finishing releases trainer control before opening the summary and saves the completed recording under its existing ID. Closing the summary leaves the workout finished; starting again creates a new ride from the selected course start.
 
 ## What the file contains
 

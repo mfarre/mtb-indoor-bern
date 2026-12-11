@@ -25,7 +25,7 @@ const audio=Object.fromEntries(['unlock','update','setPreferences','silence','di
 }]));
 const send=(action,extra={})=>{
  if(['start','demo','practice','resume','preview'].includes(action))audio.unlock();
- if(['pause','stop','devices','brake-setup','course','profile-request','activities-open','error'].includes(action)){audio.silence();brakePresentation.reset();}
+ if(['pause','finish','stop','devices','brake-setup','course','profile-request','activities-open','error'].includes(action)){audio.silence();brakePresentation.reset();}
  return bridge?.postMessage({action,...extra});
 };
 const format=(v,n=0)=>Number(v).toLocaleString('en-GB',{minimumFractionDigits:n,maximumFractionDigits:n});
@@ -85,7 +85,7 @@ function refreshHud(){
  $('progress').style.width=`${Math.min(100,state.distance/(state.length??info?.length??1)*100)}%`;$('profile-distance').textContent=`${format(state.distance/1000,1)} km`;
  $('status').textContent=state.settingsWarning??state.message??'Preparing course…';$('connection-dot').classList.toggle('on',state.control);$('mode-tag').textContent=state.demo&&running?'DEMO · NO TRAINER CONTROL':'MTB INDOOR · SWITZERLAND';
  $('start').textContent=state.mode==='paused'&&state.elapsed>0?'Resume ride →':state.mode==='finished'?'Start again →':'Start ride →';
- $('pause').disabled=(!running&&!pausedDemo)||state.busy;$('pause').textContent=pausedDemo?'▶ Resume demo':'Pause';for(const id of['start','demo','stop'])$(id).disabled=!!state.busy;
+ $('pause').disabled=(!running&&state.mode!=='paused')||state.busy;$('pause').textContent=state.mode==='paused'?(state.demo?'▶ Resume demo':'▶ Resume ride'):'Pause';for(const id of['start','demo','stop'])$(id).disabled=!!state.busy;
  const demoSpeed=$('demo-speed'),rate=state.demoSpeed??1,nextRate=rate===8?1:rate*2;
  demoSpeed.hidden=state.practice||!(state.demo&&(state.mode==='demo'||state.mode==='paused'));demoSpeed.disabled=!!state.busy;
  demoSpeed.textContent=`⏩ Demo ×${rate}`;demoSpeed.title=`Speed ×${rate}. Click to switch to ×${nextRate}`;

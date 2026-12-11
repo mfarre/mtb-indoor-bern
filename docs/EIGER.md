@@ -6,6 +6,8 @@ Ride the organisers' published **20 km GPX course around Grindelwald**, recreate
 
 **Included route: 19.48 km, approximately 874 m of climbing.**
 
+The [December ride-quality review](eiger-ride-review.md) covers the early rollers, gentler trainer response, continuous road widths and connected switchback arms. It preserves the published geographical profile.
+
 ![Summer ride through three Eiger course excerpts](images/eiger-summer-race.gif)
 
 ## Choose where to start

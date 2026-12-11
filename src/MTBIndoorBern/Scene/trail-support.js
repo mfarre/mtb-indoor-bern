@@ -4,10 +4,16 @@ const signedArea=(a,b,c)=>(b.x-a.x)*(c.z-a.z)-(b.z-a.z)*(c.x-a.x);
 
 // Recorded out-and-back passes can occupy the same horizontal position at
 // different barometric heights. The road and its earth must use one policy.
-export function isRoadPassVisible({distance,riderX,riderZ,a,b,overview=false,radius=28}) {
+export function isRoadPassVisible({distance,riderX,riderZ,a,b,overview=false,radius=28,courseId=null}) {
  if(overview)return true;
  const near=Math.hypot((a.x+b.x)/2-riderX,(a.z+b.z)/2-riderZ);
- return !(near<radius&&Math.abs((a.d+b.d)/2-distance)>near*2+8);
+ const chainageGap=Math.abs((a.d+b.d)/2-distance);
+ // Eiger's connected return arms at 9.378 and 13.437 km are not duplicate
+ // laps. The old proximity heuristic cut the next road and its soil in half
+ // while approaching the turn. Preserve this bounded local neighbourhood;
+ // distinct passes farther away in source chainage keep the existing mask.
+ if(courseId==='eiger-20'&&chainageGap<=100)return true;
+ return !(near<radius&&chainageGap>near*2+8);
 }
 
 /**

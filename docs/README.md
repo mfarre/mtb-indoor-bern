@@ -13,6 +13,7 @@
 ## Riding and courses
 
 - [Bike profile, gearing and guided calibration](bike-calibration.md)
+- [Eiger review: load transitions, lower gearing and road widths](eiger-ride-review.md)
 - [Activities, calories and manual Strava export](activities-strava.md)
 - [Braking, grip, practice and personal records](downhill.md)
 - [Dentenberg / Al Dente](DENTENBERG.md), [Gurten](GURTEN.md), [Eiger Bike Challenge 20 km](EIGER.md) and [Uetliberg](simulator.md#courses-and-data)
@@ -38,6 +39,7 @@ Each report records the tests performed on its date. The current guides describe
 
 | Area | Latest report |
 | --- | --- |
+| Eiger load/width/visibility review and finishing paused workouts | [11 December](verification-eiger-workouts-2026-12-11.json) |
 | Grounded trails across all four courses | [29 November](verification-grounded-trails-2026-11-29.json) |
 | Trail motion, corner grip and braking falls | [28 November](verification-trail-feel-2026-11-28.json) |
 | Native brake capture and compact ride controls | [28 November](verification-brake-capture-ui-2026-11-28.json) |

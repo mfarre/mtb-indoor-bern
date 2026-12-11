@@ -7,7 +7,7 @@ export function calorieDisplay(state={}){
 
 export function setupActivities(send,onOpen=()=>{}){
  const $=id=>document.getElementById(id),dialog=$('activities-dialog');
- let entries=[],selected=null,exportedId=null,pending=false,previousFocus,opened=false,requestSequence=0,pendingRequest=null;
+ let entries=[],selected=null,exportedId=null,pending=false,previousFocus,opened=false,requestSequence=0,pendingRequest=null,pendingSelection=null,summaryShownFor=null;
  const nextRequest=()=>`${Date.now()}-${++requestSequence}`;
  const text=(id,value)=>{$(id).textContent=value;};
  function select(id){selected=entries.find(entry=>entry.id===id)??null;exportedId=null;text('activity-notice','');render();}
@@ -33,11 +33,14 @@ export function setupActivities(send,onOpen=()=>{}){
   $('activity-strava').disabled=pending||!selected||exportedId!==selected.id;
   $('activities-refresh').disabled=pending;
  }
- $('activities-open').onclick=()=>{
-  previousFocus=document.activeElement;onOpen();opened=true;pending=true;exportedId=null;pendingRequest=null;
+ function open(activityId=null){
+  previousFocus=activityId?$('stop'):document.activeElement;onOpen();opened=true;pending=true;exportedId=null;pendingRequest=null;pendingSelection=activityId;
+  text('activities-title',activityId?'Workout summary':'Activities & Strava');
   text('activity-notice','Loading saved rides…');dialog.showModal();$('activities-close').focus();render();pendingRequest=nextRequest();send('activities-open',{requestId:pendingRequest});
- };
- const close=()=>{dialog.close();opened=false;pendingRequest=null;send('activities-close');previousFocus?.focus();};
+ }
+ $('activities-open').onclick=()=>open();
+ $('finish').onclick=()=>{$('finish').disabled=true;send('finish');};
+ const close=()=>{dialog.close();opened=false;pendingRequest=null;pendingSelection=null;send('activities-close');previousFocus?.focus();};
  $('activities-close').onclick=close;
  dialog.addEventListener('cancel',event=>{event.preventDefault();close();});
  dialog.addEventListener('keydown',event=>event.stopPropagation());dialog.addEventListener('keyup',event=>event.stopPropagation());
@@ -45,9 +48,15 @@ export function setupActivities(send,onOpen=()=>{}){
  $('activity-export').onclick=()=>{if(!selected||pending)return;pending=true;exportedId=null;render();text('activity-notice','Choose where to save the TCX file…');pendingRequest=nextRequest();send('activity-export',{id:selected.id,requestId:pendingRequest});};
  $('activity-strava').onclick=()=>{if(!selected||pending||exportedId!==selected.id)return;pending=true;pendingRequest=nextRequest();render();send('activity-strava',{id:selected.id,requestId:pendingRequest});};
  return {receive(message){
-  if(message?.type==='activities'&&opened){
+  if(message?.type==='state'){
+   const realPaused=message.mode==='paused'&&!message.demo&&!message.practice&&!!message.activityId&&!message.activityComplete;
+   $('finish').hidden=!realPaused;$('finish').disabled=!realPaused||!message.canFinish||!!message.busy;
+   if(!opened&&message.mode==='finished'&&!message.busy&&!message.demo&&!message.practice&&message.activityComplete&&message.activityId&&summaryShownFor!==message.activityId){
+    summaryShownFor=message.activityId;open(message.activityId);
+   }
+  }else if(message?.type==='activities'&&opened){
    if(message.requestId!==pendingRequest)return;
-   pendingRequest=null;exportedId=null;entries=Array.isArray(message.activities)?message.activities:[];selected=entries.find(entry=>entry.id===selected?.id)??entries[0]??null;pending=false;
+   pendingRequest=null;exportedId=null;entries=Array.isArray(message.activities)?message.activities:[];selected=entries.find(entry=>entry.id===(pendingSelection??selected?.id))??entries[0]??null;pendingSelection=null;pending=false;
    text('activity-notice',message.error||message.notice||'');text('activities-warning',message.warning||'');render();
   }else if(message?.type==='activity-result'&&opened){
    if(message.id&&message.id!==selected?.id)return;

@@ -160,6 +160,7 @@ internal sealed partial class RidePanel : Panel
                 case "brake": Ride.SetScreenBrake(message.GetProperty("pressed").GetBoolean()); break;
                 case "pause": await PauseAllAsync("Ride paused · load released"); break;
                 case "resume": await Ride.ResumeAsync(); break;
+                case "finish": if (!profileOpen && !activitiesOpen) await Ride.FinishAsync(); break;
                 case "seek": Ride.SeekDemo(message.GetProperty("distance").GetDouble()); break;
                 case "stop": await calibration.CancelAsync("Test stopped");await Ride.ResetAsync(); break;
                 case "devices": await PauseAllAsync("Ride paused to configure devices"); devices(); break;

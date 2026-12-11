@@ -106,6 +106,7 @@ The settings cog opens **Devices**, **Bike & calibration**, **Brake setup**, **V
 | Settings → Brake setup | Pair the board, save endpoint calibration and choose left/right mapping |
 | Practise the descent · … | Start before the selected course's downhill section, without trainer control or a record |
 | Escape / Pause | Pause and release trainer control |
+| Finish ride (while paused) | Complete the current real workout and open its statistics and TCX export |
 | Resume demo | Continue a paused demo from the same position |
 | Click the elevation profile / arrow keys | Seek to a position in demo mode, including while paused |
 | Stop / restart | Return to the selected starting point |
@@ -142,6 +143,8 @@ The visual idea was inspired by the coloured profiles shown on [Incyclist's feat
 
 Open **Activities** to review local workouts. Use **1 · Save TCX**, then **2 · Open Strava ↗**. Select the file in Strava's uploader, mark it as an indoor ride, and review its details and visibility before saving. Upload is manual.
 
+To stop partway through a course, choose **Pause → Finish ride**. The same workout summary opens when you reach the course finish. It retains active time, virtual distance, estimated calories, average power and measured work. **Resume ride** continues a paused workout; a lost Bluetooth connection never finalizes it automatically.
+
 Recordings contain timestamps, measured power, available cadence/heart rate, virtual distance and estimated calories, without GPS coordinates or outdoor elevation. Files and recovery backups stay in the private `activities` directory beside the executable, excluded from Git. The [activity and Strava guide](activities-strava.md) covers the calculation, recovery and export limits.
 
 ## MTB gearing and trainer load
@@ -149,6 +152,8 @@ Recordings contain timestamps, measured power, available cadence/heart rate, vir
 Gear 1 is the lowest: **32×51** with the initial profile. Choose a **10–51, 10–52 or 11–46** cassette preset or enter a custom cassette, with a 20–60-tooth chainring and your wheel circumference. Load depends on gradient, total weight, surface, gear and cadence; virtual speed comes from measured power and the same force model.
 
 The road, motion physics and trainer use the same elevation profile. Trainer load uses the surrounding 40 m average and ramps terrain-driven changes; the rendered road, displayed gradient and virtual motion keep the local slope. Gradient scaling reduces KICKR load without changing the route. Easier gears, low-cadence assistance and a zero target reduce load promptly. Target load is capped at 600 W. Pausing or closing releases control; reconnecting does not restart the effort.
+
+Automatic terrain increases now have a separate **2 Nm/s comfort cap**, even if calibration measured a faster trainer response. A harder button shift can use the configured response only for that shift's extra torque. Sustained climbs still reach the original target. The [Eiger review](eiger-ride-review.md) explains the source-backed early roller and offline response checks; the [bike guide](bike-calibration.md) includes an optional single extra low gear.
 
 The optional guided test refines response transitions without changing measured watts or certifying their accuracy. Read the [bike and calibration guide](bike-calibration.md) for equations, thresholds and model limitations.
 

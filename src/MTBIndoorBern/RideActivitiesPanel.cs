@@ -88,7 +88,8 @@ internal sealed partial class RidePanel
                 type = "activities", requestId, activities = summaries, error,
                 warning = unsaved > 0 ? $"{unsaved} ride(s) could not be saved locally. Export them from Activities before closing the app. Refresh retries the local save."
                     : activitySaveWarning ?? readWarning ?? activityStore.LastReadWarning,
-                notice = Ride.Mode == "paused" ? "Ride paused. Close this panel and resume when you are ready." : null
+                notice = Ride.Mode == "paused" ? "Ride paused. Close this panel and resume when you are ready."
+                    : Ride.Mode == "finished" && Ride.CurrentActivity?.IsComplete == true ? Ride.Message : null
             }));
         }
         catch (Exception ex)

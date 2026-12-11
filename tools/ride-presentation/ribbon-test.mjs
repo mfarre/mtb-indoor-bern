@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {createRouteSampler} from '../../src/MTBIndoorBern/Scene/route-sampling.js';
 import {createRoadJoinLimits,prepareCourseRoadJoins,roadCrossSection} from '../../src/MTBIndoorBern/Scene/road-ribbon.js';
+import {surveySurfaceAt} from '../../src/MTBIndoorBern/Scene/course-surface.js';
 
 const area=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
 function geometry(sampler,widthAt,courseId=null){
@@ -40,8 +41,8 @@ for(const [id,turns,controls]of[
  const folder=new URL('../../src/MTBIndoorBern/Scene/courses/'+id+'/',import.meta.url);
  const course=JSON.parse(fs.readFileSync(new URL('route.json',folder),'utf8'));
  const {segments}=JSON.parse(fs.readFileSync(new URL('appearance.json',folder),'utf8'));
- const surface=d=>segments.find(s=>d>=s.from&&d<s.to)??segments.at(-1);
- const g=geometry(createRouteSampler(course),d=>{const s=surface(d);return s.width*(1+(s.surface==='earth'?0:s.forest?.07:.015)*Math.sin(d*.13));},id);
+ const surface=d=>surveySurfaceAt({info:{id},survey:{segments}},d);
+ const g=geometry(createRouteSampler(course),d=>{const s=surface(d);return s.width*(1+(s.roadEdgeVariation??(s.surface==='earth'?0:s.forest?.07:.015))*Math.sin(d*.13));},id);
  if(id==='gurten')assert.equal(g.changed.length,0,'the entire existing Gurten pilot geometry is unchanged');
  const measured=turns.map(([from,to])=>{
   const before=g.inverted(g.before,from,to),after=g.inverted(g.after,from,to);

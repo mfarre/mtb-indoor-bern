@@ -13,7 +13,7 @@ const ids=['al-dente','uetliberg','eiger-20','gurten'];
 const hotspots={
  'al-dente':[0,170,4596,4621,4650,4679,4800,12134,12165],
  uetliberg:[4140,10726,11933],
- 'eiger-20':[6355.092083467369,8407,9370,9385,16130,16135],
+ 'eiger-20':[6355.092083467369,8407,9362.052839348147,...Array.from({length:13},(_,i)=>9350+i*5),...Array.from({length:11},(_,i)=>13415+i*5),16130,16135],
  gurten:[2666,4178,5080,5258]
 };
 const failures=[],results=[];
@@ -89,15 +89,32 @@ function audit(id){
   const roadHits=ray.intersectObject(r.roadMesh,false),groundHits=ray.intersectObjects([r.localGroundMesh,constructed],true);
   const roadY=roadHits[0]?.point.y,groundY=groundHits[0]?.point.y;
   const roadError=roadY===undefined?Infinity:roadY-expected,groundAbove=groundY===undefined?Infinity:groundY-expected;
-  check(Math.abs(roadError)<.08,'Active road must remain at the riding profile in both passes',{id,distance,roadError});
+  let existingOverlap=null;
+  if(id==='eiger-20'&&distance===13440){
+   // Newly inspected apex: a neighbouring footprint already crosses the active
+   // line by 8.66 cm with the old mask. Do not hide that known limitation by
+   // relaxing every road check. Compare the exact same mesh under both masks.
+   const info=r.info;r.info={...info,id:'legacy-pass-visibility'};r.updateRoadVisibility(distance,false);
+   const legacyRoad=ray.intersectObject(r.roadMesh,false),legacyError=legacyRoad[0]?.point.y-expected;
+   r.info=info;r.updateRoadVisibility(distance,false);
+   existingOverlap={legacyRoadErrorM:legacyError,currentRoadErrorM:roadError};
+   check(Number.isFinite(legacyError)&&legacyError<=.09,'Known upper-apex overlap cannot grow beyond its measured baseline',{id,distance,legacyError});
+   check(Math.abs(roadError-legacyError)<1e-8,'Nearby-arm visibility cannot introduce an additional upper-apex overlap',{id,distance,roadError,legacyError});
+   check(roadHits.some(hit=>Math.abs(hit.point.y-expected)<.001&&[hit.face.a,hit.face.b,hit.face.c].some(vertex=>Math.abs(ps[Math.floor(vertex/5)].d-distance)<.5)),
+    'The actual active upper-apex road remains at its unchanged riding height',{id,distance});
+  }else check(Math.abs(roadError)<.08,'Active road must remain at the riding profile in both passes',{id,distance,roadError});
   check(groundAbove<.08,'An inactive pass or its earth cannot cover the active riding line',{id,distance,groundAbove});
   check(groundAbove>-.08,'Filled earth must support the active riding line, including constructed jumps',{id,distance,groundAbove});
-  const visibleSupport=support.segments.filter(s=>isRoadPassVisible({distance,riderX:p.x,riderZ:p.z,a:ps[s.index],b:ps[s.index+1]})).reduce((n,s)=>n+s.count,0);
+  const visibleSupport=support.segments.filter(s=>isRoadPassVisible({distance,riderX:p.x,riderZ:p.z,a:ps[s.index],b:ps[s.index+1],courseId:id})).reduce((n,s)=>n+s.count,0);
   const groundGeometry=r.localGroundMesh.geometry;
   const actualSupport=groundGeometry.groups.reduce((total,group)=>total+Array.from(groundGeometry.index.array.subarray(group.start,group.start+group.count)).filter(i=>i>=r.trailSupport.baseVertex).length,0);
   check(actualSupport===visibleSupport,'Road and earth must share one active-pass mask',{id,distance,actualSupport,visibleSupport});
+  if(id==='eiger-20'&&Math.abs(distance-9362.052839348147)<.001){
+   const returnRow=ps.findIndex(q=>q.d===9390),roadIndices=r.roadMesh.geometry.index.array.subarray(0,r.roadMesh.geometry.drawRange.count);
+   check(returnRow>=0&&roadIndices.includes(returnRow*5+2),'The approaching rider must see the connected return arm beyond its former 9387 m cut',{id,distance});
+  }
   for(const mesh of [r.roadMesh,r.localGroundMesh])for(const group of mesh.geometry.groups)check(!!mesh.material[group.materialIndex],'Every visible material group must resolve',{id,distance,materialIndex:group.materialIndex});
-  rayChecks.push({distance,roadErrorM:roadError,groundBelowRoadM:-groundAbove,visibleSupportIndices:visibleSupport});
+  rayChecks.push({distance,roadErrorM:roadError,groundBelowRoadM:-groundAbove,visibleSupportIndices:visibleSupport,...(existingOverlap?{existingOverlap}: {})});
  }
  const result={id,roadRows:ps.length,supportVertices:positions.length/3,supportTriangles:support.indices.length/3,ordinaryRowsChecked:ordinaryRows,skippedJumpSegments,maxAnchorErrorM:maxAnchorError,maxOuterErrorM:maxOuterError,maxBaseAboveRoadM:maxBaseAboveRoad,maxBaseLocation,invertedFaces,nonFinite,rayChecks};
  r.scene.traverse(mesh=>{mesh.geometry?.dispose();for(const material of Array.isArray(mesh.material)?mesh.material:[mesh.material])material?.dispose();});

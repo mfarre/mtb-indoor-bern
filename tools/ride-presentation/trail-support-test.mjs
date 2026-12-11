@@ -76,4 +76,11 @@ const lower={distance:1200,riderX:0,riderZ:0};
 assert.equal(isRoadPassVisible({...lower,a:{x:24,z:0,d:100},b:{x:25,z:0,d:101}}),false,'hide nearby upper-pass earth beyond the old twenty-metre radius');
 assert.equal(isRoadPassVisible({...lower,a:{x:0,z:0,d:1199},b:{x:1,z:0,d:1201}}),true,'keep active lower pass');
 assert.equal(isRoadPassVisible({...lower,a:{x:24,z:0,d:100},b:{x:25,z:0,d:101},overview:true}),true);
+for(const gap of[-50,50]){
+ const arm={...lower,a:{x:5,z:0,d:1200+gap-1},b:{x:6,z:0,d:1200+gap+1}};
+ assert.equal(isRoadPassVisible({...arm,courseId:'eiger-20'}),true,'Eiger retains both nearby connected switchback arms');
+ for(const courseId of[null,'al-dente','gurten','uetliberg'])assert.equal(isRoadPassVisible({...arm,courseId}),false,'other courses retain the previous pass policy');
+}
+assert.equal(isRoadPassVisible({...lower,courseId:'eiger-20',a:{x:5,z:0,d:1300},b:{x:6,z:0,d:1302}}),false,'the Eiger exception is bounded to 100 m in source chainage');
+assert.equal(isRoadPassVisible({...lower,courseId:'eiger-20',a:{x:5,z:0,d:100},b:{x:6,z:0,d:102}}),false,'distant repeated passes still hide on Eiger');
 console.log('Trail support: exact road anchors, rendered-ground joins, tight-turn topology, constructed-earth ownership and shared branch visibility passed.');

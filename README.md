@@ -14,6 +14,8 @@ The latest scenery pass extends the [woodland kit to Uetliberg, Eiger and Gurten
 
 The [trail-grounding fix](docs/grounded-trails.md) closes suspended road edges across the four courses. New [speed-perception research](docs/speed-perception.md) examines nearby trees, readable trail edges and references from Descenders and Riders Republic.
 
+The latest [Eiger review](docs/eiger-ride-review.md) adds gentler trainer-load transitions and continuous road widths. You can now **pause → Finish ride** to see your workout statistics and [save a TCX for Strava](docs/activities-strava.md), even partway through a course.
+
 ## Three parts
 
 | Part | What it does | Guide |

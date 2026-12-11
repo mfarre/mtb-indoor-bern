@@ -80,6 +80,57 @@ uiTest('opening clears input, requests host pause/list, and closing never resume
   assert.ok(!f.sent.some(message => ['resume', 'start', 'demo'].includes(message.action)), 'the user must explicitly resume later');
 });
 
+uiTest('a paused measured real ride offers Finish ride separately from resume and restart', f => {
+  f.ui.receive({ type: 'state', mode: 'paused', activityId: A, canFinish: true });
+  assert.equal(f.get('finish').hidden, false); assert.equal(f.get('finish').disabled, false);
+  f.get('finish').click(); f.get('finish').click();
+  assert.deepEqual(f.sent, [{ action: 'finish' }], 'one explicit finish intent; no reset, resume or export side effect');
+  assert.equal(f.ui.isOpen, false, 'wait for host completion and load release before showing totals');
+  f.ui.receive({ type: 'state', mode: 'paused', activityId: A, canFinish: true, busy: true });
+  assert.equal(f.get('finish').disabled, true);
+  f.ui.receive({ type: 'state', mode: 'paused', activityId: A, canFinish: true, busy: false, message: 'Finish did not complete; retry' });
+  assert.equal(f.get('finish').disabled, false, 'an unsuccessful host completion leaves a retryable paused workout');
+  assert.equal(f.ui.isOpen, false, 'no success summary is invented for a failed finish');
+  for (const state of [{ mode: 'ride' }, { mode: 'paused', demo: true }, { mode: 'paused', practice: true },
+    { mode: 'paused', activityId: null }, { mode: 'finished', activityComplete: true }]) {
+    f.ui.receive({ type: 'state', activityId: A, canFinish: true, ...state });
+    assert.equal(f.get('finish').hidden, true);
+  }
+});
+
+uiTest('finishing opens the current workout summary once, preserving the normal TCX export flow', f => {
+  const finished = { type: 'state', mode: 'finished', activityId: B, activityComplete: true };
+  f.ui.receive({ ...finished, busy: true });
+  assert.equal(f.ui.isOpen, false, 'trainer release must finish first');
+  f.ui.receive(finished); f.ui.receive(finished);
+  assert.equal(f.ui.isOpen, true); assert.equal(f.sent.filter(message => message.action === 'activities-open').length, 1);
+  assert.equal(f.get('activities-title').textContent, 'Workout summary');
+  f.list([activity(A), activity(B, { courseName: 'Eiger', activeSeconds: 1932, distanceMeters: 3910 })]);
+  assert.equal(f.get('activity-course').textContent, 'Eiger', 'summary selects the completed ID, not another history row');
+  assert.equal(f.get('activity-duration').textContent, '32:12'); assert.equal(f.get('activity-distance').textContent, '3.91');
+  assert.equal(f.get('activity-export').disabled, false); f.export();
+  assert.equal(f.sent.at(-1).id, B); f.result({ id: B, exported: true });
+  assert.equal(f.get('activity-strava').disabled, false);
+  f.close(); f.ui.receive(finished);
+  assert.equal(f.ui.isOpen, false, 'closing the summary must not reopen it on the next state tick');
+  assert.equal(document.activeElement, f.get('stop'));
+  f.open(); assert.equal(f.get('activities-title').textContent, 'Activities & Strava'); f.list(); f.close();
+  f.ui.receive({ ...finished, activityId: A });
+  assert.equal(f.ui.isOpen, true, 'the next completed real workout gets its own summary');
+});
+
+uiTest('pauses, device loss and synthetic rides never open a completed workout summary', f => {
+  for (const state of [{ mode: 'paused', activityId: A, canFinish: true, message: 'KICKR signal was lost' },
+    { mode: 'finished', activityId: A, activityComplete: false },
+    { mode: 'finished', activityId: A, activityComplete: true, demo: true },
+    { mode: 'finished', activityId: A, activityComplete: true, practice: true },
+    { mode: 'finished', activityComplete: true }]) {
+    f.ui.receive({ type: 'state', ...state });
+    assert.equal(f.ui.isOpen, false);
+  }
+  assert.deepEqual(f.sent, []);
+});
+
 uiTest('Escape dismisses the panel and modal keys stay separate from ride controls', f => {
   f.open(); const dialog = f.get('activities-dialog');
   assert.equal(dialog.emit('keydown', { key: ' ' }).stopped, true);

@@ -1,0 +1,277 @@
+{
+  "date": "2026-12-11",
+  "result": "PASS",
+  "scope": [
+    "Automatic trainer torque transitions",
+    "Single extra-low custom gear regression",
+    "Eiger source/profile, widths and switchback visibility",
+    "Finish paused real workout and TCX summary"
+  ],
+  "builds": {
+    "public": "PASS",
+    "personal": "PASS",
+    "nativeSelfTests": "All four courses; offline only"
+  },
+  "trainer": {
+    "method": "Synthetic fixed-gear traversal of the entire Eiger course; detailed samples from the first 1.2 km only. 75 kg rider and default bike, physical travel at 6 m/s, 65 rpm, 0.1 s command interval. No Bluetooth and no claim about the rider's actual selected gear or physical trainer response.",
+    "surfaceModel": "Course appearance surfaces",
+    "results": [
+      {
+        "gear": 1,
+        "speedMps": 6,
+        "cadenceRpm": 65,
+        "maximumBeforeRiseWattsPerSecond": 36.484362683689554,
+        "maximumAfterRiseWattsPerSecond": 13.613568165555963,
+        "maximumBeforeCommandWatts": 306.8044043464548,
+        "maximumAfterCommandWatts": 273.79082455825517,
+        "wholeCourse": {
+          "sourceLengthMetres": 19477.99243759055,
+          "commandSteps": 31856,
+          "zeroTargetSamples": 13393,
+          "reachedEnd": true
+        },
+        "first1200m": {
+          "maximumBeforeRiseWattsPerSecond": 36.48436268368946,
+          "maximumAfterRiseWattsPerSecond": 13.61356816555578,
+          "maximumBeforeCommandWatts": 209.64548023789567,
+          "maximumAfterCommandWatts": 209.64548023789567
+        }
+      },
+      {
+        "gear": 4,
+        "speedMps": 6,
+        "cadenceRpm": 65,
+        "maximumBeforeRiseWattsPerSecond": 36.484362683689554,
+        "maximumAfterRiseWattsPerSecond": 13.613568165555963,
+        "maximumBeforeCommandWatts": 467.38831456506625,
+        "maximumAfterCommandWatts": 377.9476978456965,
+        "wholeCourse": {
+          "sourceLengthMetres": 19477.99243759055,
+          "commandSteps": 31856,
+          "zeroTargetSamples": 13209,
+          "reachedEnd": true
+        },
+        "first1200m": {
+          "maximumBeforeRiseWattsPerSecond": 36.484362683689554,
+          "maximumAfterRiseWattsPerSecond": 13.613568165555963,
+          "maximumBeforeCommandWatts": 326.665613151241,
+          "maximumAfterCommandWatts": 309.55307318799646
+        }
+      },
+      {
+        "gear": 8,
+        "speedMps": 6,
+        "cadenceRpm": 65,
+        "maximumBeforeRiseWattsPerSecond": 36.484362683689554,
+        "maximumAfterRiseWattsPerSecond": 13.613568165555963,
+        "maximumBeforeCommandWatts": 600,
+        "maximumAfterCommandWatts": 600,
+        "wholeCourse": {
+          "sourceLengthMetres": 19477.99243759055,
+          "commandSteps": 31856,
+          "zeroTargetSamples": 12850,
+          "reachedEnd": true
+        },
+        "first1200m": {
+          "maximumBeforeRiseWattsPerSecond": 36.484362683689554,
+          "maximumAfterRiseWattsPerSecond": 13.613568165555963,
+          "maximumBeforeCommandWatts": 600,
+          "maximumAfterCommandWatts": 480.4961168122184
+        }
+      },
+      {
+        "gear": 12,
+        "speedMps": 6,
+        "cadenceRpm": 65,
+        "maximumBeforeRiseWattsPerSecond": 36.484362683689554,
+        "maximumAfterRiseWattsPerSecond": 13.613568165555963,
+        "maximumBeforeCommandWatts": 600,
+        "maximumAfterCommandWatts": 600,
+        "wholeCourse": {
+          "sourceLengthMetres": 19477.99243759055,
+          "commandSteps": 31856,
+          "zeroTargetSamples": 10733,
+          "reachedEnd": true
+        },
+        "first1200m": {
+          "maximumBeforeRiseWattsPerSecond": 36.484362683689554,
+          "maximumAfterRiseWattsPerSecond": 13.613568165555963,
+          "maximumBeforeCommandWatts": 600,
+          "maximumAfterCommandWatts": 600
+        }
+      }
+    ],
+    "physicalTrainerTest": false
+  },
+  "width": {
+    "boundaries": 43,
+    "largestAdjacentWidthStepBeforeM": 2.029,
+    "largestAdjacentWidthStepAfterM": 0.0793,
+    "roadTriangles": 210800,
+    "invertedRoadTriangles": 0
+  },
+  "ground": {
+    "courseResults": [
+      {
+        "id": "al-dente",
+        "roadRows": 17118,
+        "supportTriangles": 410807,
+        "invertedFaces": 0,
+        "rayPositions": 9
+      },
+      {
+        "id": "uetliberg",
+        "roadRows": 31689,
+        "supportTriangles": 760395,
+        "invertedFaces": 0,
+        "rayPositions": 3
+      },
+      {
+        "id": "eiger-20",
+        "roadRows": 26351,
+        "supportTriangles": 630071,
+        "invertedFaces": 0,
+        "rayPositions": 29
+      },
+      {
+        "id": "gurten",
+        "roadRows": 10012,
+        "supportTriangles": 204099,
+        "invertedFaces": 0,
+        "rayPositions": 44
+      }
+    ],
+    "eigerConnectedArmVisibilityWindowM": 100,
+    "knownUpperApexOverlap": {
+      "chainageM": 13440,
+      "heightM": 0.086592667,
+      "unchangedByVisibilityFix": true,
+      "generalTolerancesUnchanged": true
+    }
+  },
+  "activities": {
+    "nodeTests": 15,
+    "result": "PASS",
+    "syntheticUiCases": [
+      "Paused real ride has Resume and Finish",
+      "Paused demo hides Finish",
+      "Failed completion can retry",
+      "Completed summary selects current activity once",
+      "Export error preserves stats and retry",
+      "Only acknowledged export enables Strava",
+      "Closing summary stays closed"
+    ],
+    "nativeLifecycleTests": [
+      "Explicit paused completion only",
+      "Signal loss does not finish",
+      "Serialized duplicate finish",
+      "Totals and ID retained",
+      "TCX exportable",
+      "Failed restart preserves completed ride",
+      "New start resets progress"
+    ],
+    "actualStravaUploadTest": false
+  },
+  "reproducibleChecks": [
+    "MTBIndoorBern.exe --self-test report.txt",
+    "node tools/activities/test.mjs",
+    "node tools/eiger-import/width-test.mjs",
+    "node tools/ride-presentation/ribbon-test.mjs",
+    "node tools/ride-presentation/trail-support-test.mjs",
+    "node tools/eiger-import/road-support-test.mjs",
+    "node --expose-gc tools/ride-presentation/grounded-courses-test.mjs",
+    "node tools/course-import/route-quality.test.mjs"
+  ],
+  "captures": [
+    {
+      "section": "early-roller",
+      "course": "eiger-20",
+      "startChainageM": 310,
+      "physicalSpeedMps": 6,
+      "seconds": 18,
+      "fps": 8,
+      "frames": 144,
+      "endChainageM": 420.23819775280964,
+      "review": "Inspected production-render frame sequences; see documented limitations."
+    },
+    {
+      "section": "narrow-entry",
+      "course": "eiger-20",
+      "startChainageM": 6970,
+      "physicalSpeedMps": 6,
+      "seconds": 18,
+      "fps": 8,
+      "frames": 144,
+      "endChainageM": 7079.612516436475,
+      "review": "Inspected production-render frame sequences; see documented limitations."
+    },
+    {
+      "section": "lower-turn-after",
+      "course": "eiger-20",
+      "startChainageM": 9348,
+      "physicalSpeedMps": 5,
+      "seconds": 14,
+      "fps": 8,
+      "frames": 112,
+      "endChainageM": 9418.230087588738,
+      "review": "Inspected production-render frame sequences; see documented limitations."
+    },
+    {
+      "section": "upper-turn-after",
+      "course": "eiger-20",
+      "startChainageM": 13415,
+      "physicalSpeedMps": 4,
+      "seconds": 18,
+      "fps": 8,
+      "frames": 144,
+      "endChainageM": 13487.121835773924,
+      "review": "Inspected production-render frame sequences; see documented limitations."
+    },
+    {
+      "section": "steep-transition",
+      "course": "eiger-20",
+      "startChainageM": 16070,
+      "physicalSpeedMps": 6,
+      "seconds": 18,
+      "fps": 8,
+      "frames": 144,
+      "endChainageM": 16180.151291188353,
+      "review": "Inspected production-render frame sequences; see documented limitations."
+    },
+    {
+      "section": "finish-final",
+      "course": "eiger-20",
+      "startChainageM": 19440,
+      "physicalSpeedMps": 3,
+      "seconds": 12,
+      "fps": 4,
+      "frames": 48,
+      "endChainageM": 19477.65047202906,
+      "review": "Inspected production-render frame sequences; see documented limitations."
+    }
+  ],
+  "captureNotes": [
+    "One first finish attempt had an unresponsive renderer before any frame.",
+    "A retry rejected a trajectory past course end; final bounded capture completed.",
+    "Captures are offline fixed-speed reviews, not performance measurements.",
+    "Original GPX elevations, coordinates, sectors and finish gap are unchanged."
+  ],
+  "publishedMedia": {
+    "eiger-switchback-comparison.jpg": "b2d8e7ec752f130c1fbee485fcf92f4a096e4a74a296d8a3a398dbafa2067baa",
+    "eiger-switchback-comparison.gif": "43210834dd1574e72eac0b612498e16d12ccf1d1a69c021e8e76d84a3a4735a5",
+    "workout-summary-2026-12-11.jpg": "347cb0cf7ba1fa53e8690cbb27c6f910a2fd8d645080c1141c1e55b0096ce64c"
+  },
+  "sourceSha256": {
+    "TrainerLoad.cs": "df1fbfd36b869e911ad75a3dc5199524a710e2886f46b8bd1010d1a650235b6a",
+    "TrainerLoadTests.cs": "0bfb90ae364ab359d5b7af0f5d2454395cdbbc02072bd5b34b60704eacbe5926",
+    "RideSession.cs": "328446eefe462eb4ac679dc081faf9548fd0b1a63589791b8a2832443b3792d3",
+    "RidePanel.cs": "b88426430539108725259716f23ffb4199b351e15e35e2e0b923b491d7239be5",
+    "RideActivitiesPanel.cs": "c6be9a70d5fb65081f58e751b81e1e4a3d21230d16b8051f37a16cfe23e4ffe0",
+    "Scene/activities-ui.js": "3f8f3cf9cbb60581cb90f9af04b61fd57048ba8c64d8e88b9fa02f2996596947",
+    "Scene/course-surface.js": "0f9ef20b76e843c6fdfd9218f8ac900f42b99cc249a2efffa20578ee05e00e2a",
+    "Scene/course-details.js": "344ce9c8bd051cb290bfe06c1ad42fdfab6f04b73570124870dacf35ddad8877",
+    "Scene/course-vegetation.js": "5a82af28b64990f3abc865c798d53bd3824b73a373555b738aa9d13582a0576a",
+    "Scene/trail-support.js": "a723e76337aa036210d6e03a48a50e192a94cc38791cc89a75134fe3bd924cf9"
+  },
+  "privacy": "Only synthetic model/UI evidence and public course renders; no personal workouts, exports or device settings."
+}
